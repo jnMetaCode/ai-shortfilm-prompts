@@ -23,6 +23,46 @@ async function open(t,file,prepare){
   await new Promise(resolve=>w.addEventListener('load',resolve));
   return {w,copies,d:w.document};
 }
+for (const home of ['index.html','en/index.html','ja/templates.html']) {
+  test(home+' clip links, film title search and category recovery',async t=>{
+    const {d}=await open(t,home);
+    const q=d.querySelector('#q');
+    d.querySelector('#find').click();
+    assert.equal(d.activeElement,q);
+    const category=key=>d.querySelector('[data-filter='+key+']');
+    category('clips').click();
+    const links=[...d.querySelectorAll('.card .clip-link')];
+    assert.equal(links.length,6);
+    assert.equal(d.querySelectorAll('.card').length,links.length);
+    const watch=fs.readFileSync(path.join(docs,path.dirname(home),'watch.html'),'utf8');
+    for (const a of links) {
+      const url=new URL(a.href);
+      assert.equal(url.pathname,path.posix.resolve('/',path.dirname(home),'watch.html'));
+      assert.ok(watch.includes('<section id="'+url.hash.slice(1)+'">'));
+      const image=new URL(a.querySelector('img').src).pathname;
+      assert.ok(fs.existsSync(path.join(docs,image)),image);
+      assert.ok(image.startsWith('/assets/demo/'+url.hash.slice(1)+'-'));
+      assert.ok(a.getAttribute('aria-label'));
+    }
+    for (const tab of d.querySelectorAll('[data-film]')) {
+      q.value=tab.getAttribute('aria-label');
+      q.oninput();
+      assert.equal(category('clips').querySelector('span').textContent,'1');
+      assert.equal(category('archive').querySelector('span').textContent,'0');
+      assert.equal(d.querySelector('.clip-link').hash,'#'+tab.dataset.film);
+      category('archive').click();
+      d.querySelector('.show-matches').click();
+      assert.equal(q.value,tab.getAttribute('aria-label'));
+      assert.equal(category('all').getAttribute('aria-pressed'),'true');
+      assert.equal(d.querySelector('.clip-link').hash,'#'+tab.dataset.film);
+    }
+    q.value='no-such-film-abcd';
+    q.oninput();
+    assert.equal(d.querySelector('.show-matches'),null);
+    d.querySelector('.empty button').click();
+    assert.equal(d.querySelectorAll('.card').length,37);
+  });
+}
 for(const lang of ['zh','en']){
   const suffix=lang==='zh'?'.zh':'';
   test(lang+' gallery includes every editor genre and rejects missing or empty documents',async t=>{
@@ -157,7 +197,7 @@ for (const lang of ['zh','en']) {
       assert.equal(new URL(d.querySelector('#use-current').href).pathname,lang==='zh'?'/en/build.html':'/build.html');
       assert.equal(d.querySelector('#m-copy-all').disabled,false);
       d.querySelector('#m-close').click();
-      assert.equal(d.querySelector('dialog').open,false);
+      assert.equal(d.querySelector('#modal').open,false);
     }
     assert.equal(Object.keys(w.LIBRARY_CONTENT).length,72);
     for (const [file,[raw,html]] of Object.entries(w.LIBRARY_CONTENT)) {
@@ -391,3 +431,32 @@ test('editors return to explicit local gallery files and expose the creator',()=
     w.close();
   }
 });
+
+for (const file of ['index.html','en/index.html','ja/templates.html']) {
+  test(file+' keeps gallery shortcuts visible and separate from the editor', async t=>{
+    const {d}=await open(t,file);
+    const editor=file.startsWith('ja/')?'index.html':'build.html';
+    assert.equal(d.querySelector('.cta .open-builder').getAttribute('href'),editor+'#prompt');
+    assert.equal(d.querySelector('.generator').getAttribute('href'),editor+'#prompt');
+    assert.ok(d.querySelector('.cta a[href^="https://os.aiolaola.com/"]'));
+    assert.ok(d.querySelector('.more-links a[href*="method"]'));
+    assert.ok(d.querySelector('.cta a[href*="README"],.cta a[href$="#install"]'));
+    assert.equal(d.querySelectorAll('.models span').length,10);
+    assert.equal(d.querySelector('.start-links .primary').getAttribute('href'),editor+'?start=idea#screenplay');
+    assert.ok(d.querySelector('.start-links a[href="'+editor+'#screenplay"]'));
+    assert.ok(d.querySelector('.more-links a[href$="#storyboard"]'));
+    assert.ok(d.querySelector('.more-links a[href*="demo=script"]'));
+    assert.equal(d.querySelectorAll('.hero > .cinema [data-film]').length,3);
+    assert.equal(d.querySelector('.cinema video').autoplay,false);
+    d.querySelector('#browse').onclick();
+    assert.equal(d.querySelectorAll('.card').length,21);
+    d.querySelector('.browse-all').onclick();
+    assert.equal(d.querySelectorAll('.template .card').length,27);
+    assert.equal(d.querySelectorAll('.card .page').length,37);
+    assert.equal(d.querySelectorAll('.archive .license').length,0);
+    for (const card of d.querySelectorAll('.card')) {
+      assert.equal(card.querySelector('.page').href, card.querySelector('h4 a').href);
+      assert.ok(card.querySelector('.view') && card.querySelector('.copy'));
+    }
+  });
+}

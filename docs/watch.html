@@ -14,10 +14,11 @@
 <script defer src="./assets/watch.js"></script>
 </head>
 <body>
-<nav><a href="index.html">AI Short Film Prompts</a><a lang="zh-CN" href="./watch.html">中文</a> <a lang="en" href="./en/watch.html">English</a> <a lang="ja" href="./ja/watch.html">日本語</a></nav>
-<header><h1>提示词与成片对照</h1><p>六个逐帧对照案例和一组双视频试片，均为无声预览。点击时间点，检查哪些指令拍到了，哪些没有。</p>
-<div class="chapters"><a href="#awakening">01　拾荒者苏醒</a> <a href="#companion">02　留下来的那个</a> <a href="#product-commercial">03　商品广告 · 机械腕表</a> <a href="#drone-fpv">04　旅行风光 · 峡谷航拍</a> <a href="#pet-lifetime-narrative">05　萌宠 · 一起长大</a> <a href="#micro-drama">06　短剧 · 辞职信</a> <a href="#store">A/B　便利店</a></div>
-<p><a href="build.html#review">给自己的视频添加试片记录 →</a></p></header>
+<nav><a href="index.html#lib">← 提示词库</a><a lang="zh-CN" href="./watch.html" aria-current="true">中文</a> <a lang="en" href="./en/watch.html" aria-current="false">English</a> <a lang="ja" href="./ja/watch.html" aria-current="false">日本語</a></nav>
+<header id="clips"><h1>提示词与成片对照</h1><p>六个逐帧对照案例和一组双视频试片，均为无声预览。点击时间点，检查哪些指令拍到了，哪些没有。</p>
+<div class="chapters"><a href="#awakening"><img src="./assets/demo/awakening.jpg" alt=""><span>01</span><b>拾荒者苏醒</b></a><a href="#companion"><img src="./assets/demo/companion.jpg" alt=""><span>02</span><b>留下来的那个</b></a><a href="#product-commercial"><img src="./assets/demo/product-commercial-250.jpg" alt=""><span>03</span><b>商品广告 · 机械腕表</b></a><a href="#drone-fpv"><img src="./assets/demo/drone-fpv-250.jpg" alt=""><span>04</span><b>旅行风光 · 峡谷航拍</b></a><a href="#pet-lifetime-narrative"><img src="./assets/demo/pet-lifetime-narrative-250.jpg" alt=""><span>05</span><b>萌宠 · 一起长大</b></a><a href="#micro-drama"><img src="./assets/demo/micro-drama-250.jpg" alt=""><span>06</span><b>短剧 · 辞职信</b></a><a href="#store"><img src="./assets/demo/store-cloud-agnes.jpg" alt=""><span>A/B</span><b>便利店</b></a></div>
+<div class="watch-actions"><a href="#problems">按问题查找 ↓</a>
+<a href="build.html#review">给自己的视频添加试片记录 →</a></div></header>
 <main><article id="problems">
 <h2>按问题找样片</h2>
 <div id="topics" hidden><button type="button" data-topic="all" aria-pressed="true">全部</button><button type="button" data-topic="subject" aria-pressed="false">主体与道具</button><button type="button" data-topic="action" aria-pressed="false">动作</button><button type="button" data-topic="frame" aria-pressed="false">构图与运镜</button></div>
@@ -54,11 +55,20 @@
 </div></div>
 <a href="#store">两人同框失败 · 便利店第三镜重试记录 →</a></article>
 <section id="awakening">
-  <div class="head"><span>01 / 15 秒 · 一镜到底</span><h2>拾荒者苏醒</h2></div>
+  <div class="head"><span>01 / 15 秒 · 一镜到底</span><h2>拾荒者苏醒</h2><a href="#clips">↑ 样片目录</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="拾荒者苏醒"
       poster="./assets/demo/awakening.jpg" src="./assets/demo/awakening.webm"></video>
-      <p>按 3 秒一段拆解原稿。Seedance 2.0 是提示词指定的目标模型，未保留这次生成的参数记录。</p><a href="./assets/demo/awakening.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/assets/demo-prompt.md">jnMetaCode ↗</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="选择时间点"></div>
+        <p class="frame-hint">选择时间点，对照提示词和画面。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=sci-fi-space#prompt">套用相关模板 →</a>
+      <a href="build.html?g=sci-fi-space&amp;inspect=awakening#review">试片验收 ↗</a></div>
+      <p>按 3 秒一段拆解原稿。Seedance 2.0 是提示词指定的目标模型，未保留这次生成的参数记录。</p>
+      <details class="sources"><summary>素材来源、下载与练习</summary>
+      <a href="./assets/demo/awakening.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/assets/demo-prompt.md">jnMetaCode ↗</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.5">00.50 s</button>
@@ -152,11 +162,20 @@
     <a href="build.html?g=sci-fi-space&amp;study=awakening#versions">带着原稿和改稿去对比 →</a>
   </details>
 </section><section id="companion">
-  <div class="head"><span>02 / 13.4 秒 · 三镜剪辑</span><h2>留下来的那个</h2></div>
+  <div class="head"><span>02 / 13.4 秒 · 三镜剪辑</span><h2>留下来的那个</h2><a href="#clips">↑ 样片目录</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="留下来的那个"
       poster="./assets/demo/companion.jpg" src="./assets/demo/companion.webm"></video>
-      <p>OpenShorts 将七镜故事改成三镜。Agnes Video 2.5 Flash 每镜请求 4 秒，共用同一张定妆图。原计划横屏，成片为 704 × 1088 竖屏。时间点按剪辑版标记。</p><a href="./assets/demo/companion.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat">OpenShorts ↗</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="选择时间点"></div>
+        <p class="frame-hint">选择时间点，对照提示词和画面。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=elderly-cat-companion#prompt">套用相关模板 →</a>
+      <a href="build.html?g=elderly-cat-companion&amp;inspect=companion#review">试片验收 ↗</a></div>
+      <p>OpenShorts 将七镜故事改成三镜。Agnes Video 2.5 Flash 每镜请求 4 秒，共用同一张定妆图。原计划横屏，成片为 704 × 1088 竖屏。时间点按剪辑版标记。</p>
+      <details class="sources"><summary>素材来源、下载与练习</summary>
+      <a href="./assets/demo/companion.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat">OpenShorts ↗</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="1.3">01.30 s</button>
@@ -199,16 +218,25 @@
     <a href="build.html?g=elderly-cat-companion&amp;study=companion#versions">带着原稿和改稿去对比 →</a>
   </details>
 </section><section id="product-commercial">
-  <div class="head"><span>03 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>商品广告 · 机械腕表</h2></div>
+  <div class="head"><span>03 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>商品广告 · 机械腕表</h2><a href="#clips">↑ 样片目录</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="商品广告 · 机械腕表"
       poster="./assets/demo/product-commercial-250.jpg" src="./assets/demo/product-commercial.webm"></video>
-      <p>10 秒的四个节拍压进了 4 秒。看表冠与手指的接触点。</p><a href="./assets/demo/product-commercial.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/product-commercial.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="选择时间点"></div>
+        <p class="frame-hint">选择时间点，对照提示词和画面。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=product-commercial#prompt">套用相关模板 →</a>
+      <a href="build.html?g=product-commercial&amp;inspect=product-commercial#review">试片验收 ↗</a></div>
+      <p>10 秒的四个节拍压进了 4 秒。看表冠与手指的接触点。</p>
+      <details class="sources"><summary>素材来源、下载与练习</summary>
+      <a href="./assets/demo/product-commercial.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/product-commercial.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
       <a href="build.html?g=product-commercial#storyboard">打开故事板，试写三镜练习 →</a></p><a href="build.html?g=product-commercial&amp;demo=watch#storyboard">播放并编辑腕表图像分镜 →</a><p><a href="build.html?g=product-commercial&amp;demo=inspection">试做逐镜验收和返工清单 →</a></p><details id="watch-cut-study"><summary>剪辑实录 · 从 4.5 秒分镜到 107 帧成片</summary>
       <p>把现有腕表样片按 1 秒和 3 秒切成三段，再用粗剪工具合并。原片每秒 24 帧，三段各 24、48、35 帧。第三镜比计划少一帧，末条练习字幕按实长在 4.239 秒结束。</p>
       <p>这次只剪辑与烧录字幕，未调用模型。原始生成费用未记录。第 2 镜仍无法确认表冠转动，前面的改稿尚未实测。</p>
       <a href="./assets/cuts/watch-zh.webm">播放带字幕的实际粗剪 →</a> ·
-      <a href="build.html?g=product-commercial&amp;demo=director#storyboard">打开三镜剪辑练习 →</a></details>
+      <a href="build.html?g=product-commercial&amp;demo=director#storyboard">打开三镜剪辑练习 →</a></details></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -308,12 +336,21 @@ blurry, low resolution, soft focus, watermark, text overlay, subtitles, logo, ov
     <a href="build.html?g=product-commercial&amp;study=product-commercial#versions">带着原稿和改稿去对比 →</a>
   </details>
 </section><section id="drone-fpv">
-  <div class="head"><span>04 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>旅行风光 · 峡谷航拍</h2></div>
+  <div class="head"><span>04 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>旅行风光 · 峡谷航拍</h2><a href="#clips">↑ 样片目录</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="旅行风光 · 峡谷航拍"
       poster="./assets/demo/drone-fpv-250.jpg" src="./assets/demo/drone-fpv.webm"></video>
-      <p>原稿约 10 秒。注意近处岩壁掠过的速度和远处河道的出现时机。</p><a href="./assets/demo/drone-fpv.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/drone-fpv.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
-      <a href="build.html?g=drone-fpv#storyboard">打开故事板，试写三镜练习 →</a></p>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="选择时间点"></div>
+        <p class="frame-hint">选择时间点，对照提示词和画面。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=drone-fpv#prompt">套用相关模板 →</a>
+      <a href="build.html?g=drone-fpv&amp;inspect=drone-fpv#review">试片验收 ↗</a></div>
+      <p>原稿约 10 秒。注意近处岩壁掠过的速度和远处河道的出现时机。</p>
+      <details class="sources"><summary>素材来源、下载与练习</summary>
+      <a href="./assets/demo/drone-fpv.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/drone-fpv.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
+      <a href="build.html?g=drone-fpv#storyboard">打开故事板，试写三镜练习 →</a></p></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -403,12 +440,21 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated 
     <a href="build.html?g=drone-fpv&amp;study=drone-fpv#versions">带着原稿和改稿去对比 →</a>
   </details>
 </section><section id="pet-lifetime-narrative">
-  <div class="head"><span>05 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>萌宠 · 一起长大</h2></div>
+  <div class="head"><span>05 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>萌宠 · 一起长大</h2><a href="#clips">↑ 样片目录</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="萌宠 · 一起长大"
       poster="./assets/demo/pet-lifetime-narrative-250.jpg" src="./assets/demo/pet-lifetime-narrative.webm"></video>
-      <p>七镜的一生压进一个短片。找找能认出同一只狗的细节。</p><a href="./assets/demo/pet-lifetime-narrative.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/pet-lifetime-narrative.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
-      <a href="build.html?g=pet-lifetime-narrative#storyboard">打开故事板，试写三镜练习 →</a></p>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="选择时间点"></div>
+        <p class="frame-hint">选择时间点，对照提示词和画面。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=pet-lifetime-narrative#prompt">套用相关模板 →</a>
+      <a href="build.html?g=pet-lifetime-narrative&amp;inspect=pet-lifetime-narrative#review">试片验收 ↗</a></div>
+      <p>七镜的一生压进一个短片。找找能认出同一只狗的细节。</p>
+      <details class="sources"><summary>素材来源、下载与练习</summary>
+      <a href="./assets/demo/pet-lifetime-narrative.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/pet-lifetime-narrative.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
+      <a href="build.html?g=pet-lifetime-narrative#storyboard">打开故事板，试写三镜练习 →</a></p></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -518,12 +564,21 @@ blurry, low resolution, soft focus, watermark, text overlay, subtitles, logo, di
     <a href="build.html?g=pet-lifetime-narrative&amp;study=pet-lifetime-narrative#versions">带着原稿和改稿去对比 →</a>
   </details>
 </section><section id="micro-drama">
-  <div class="head"><span>06 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>短剧 · 辞职信</h2></div>
+  <div class="head"><span>06 / MiniMax-H3 · 768P · 16:9 · 请求 4 秒，预览 4.46 秒</span><h2>短剧 · 辞职信</h2><a href="#clips">↑ 样片目录</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="短剧 · 辞职信"
       poster="./assets/demo/micro-drama-250.jpg" src="./assets/demo/micro-drama.webm"></video>
-      <p>原稿为 12 秒竖屏，生成设置为 4 秒横屏。无声预览只能检查口型动作和切镜。</p><a href="./assets/demo/micro-drama.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/micro-drama.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
-      <a href="build.html?g=micro-drama#storyboard">打开故事板，试写三镜练习 →</a></p><a href="build.html?g=micro-drama&amp;demo=cast#storyboard">练习两人角色档案 →</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="选择时间点"></div>
+        <p class="frame-hint">选择时间点，对照提示词和画面。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=micro-drama#prompt">套用相关模板 →</a>
+      <a href="build.html?g=micro-drama&amp;inspect=micro-drama#review">试片验收 ↗</a></div>
+      <p>原稿为 12 秒竖屏，生成设置为 4 秒横屏。无声预览只能检查口型动作和切镜。</p>
+      <details class="sources"><summary>素材来源、下载与练习</summary>
+      <a href="./assets/demo/micro-drama.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/micro-drama.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成脚本 ↗</a> ·
+      <a href="build.html?g=micro-drama#storyboard">打开故事板，试写三镜练习 →</a></p><a href="build.html?g=micro-drama&amp;demo=cast#storyboard">练习两人角色档案 →</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -633,6 +688,6 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, theatrical ove
   <span role="status"></span></details>
   <a href="https://github.com/jnMetaCode/openshorts/tree/e940fc320396e7a171138844ddb0767a2e2946a7/docs/cases/drama-convenience-store">OpenShorts ↗</a> · <a href="build.html#versions">对比自己的两个版本 →</a>
 </article></main>
-<footer><a href="build.html?g=elderly-cat-companion">改写奶奶与猫 →</a>
+<footer><a href="#clips">↑ 样片目录</a><a href="build.html?g=elderly-cat-companion">改写奶奶与猫 →</a>
 <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/CONTRIBUTING.md">投稿指南 ↗</a></footer>
 </body></html>

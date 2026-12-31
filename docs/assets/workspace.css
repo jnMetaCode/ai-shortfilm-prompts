@@ -49,7 +49,10 @@ body[data-desk=cast] .registry-groups{display:grid;grid-template-columns:repeat(
 .registry-groups>div{min-width:0}
 @media(max-width:820px){
   #desk-home,body[data-desk=cast] .registry-groups,#desk-home #desk-samples{grid-template-columns:minmax(0,1fr)}
-  #desk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* Keep the seven workspaces in sight, even when opening a deep link. */
+  #desk-tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  #desk-tabs button{grid-column:span 3}
+  #desk-tabs button:nth-child(-n+3){grid-column:span 4}
   #desk-tabs button{font-size:.8rem;padding:6px 2px}
   #projects #project-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   #projects #desk-history{grid-column:1/-1}
@@ -75,7 +78,6 @@ body[data-desk] .desk-off{display:none!important}
   #desk-starts button{padding:12px 16px}
   #desk-starts span{margin-top:1px}
   #desk-tabs button,.studio button,#desk-home button{min-height:44px;overflow-wrap:anywhere}
-  #desk-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .studio input,.studio textarea,#desk-genre{scroll-margin-top:112px}
 }
 #shot-jumpbar{display:none}
@@ -94,8 +96,11 @@ body[data-desk] .desk-off{display:none!important}
 @media(max-width:480px){
   body[data-desk] .wrap{padding-inline:12px}
   body[data-desk] #projects,#review{padding:12px}
-  #desk-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity}
-  #desk-tabs button{padding:8px 10px;scroll-snap-align:start;white-space:nowrap}
+  #desk-tabs{gap:3px}
+  #desk-tabs button{font-size:clamp(12px,3.5vw,14px);padding:6px 1px}
+  html:lang(en) #desk-tabs{grid-template-columns:1.16fr .94fr .85fr 1.05fr}
+  html:lang(en) #desk-tabs button{grid-column:auto}
+  html:lang(en) #desk-tabs #desk-cast-tab{grid-column:span 2}
 }
 @media(max-height:480px){
   #desk-tabs,body[data-desk=storyboard] #shot-jumpbar{position:static}

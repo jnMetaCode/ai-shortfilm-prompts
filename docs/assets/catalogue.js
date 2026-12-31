@@ -23,6 +23,10 @@ function add(parent, tag, text, cls) {
 const film = document.querySelector('.screen video');
 const play = byId('play');
 let playAttempt = 0;
+window.addEventListener('pagehide', () => {
+  playAttempt++;
+  if (!film.paused) film.pause();
+});
 function stopPlayer(error = false) {
   playAttempt++;
   film.controls = false;
@@ -160,6 +164,8 @@ async function preview(item, lang = locale) {
     fill.onchange = () => {
       const text = fill.checked ? g.prompt.replace(/{{([^{}]+)}}/g, (match, key) => examples.get(key) || match) : g.prompt;
       byId('sample-text').textContent = text;
+      byId('sample-text').scrollTop = 0;
+      byId('sample-text').lang = lang;
       promptButton.textContent = fill.checked ? t('复制示例', 'Copy example', '作例をコピー') : g.vars.length ? t('复制模板', 'Copy template', 'ひな形をコピー') : t('复制提示词', 'Copy prompt', '本文をコピー');
       promptButton.onclick = () => copyText(text);
     };
@@ -236,72 +242,157 @@ const groups = {
   method: [t('方法、案例与 Skill', 'Guides, cases & Skill', 'ガイド・事例・Skill'), 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
   archive: [t('Mx-Shell 原始存档', 'Mx-Shell archive', 'Mx-Shell 原文資料'), 'M3 4h18v5H3zm2 5v11h14V9m-9 5h4']
 };
+// Match the practice links on watch.html. A related clip can use a different script.
+const studies = {
+  'pet-lifetime-narrative': ['pet-lifetime-narrative', 1250, t('一起长大', 'Growing up', '一緒に育つ')],
+  'elderly-cat-companion': ['companion', 1300, t('留下来的那个', 'The One Who Stayed', 'そばに残った猫')],
+  'product-commercial': ['product-commercial', 4100, t('机械腕表', 'Mechanical watch', '機械式腕時計')],
+  'drone-fpv': ['drone-fpv', 4100, t('峡谷航拍', 'Canyon flight', '峡谷の空撮')],
+  'micro-drama': ['micro-drama', 1750, t('辞职信', 'The resignation', '辞表')],
+  'sci-fi-space': ['awakening', 8500, t('拾荒者苏醒', 'Scavenger Awakening', '廃墟のロボット、再起動')]
+};
 const cards = ITEMS.map((item, i) => {
   const g = libraryCopy(item.path);
   const group = g ? 'edit' : item.cat[0] === 'template' ? 'tools' : item.cat[0];
   const card = document.createElement('article');
   card.className = 'card';
   const head = add(card, 'div', '', 'card-head');
+  const badge = add(head, 'div', item.ico || '', 'icon');
+  badge.setAttribute('aria-hidden', 'true');
   const icon = icons[g?.id] || groups[group][1];
-  head.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="' + icon + '"/></svg>';
-  if (ja && group === 'archive') add(head, 'span', '原文は中国語');
-  if (item.feat) add(head, 'span', t('精选', 'Featured', 'おすすめ'));
-  add(add(card, 'h4', ''), 'a', item.title).href = pagePath(item.path);
-  if (item.en) add(card, 'small', item.en).lang = 'en';
+  if (!item.ico) badge.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="' + icon + '"/></svg>';
+  if (group !== 'archive') add(head, 'span', 'MIT', 'license');
+  else if (ja) add(head, 'span', '原文は中国語');
+  const heading = add(card, 'div', '');
+  add(add(heading, 'h4', ''), 'a', item.title).href = pagePath(item.path);
+  if (item.en) add(heading, 'small', item.en).lang = 'en';
   add(card, 'p', item.desc);
+  const study = studies[g?.id];
+  const meta = add(card, 'div', '', 'card-meta');
+  if (item.feat) add(meta, 'span', t('★ 精选', '★ Featured', '★ おすすめ'));
+
+  if (study) {
+    const [slug, time, title] = study;
+    const link = add(meta, 'a', '', 'clip-link');
+    link.href = 'watch.html#' + slug;
+    link.title = t('相关样片', 'Related clip', '関連映像') + ' · ' + title;
+    link.setAttribute('aria-label', link.title);
+    const img = add(link, 'img', '');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.src = root + 'assets/demo/' + slug + '-' + time + '.jpg';
+  }
+  if (g) {
+    const apply = add(meta, 'a', t('套用 →', 'Use →', '編集 →'), 'apply');
+    apply.href = editor(g.id, locale);
+    apply.setAttribute('aria-label', apply.textContent + ' · ' + item.title);
+  }
   const actions = add(card, 'div', '', 'actions');
+  const page = add(actions, 'a', t('页面', 'Page', '詳細'), 'act page');
+  page.href = pagePath(item.path);
+  page.title = t('打开独立页面，可收藏或分享', 'Open a page to bookmark or share', '個別ページで開いて保存・共有');
   const view = add(actions, 'button', t('预览', 'Preview', 'プレビュー'), 'act view');
   view.onclick = () => preview(item);
   const label = !g ? t('复制全文', 'Copy all', '全文をコピー') : g.vars.length ? t('复制模板', 'Copy template', 'ひな形をコピー') : t('复制提示词', 'Copy prompt', '本文をコピー');
   const copy = add(actions, 'button', label, 'act copy');
   copy.dataset.i = i;
   copy.onclick = () => quickCopy(item, copy);
-  if (g) add(actions, 'a', t('套用 →', 'Use →', '編集 →'), 'apply').href = editor(g.id, locale);
+
   for (const action of actions.children) action.setAttribute('aria-label', action.textContent + ' · ' + item.title);
-  const terms = [item.title, item.en, item.desc, item.path, groups[group][0], g?.label].join(' ').normalize('NFKC').toLowerCase();
-  return {card, group, terms, cats: ['all', group, ...item.cat]};
+  const featured = study && document.querySelector('[data-film="' + g.id + '"]')?.getAttribute('aria-label');
+  const terms = [item.title, item.en, item.desc, item.path, groups[group][0], g?.label, featured, study?.[2]].join(' ').normalize('NFKC').toLowerCase();
+  const cats = ['all', group, ...item.cat];
+  if (study) cats.push('clips');
+  return {card, terms, cats};
 });
 
 const query = byId('q');
+// Move the same field at the breakpoint so search state and handlers stay intact.
+const desktop = window.matchMedia?.('(min-width: 941px)');
+const search = query.closest('.search');
+function placeSearch() {
+  const focused = document.activeElement === query;
+  document.querySelector(desktop?.matches ? '.nav-search' : '.library-head').append(search);
+  if (focused) query.focus({preventScroll:true});
+}
+placeSearch();
+desktop?.addEventListener('change', placeSearch);
 const board = byId('board');
 let active = 'all';
 const filters = {
-  all: t('全部', 'All', 'すべて'), template: t('模板库', 'Templates', 'テンプレート'), edit: t('可套用', 'Editable', '編集可能'), emotion: t('情感叙事', 'Family', '家族'),
-  viral: t('热门与带货', 'Trending', '話題・広告'), tools: t('分镜工具', 'Tools', '撮影技法'),
+  all: t('全部', 'All', 'すべて'), edit: t('可套用', 'Editable', '編集可能'), clips: t('有样片', 'With clips', '映像あり'),
+  template: t('模板库', 'Templates', 'テンプレ'), emotion: t('情感叙事', 'Family', '家族'),
+  viral: t('热门带货', 'Trending', '話題・広告'), tools: t('分镜工具', 'Tools', '撮影技法'),
   method: t('方法与案例', 'Guides', 'ガイド'), archive: t('原始存档', 'Archive', '原文資料')
 };
+// The full template shelf includes the editable genres and the camera tools.
+const shelves = {
+  template: [filters.template, t('21 种题材模板和 6 份分镜工具。点击卡片上的「套用」，在生成器里改写。', 'Browse 21 genres and 6 camera tools. Select Use on a card to edit the template.', '21ジャンルの作例と6つの撮影ツール。カードの「編集」から作例を書き換えられます。')],
+  method: [groups.method[0], t('从五段式写法到案例拆解，了解每一段提示词的作用。', 'See how each part of a prompt shapes a shot.', '事例を通して、プロンプトの各部分が映像にどう反映されるかを学びます。')],
+  archive: [groups.archive[0], t('收录自 Mx-Shell《丧尸清道夫》系列。', 'Original prompts from Mx-Shell’s Zombie Scavenger series.', 'Mx-Shell 氏の『Zombie Scavenger』シリーズの原文です。')]
+};
+// The browser owns each visit. Keep searches out of URLs and shared storage.
+function rememberLibrary() {
+  const library = {category:active, search:query.value};
+  try {
+    history.replaceState({...history.state, library}, '');
+  } catch {
+    // Some local-file browsers restrict history writes. Filtering still works.
+  }
+}
+function restoreLibrary() {
+  const saved = history.state?.library;
+  if (!saved || !Object.hasOwn(filters, saved.category) || typeof saved.search !== 'string') return;
+  active = saved.category;
+  query.value = saved.search;
+}
 for (const [key, label] of Object.entries(filters)) {
   const button = add(byId('side-nav'), 'button', label);
   button.dataset.filter = key;
-  add(button, 'span', cards.filter(c => c.cats.includes(key)).length);
+  add(button, 'span', '');
   button.onclick = () => {
     active = key;
     render();
     byId('lib').scrollIntoView?.();
   };
 }
-function render() {
+function render(save = true) {
+  if (save) rememberLibrary();
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/);
-  const matches = cards.filter(c => c.cats.includes(active) && words.every(w => c.terms.includes(w)));
+  const results = cards.filter(c => words.every(w => c.terms.includes(w)));
+  const matches = results.filter(c => c.cats.includes(active));
   byId('count').textContent = matches.length;
-  for (const b of byId('side-nav').children) b.setAttribute('aria-pressed', String(b.dataset.filter === active));
+  for (const b of byId('side-nav').children) {
+    b.setAttribute('aria-pressed', String(b.dataset.filter === active));
+    b.querySelector('span').textContent = results.filter(c => c.cats.includes(b.dataset.filter)).length;
+  }
   board.replaceChildren();
   if (!matches.length) {
-    const empty = add(board, 'p', t('没找到匹配的内容。', 'No matches. ', '該当する項目がありません。'), 'empty');
+    const empty = add(board, 'p', results.length
+      ? t('当前分类没有匹配项。', 'No matches in this category.', 'この分類には該当する項目がありません。')
+      : t('没找到匹配的内容。', 'No matches.', '該当する項目がありません。'), 'empty');
     add(empty, 'button', t('清空搜索和筛选', 'Clear search and filters', '検索と絞り込みを解除')).onclick = () => {
       query.value = '';
       active = 'all';
       render();
       query.focus();
     };
+    if (results.length) {
+      add(empty, 'button', t('查看全部匹配项', 'Show all matches', 'すべての検索結果を表示') + ' (' + results.length + ')', 'show-matches').onclick = () => {
+        active = 'all';
+        render();
+        query.focus();
+      };
+    }
   }
-  for (const [key, [name]] of Object.entries(groups)) {
-    const found = matches.filter(c => c.group === key);
+  for (const [key, [name, description]] of Object.entries(shelves)) {
+    const found = matches.filter(c => c.cats.includes(key));
     if (!found.length) continue;
     const section = add(board, 'section', '', key);
     const title = add(section, 'h3', name);
     add(title, 'span', found.length);
-    add(title, 'small', key === 'archive' ? t('© Mx-Shell · 仅供学习', '© Mx-Shell · Study only', '© Mx-Shell · 学習用に限る') : 'MIT');
+    add(title, 'small', key === 'archive' ? t('© Mx-Shell · 仅供学习', '© Mx-Shell · Study only', '© Mx-Shell · 学習用に限る') : t('MIT · 可自由使用', 'MIT license', 'MIT ライセンス'));
+    if (active === 'all' && !query.value.trim()) add(section, 'p', description, 'shelf-note');
     const grid = add(section, 'div', '', 'grid');
     for (const item of found) grid.append(item.card);
   }
@@ -312,19 +403,36 @@ byId('browse').onclick = () => {
   query.value = '';
   render();
 };
-document.querySelector('.routes a[href="#lib"]').onclick = () => {
+document.querySelector('.browse-all').onclick = document.querySelector('.routes a[href="#lib"]').onclick = () => {
   active = 'all';
   query.value = '';
   render();
 };
-query.oninput = render;
+query.oninput = () => {
+  render();
+  if (desktop?.matches) byId('lib').scrollIntoView();
+};
+function focusSearch() {
+  byId('lib').scrollIntoView?.();
+  query.focus({preventScroll:true});
+  query.select();
+}
+byId('find').onclick = focusSearch;
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !document.querySelector('dialog[open]') && e.target !== query) {
+  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing && !document.querySelector('dialog[open]') && e.target !== query) {
     e.preventDefault();
-    query.focus();
+    focusSearch();
   }
 });
-render();
+restoreLibrary();
+render(false);
+// In-page jumps (e.g. #lib) create a fresh history entry.
+window.addEventListener('popstate', () => {
+  if (history.state?.library) {
+    restoreLibrary();
+    render(false);
+  } else rememberLibrary();
+});
 
 // The account images remain ordinary links if dialogs are unavailable.
 const qrDialog = document.querySelector('.qr-lightbox');

@@ -92,6 +92,8 @@ Director tests cover the three localized watch exercises, frame opacity at trans
 
 The inspection tests follow all six problem cards in each language into the local reviewer, check the cue, original text and blank assessment, and verify that approval counts change after reference edits. Video metadata and playback are simulated in the DOM tests. Use FFmpeg separately to verify the media files.
 
-### 主页页脚排版
+### 首页、工作台和样片馆的浏览器检查
 
 安装 Playwright 和 Chromium 的环境可在仓库根目录运行 `node evals/check_footer_layout.cjs`。脚本直接加载本地三语首页，拦截外部网络请求，在 320 至 1480 像素的八种视口宽度下检查二维码、标题对齐、横向溢出、键盘打开和退出后焦点恢复。该检查独立于 jsdom 测试。手机相机扫码仍需真机验证。
+
+运行 `node evals/check_catalogue_layout.cjs`，可在 17 种视口宽度下检查三语导航、首页入口、卡片操作和工作台标签。测试会从桌面切换到手机宽度，核对搜索内容、完整目录、双栏与单栏切换、首页样片播放以及切换后对应的逐镜对照和套用链接。窄屏测试还会打开预览、进入样片馆、逐个跳转 6 部样片的 24 个时间点，核对镜头说明，并验证浏览器返回后保留搜索和分类。默认使用 Chromium，安装其他 Playwright 浏览器后可在命令末尾加 `webkit` 或 `firefox`。请在支持 WebM 的环境中分别运行。

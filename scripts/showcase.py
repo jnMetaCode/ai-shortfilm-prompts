@@ -163,9 +163,13 @@ def build_showcase():
                     "Six shot studies and a pair of alternate takes, all silent. Choose a time to check what made it into the frame.",
                     "6つの作例と同じ物語の2つの映像を無音で紹介。時刻を選び、指示どおりに映った部分と抜けた部分を確認できます。"])
         builder = "index.html" if lang == "ja" else "build.html"
-        links = " ".join(f'<a href="#{film[0]}">{n:02}　{tr(film[1])}</a>' for n, film in enumerate(FILMS,1))
-        links += ' <a href="#store">A/B　' + tr(["便利店", "Night shop", "コンビニ"]) + '</a>'
-        nav = " ".join(f'<a lang="{code}" href="{root}{sub}watch.html">{name}</a>' for code, sub, name in LANGS)
+        def chapter(slug, number, title, image):
+            return (f'<a href="#{slug}"><img src="{assets}demo/{image}.jpg" alt="">'
+                    f'<span>{number}</span><b>{title}</b></a>')
+        chapters = []
+        directory = tr(["样片目录", "All clips", "映像一覧"])
+        nav = " ".join(f'<a lang="{code}" href="{root}{sub}watch.html" aria-current="{str(code == lang).lower()}">{name}</a>'
+                       for code, sub, name in LANGS)
         sections = []
         filters = [("all", ["全部", "All", "すべて"]), ("subject", ["主体与道具", "Subject & props", "被写体・小道具"]),
                    ("action", ["动作", "Action", "動作"]), ("frame", ["构图与运镜", "Camera", "構図・カメラ"])]
@@ -201,6 +205,7 @@ def build_showcase():
                 summary = tr(["中文原稿全文", "Full original prompt · Chinese", "中国語の原稿全文"] if robot else
                              ["实际投喂的分镜节选", "Submitted shot directions · Chinese excerpts", "実際に入力した中国語の抜粋"])
             genre = {"awakening": "sci-fi-space", "companion": "elderly-cat-companion"}.get(slug, slug)
+            chapters.append(chapter(slug, f"{len(chapters)+1:02}", tr(names), poster))
             study = studies.setdefault(slug, {"genre": genre, "original": prompt, "versions": {}})
             study["versions"][lang] = {
                 "revision": REVISIONS[slug][i],
@@ -231,11 +236,20 @@ def build_showcase():
       <div><b>{tr(goal)}</b><p>{tr(result)}</p></div>
     </li>"""
             sections.append(f"""<section id="{slug}">
-  <div class="head"><span>0{len(sections)+1} / {tr(meta)}</span><h2>{tr(names)}</h2></div>
+  <div class="head"><span>0{len(sections)+1} / {tr(meta)}</span><h2>{tr(names)}</h2><a href="#clips">↑ {directory}</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="{tr(names)}"
       poster="{assets}demo/{poster}.jpg" src="{assets}demo/{slug}.webm"></video>
-      <p>{tr(note)}</p><a href="{assets}demo/{slug}.webm" download>↓ WebM</a> · <a href="{url}">{credit} ↗</a>{more}
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="{tr(["选择时间点","Select a timestamp","時刻を選択"])}"></div>
+        <p class="frame-hint">{tr(["选择时间点，对照提示词和画面。","Pick a time to compare the prompt with the frame.","時刻を選んで指示と映像を比較できます。"])}</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="{builder}?g={genre}#prompt">{tr(["套用相关模板","Use related template","関連の作例を編集"])} →</a>
+      <a href="{review}">{tr(["试片验收","Inspect clip","映像を確認"])} ↗</a></div>
+      <p>{tr(note)}</p>
+      <details class="sources"><summary>{tr(["素材来源、下载与练习","Sources, download & exercises","素材・ダウンロード・練習"])}</summary>
+      <a href="{assets}demo/{slug}.webm" download>↓ WebM</a> · <a href="{url}">{credit} ↗</a>{more}</details>
     </div>
     <div><ol>{rows}</ol><aside><b>{tr(["下一次可以试试 · 未验证","Next take · untested","次に試す案 · 未検証"])}</b><p>{tr(retry)}</p></aside></div>
   </div>
@@ -251,6 +265,7 @@ def build_showcase():
     <a href="{practice}">{tr(["带着原稿和改稿去对比","Compare the original and revision","原稿と改稿を比較する"])} →</a>
   </details>
 </section>""")
+        chapters.append(chapter("store", "A/B", tr(["便利店", "Night shop", "コンビニ"]), STORE_POSTERS[1][0]))
         page = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -267,17 +282,18 @@ def build_showcase():
 <script defer src="{assets}watch.js"></script>
 </head>
 <body>
-<nav><a href="{'templates.html' if lang == 'ja' else 'index.html'}">AI Short Film Prompts</a>{nav}</nav>
-<header><h1>{title}</h1><p>{intro}</p>
-<div class="chapters">{links}</div>
-<p><a href="{builder}#review">{tr(["给自己的视频添加试片记录", "Review your own clip", "自分の映像に試写メモを付ける"])} →</a></p></header>
+<nav><a href="{'templates.html' if lang == 'ja' else 'index.html'}#lib">← {tr(["提示词库","Prompt library","素材集"])}</a>{nav}</nav>
+<header id="clips"><h1>{title}</h1><p>{intro}</p>
+<div class="chapters">{''.join(chapters)}</div>
+<div class="watch-actions"><a href="#problems">{tr(["按问题查找","Browse by issue","問題から探す"])} ↓</a>
+<a href="{builder}#review">{tr(["给自己的视频添加试片记录", "Review your own clip", "自分の映像に試写メモを付ける"])} →</a></div></header>
 <main><article id="problems">
 <h2>{tr(["按问题找样片", "Find a problem in the footage", "問題から映像を探す"])}</h2>
 <div id="topics" hidden>{buttons}</div>
 <div id="issues">{"".join(cards)}</div>
 <a href="#store">{tr(["两人同框失败 · 便利店第三镜重试记录", "Missing character · Night shop retry log", "人物が消えた例 · コンビニの再試行記録"])} →</a></article>
 {''.join(sections)}{store_demo(tr, assets, builder)}</main>
-<footer><a href="{builder}?g=elderly-cat-companion">{tr(["改写奶奶与猫","Adapt the grandmother and cat story","祖母と猫の作例を編集"])} →</a>
+<footer><a href="#clips">↑ {directory}</a><a href="{builder}?g=elderly-cat-companion">{tr(["改写奶奶与猫","Adapt the grandmother and cat story","祖母と猫の作例を編集"])} →</a>
 <a href="{REPO}/CONTRIBUTING.md">{tr(["投稿指南","Contribute","投稿ガイド"])} ↗</a></footer>
 </body></html>
 """

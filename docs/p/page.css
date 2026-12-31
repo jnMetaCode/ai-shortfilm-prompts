@@ -40,7 +40,8 @@ a:hover{text-decoration:underline}
   font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold-soft)}
 .md pre{background:#0e1014;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;
   overflow:auto;margin:1em 0}
-.md pre code{background:none;border:none;padding:0;color:#d6dae3;font-size:13px;line-height:1.66;white-space:pre}
+.md {overflow-wrap:anywhere}
+.md pre code{background:none;border:none;padding:0;color:#d6dae3;font-size:13px;line-height:1.66;white-space:pre-wrap}
 .md blockquote{margin:1em 0;padding:.4em 1.1em;border-left:3px solid var(--gold);background:rgba(232,184,75,.05);
   border-radius:0 8px 8px 0;color:var(--txt-2)}
 .md blockquote p{color:var(--txt-2)}
@@ -58,4 +59,11 @@ a:hover{text-decoration:underline}
   font-size:13px;pointer-events:none;transition:all .25s;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media(max-width:560px){.doc{padding:20px 16px 60px}.md h1{font-size:23px}}
+@media(max-width:560px){
+  .topbar{padding:8px 16px}
+  .topbar a{display:flex;align-items:center;min-height:40px}
+  .doc-actions{gap:6px}
+  .doc-actions button,.doc-actions .langsw{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;flex:auto}
+  .doc-actions button[hidden]{display:none}
+  .md pre{padding:12px}
+  .doc{padding:20px 16px 60px}.md h1{font-size:23px}}

@@ -4,31 +4,88 @@ const labels = {
   ja: ['コピーしました', '選択した本文を手動でコピーしてください']
 }[document.documentElement.lang];
 
+const clips = document.querySelector('.chapters');
+function syncLanguageLinks() {
+  // A language change should keep the same film, including the A/B example.
+  const hash = [...clips.children].find(link => link.hash === location.hash)?.hash || '';
+  for (const link of document.querySelectorAll('nav a[lang]')) link.hash = hash;
+}
+syncLanguageLinks();
+window.addEventListener('hashchange', syncLanguageLinks);
+
 for (const section of document.querySelectorAll('section')) {
   const video = section.querySelector('video');
   const buttons = [...section.querySelectorAll('[data-at]')];
-  const mark = active => buttons.forEach(button => {
-    button.setAttribute('aria-current', button === active ? 'true' : 'false');
+  const tools = section.querySelector('.frame-tools');
+  const hint = tools.querySelector('.frame-hint');
+  const note = tools.querySelector('.frame-note');
+  const shortcuts = buttons.map(button => {
+    const item = button.closest('li').querySelector('b');
+    const shortcut = document.createElement('button');
+    shortcut.textContent = button.textContent;
+    shortcut.setAttribute('aria-pressed', 'false');
+    shortcut.setAttribute('aria-label', button.textContent + ' · ' + item.textContent);
+    tools.querySelector('.frame-times').append(shortcut);
+    return shortcut;
   });
-  let target;
+  tools.hidden = false;
+  let current, pending;
+  function mark(active) {
+    if (current === active) return;
+    current = active;
+    buttons.forEach((button, i) => {
+      const selected = String(button === active);
+      button.setAttribute('aria-current', selected);
+      shortcuts[i].setAttribute('aria-pressed', selected);
+    });
+    hint.hidden = !!active;
+    note.hidden = !active;
+    if (!active) return;
+    const row = active.closest('li');
+    note.querySelector('b').textContent = row.querySelector('b').textContent;
+    note.querySelector('p').textContent = row.querySelector('p').textContent;
+  }
   function seek() {
+    if (!pending) return;
+    const active = pending;
+    pending = null;
     video.pause();
-    video.currentTime = target;
-    if (matchMedia('(max-width:780px)').matches) video.scrollIntoView({block: 'center'});
+    video.currentTime = Number(active.dataset.at);
+    mark(active);
   }
-  for (const button of buttons) {
+  video.addEventListener('loadedmetadata', seek);
+  function select(button, fromList) {
+    if (fromList && matchMedia('(max-width:780px)').matches) {
+      video.scrollIntoView({block:'start'});
+      shortcuts[buttons.indexOf(button)].focus({preventScroll:true});
+    }
+    if (video.error) return;
+    if (video.readyState) {
+      pending = button;
+      seek();
+    } else {
+      const loading = !!pending;
+      pending = button;
+      if (!loading) video.load();
+    }
+  }
+  buttons.forEach((button, i) => {
     button.disabled = false;
-    button.onclick = () => {
-      target = Number(button.dataset.at);
-      if (video.readyState) seek();
-      else {
-        video.addEventListener('loadedmetadata', seek, {once: true});
-        video.load();
-      }
-    };
-  }
-  video.ontimeupdate = () => mark(buttons.filter(b => Number(b.dataset.at) <= video.currentTime).pop());
-  video.onerror = () => buttons.forEach(button => button.disabled = true);
+    button.onclick = () => select(button, true);
+    shortcuts[i].onclick = () => select(button, false);
+  });
+  video.ontimeupdate = () => {
+    if (pending || video.error || video.seeking) return;
+    // Match the millisecond precision of the stills. Chromium can report
+    // 4.099999 immediately after a seek to the 4.10 s cue.
+    const time = Math.round(video.currentTime * 1000);
+    mark(buttons.filter(b => Math.round(Number(b.dataset.at) * 1000) <= time).pop());
+  };
+  video.onerror = () => {
+    pending = null;
+    tools.hidden = true;
+    buttons.forEach(button => button.disabled = true);
+  };
   video.onplay = () => {
     for (const other of document.querySelectorAll('video')) if (other !== video) other.pause();
   };

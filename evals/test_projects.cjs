@@ -135,6 +135,12 @@ for (const folder of ['', 'en/', 'ja/']) {
     const {w} = page(t, folder + 'watch.html', true);
     const sections = [...w.document.querySelectorAll('section')];
     assert.equal(sections.length, 6);
+    const chapters=[...w.document.querySelectorAll('.chapters a')];
+    assert.deepEqual(chapters.map(link=>link.hash),[...sections.map(s=>'#'+s.id),'#store']);
+    for(const link of chapters) {
+      const img=link.querySelector('img');
+      assert.ok(fs.existsSync(path.resolve(docs,folder,img.getAttribute('src'))));
+    }
     const inputs = JSON.parse(read('../assets/h3-preview-inputs.json'));
     assert.deepEqual(sections.slice(2).map(el=>el.id).sort(), Object.keys(inputs).sort());
     const demo = w.document.querySelector('#product-commercial a[href*="demo=watch"]');
@@ -173,6 +179,11 @@ for (const folder of ['', 'en/', 'ja/']) {
       video.pause = () => {};
       const times = section.querySelectorAll('[data-at]');
       assert.equal(times.length, 4);
+      const shortcuts=section.querySelectorAll('.frame-times button');
+      assert.equal(shortcuts.length,times.length);
+      const template=section.querySelector('.practice a');
+      assert.equal(new URL(template.href).searchParams.get('g'),local.w.FILM_STUDIES[section.id].genre);
+      assert.equal(template.hash,'#prompt');
       for (const b of times) {
         const frame = b.nextElementSibling;
         assert.equal(frame.href, frame.querySelector('img').src);
@@ -182,6 +193,15 @@ for (const folder of ['', 'en/', 'ja/']) {
         video.ontimeupdate();
         assert.equal(video.currentTime, Number(b.dataset.at));
         assert.equal(b.getAttribute('aria-current'), 'true');
+      }
+      for (const i of [2,0,3,1]) {
+        shortcuts[i].click();
+        assert.equal(video.currentTime,Number(times[i].dataset.at));
+        video.currentTime-=0.000001;
+        video.ontimeupdate();
+        assert.equal(shortcuts[i].getAttribute('aria-pressed'),'true');
+        assert.equal(section.querySelectorAll('[aria-current=true]').length,1);
+        assert.equal(section.querySelector('.frame-note p').textContent,times[i].closest('li').querySelector('p').textContent);
       }
       let copied;
       w.navigator.clipboard = {writeText: async text => {copied=text;}};

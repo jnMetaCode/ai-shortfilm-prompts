@@ -70,33 +70,36 @@
 <a class="skip" href="#lib">Skip to library</a>
 <nav class="nav" aria-label="Main menu">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
-      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
-    </svg><b>AI Short Film Prompts</b></a>
-    <div class="routes"><a href="#lib">Library</a><a href="watch.html">Screenings</a><a href="build.html">Studio ↗</a></div>
-    <div class="languages"><a href="../index.html" lang="zh-CN">中文</a><a lang="ja" href="../ja/templates.html">日本語</a></div>
-    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="Follow on X · @jnMetaCode">Follow on X<span class="x-preview" aria-hidden="true"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
-  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub · jnMetaCode/ai-shortfilm-prompts">GitHub <span aria-hidden="true">↗</span></a></div>
-  </div>
-  <div class="network"><div class="wrap"><span class="nav-eco">
+    <a class="brand" href="#top"><span aria-hidden="true">🎬</span><b>AI Short Film Prompts</b></a>
+    <span class="nav-eco">
     <span class="eco-lab">SISTER SITES</span>
     <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="aiOlaOla — Learn AI Coding for free">Learn AI Coding</a>
     <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Agency Orchestrator — multi-agent orchestration">AO</a>
     <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Superpowers — Claude Code skill collection">SP</a>
   </span>
-  <a href="https://os.aiolaola.com/en/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">OpenShorts ↗</a>
-  </div></div>
+    <div class="routes">
+      <div class="nav-search">
+        <button id="find" aria-label="Search" aria-controls="q" aria-keyshortcuts="/">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <span>Search</span>
+        </button>
+      </div>
+      <a href="#lib">Library</a><a href="watch.html">Clips</a><a class="generator" href="build.html#prompt"><span aria-hidden="true">🧩</span>Builder</a>
+    </div>
+    <div class="languages"><a href="../index.html" lang="zh-CN">中文</a><a lang="ja" href="../ja/templates.html">日本語</a></div>
+    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="Follow on X · @jnMetaCode"><span class="follow-label">Follow on X</span><span class="compact-x" aria-hidden="true">X</span><span class="x-preview" aria-hidden="true"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
+  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub · jnMetaCode/ai-shortfilm-prompts"><span aria-hidden="true">★</span> GitHub</a></div>
+  </div>
 </nav>
 <header class="hero wrap">
   <div class="intro">
     <div class="eyebrow">AI SHORT FILM PROMPTS</div>
     <h1>Turn one line into<br><em>a cinematic short</em></h1>
-    <p>Start with an idea, a script or a template. Plan each shot, keep characters consistent and take your prompts to a video model.</p>
+    <p>Turn a script into shots with consistent characters and a prompt for each shot. Or start with one of 21 templates.</p>
     <div class="start-links">
-      <a class="primary" href="build.html?start=idea#screenplay">Start with an idea <span>→</span></a>
+      <a class="primary" href="build.html?start=idea#screenplay">From an idea <span>→</span></a>
       <a href="build.html#screenplay">Use my script</a>
-      <a id="browse" href="#lib">Browse templates ↓</a>
+      <a id="browse" href="#lib">Templates ↓</a>
     </div>
     <div class="more-links">
       <a href="build.html?g=micro-drama&amp;demo=script#screenplay">Try The Old Ticket</a>
@@ -121,15 +124,27 @@
     <p id="media-error" role="status" hidden>Playback unavailable. Open the shot breakdown to see stills.</p>
   </section>
 </header>
-<main class="wrap" id="lib">
-  <div class="library-head">
-    <h2>Prompt library <span id="count" aria-live="polite">37</span></h2>
-    <label class="search">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-      <input type="search" id="q" aria-label="Search the library" placeholder="Search genres, techniques, cases…" autocomplete="off"><kbd>/</kbd>
-    </label>
+<div class="wrap shortcuts">
+  <div class="cta">
+    <a class="open-builder" href="build.html#prompt"><span aria-hidden="true">🧩</span>Prompt builder</a>
+    <a class="browse-all" href="#lib"><span aria-hidden="true">📚</span>Browse library</a>
+    <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.md#install-claude-code" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⚡</span>Install Claude Skill</a>
+    <a href="https://os.aiolaola.com/en/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>OpenShorts</a>
   </div>
-  <nav id="side-nav" aria-label="Filter by category"></nav>
+  <div class="models"><small>Models</small><span>Seedance 2.0</span><span>Xiaoyunque</span><span>Sora</span><span>Kling</span><span>Jimeng</span><span>Veo</span><span>Hailuo</span><span>Wan</span><span>Runway</span><span>Pika</span></div>
+</div>
+<main class="wrap" id="lib">
+  <aside class="side">
+    <div class="library-head">
+      <h2>Categories <span id="count" aria-live="polite">37</span></h2>
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="q" aria-label="Search the library" placeholder="Search…" autocomplete="off"><kbd>/</kbd>
+      </label>
+    </div>
+    <nav id="side-nav" aria-label="Filter by category"></nav>
+    <div class="studio-link"><a href="build.html">Studio ↗</a></div>
+  </aside>
   <div id="board"></div>
   <div class="return"><a href="#lib">↑ Back to filters</a><a href="#top">↑ Back to top</a></div>
   <noscript><a href="../p/index.html">Open the full static index</a></noscript>
@@ -138,7 +153,6 @@
     <a href="../p/cheatsheet.html">Cheat sheet</a>
     <a href="../p/faq.html">FAQ</a>
     <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.md#install-claude-code" target="_blank" rel="noopener noreferrer">Install Claude Skill ↗</a></div>
-    <p>Model references　 Seedance 2.0 · Xiaoyunque · Sora · Kling · Jimeng · Veo · Hailuo · Wan · Runway · Pika</p>
   </div>
 </main>
 <dialog class="modal" id="modal" aria-labelledby="m-title"><div class="sheet">
@@ -147,9 +161,11 @@
     <div class="lang" id="m-lang">
       <button data-l="zh">中文</button><button data-l="en" aria-pressed="true">EN</button><button data-l="ja">日本語</button>
     </div>
-    <button class="sbtn primary" id="m-copy-prompt">⧉ Copy prompt</button>
-    <button hidden class="sbtn" id="m-negative">Copy negative</button>
-    <button class="sbtn" id="m-copy-all">Copy all</button>
+    <div class="copy-tools">
+      <button class="sbtn primary" id="m-copy-prompt">⧉ Copy prompt</button>
+      <button hidden class="sbtn" id="m-negative">Copy negative</button>
+      <button class="sbtn" id="m-copy-all">Copy all</button>
+    </div>
     <a class="sbtn" id="m-raw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button class="x" id="m-close" aria-label="Close">×</button>
   </div>

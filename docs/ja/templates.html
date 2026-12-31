@@ -31,29 +31,32 @@
 <a class="skip" href="#lib">プロンプト集へ</a>
 <nav class="nav" aria-label="メインメニュー">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
-      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
-    </svg><b>AI短編プロンプト集</b></a>
-    <div class="routes"><a href="#lib">素材集</a><a href="watch.html">映像比較</a><a href="index.html">編集室 ↗</a></div>
-    <div class="languages"><a href="../index.html" lang="zh-CN">中文</a><a lang="en" href="../en/index.html">EN</a></div>
-    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="X をフォロー · @jnMetaCode">X をフォロー<span class="x-preview" aria-hidden="true"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
-  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub · jnMetaCode/ai-shortfilm-prompts">GitHub <span aria-hidden="true">↗</span></a></div>
-  </div>
-  <div class="network"><div class="wrap"><span class="nav-eco">
+    <a class="brand" href="#top"><span aria-hidden="true">🎬</span><b>AI短編プロンプト集</b></a>
+    <span class="nav-eco">
     <span class="eco-lab">関連サイト</span>
     <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="aiOlaOla — 無料で学ぶAIプログラミング">AIプログラミング</a>
     <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Agency Orchestrator — 複数のエージェントを連携">AO</a>
     <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Superpowers — Claude Code スキル集">SP</a>
   </span>
-  <a href="https://os.aiolaola.com/en/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">OpenShorts ↗</a>
-  </div></div>
+    <div class="routes">
+      <div class="nav-search">
+        <button id="find" aria-label="検索" aria-controls="q" aria-keyshortcuts="/">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <span>検索</span>
+        </button>
+      </div>
+      <a href="#lib">素材集</a><a href="watch.html">映像比較</a><a class="generator" href="index.html#prompt"><span aria-hidden="true">🧩</span>生成</a>
+    </div>
+    <div class="languages"><a href="../index.html" lang="zh-CN">中文</a><a lang="en" href="../en/index.html">EN</a></div>
+    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="X をフォロー · @jnMetaCode"><span class="follow-label">X をフォロー</span><span class="compact-x" aria-hidden="true">X</span><span class="x-preview" aria-hidden="true"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
+  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub · jnMetaCode/ai-shortfilm-prompts"><span aria-hidden="true">★</span> GitHub</a></div>
+  </div>
 </nav>
 <header class="hero wrap">
   <div class="intro">
     <div class="eyebrow">AI SHORT FILM PROMPTS</div>
     <h1>一行のアイデアを<br><em>短い映像に。</em></h1>
-    <p>アイデアや脚本をカットに分け、人物や場所をそろえて、映像生成用のプロンプトを書く。21ジャンルの作例からも始められます。</p>
+    <p>人物や場所をそろえ、カットごとに映像生成用のプロンプトを書く。21ジャンルの作例からも始められます。</p>
     <div class="start-links">
       <a class="primary" href="index.html?start=idea#screenplay">アイデアから <span>→</span></a>
       <a href="index.html#screenplay">脚本から</a>
@@ -82,15 +85,27 @@
     <p id="media-error" role="status" hidden>再生できません。映像比較ページで静止画を確認できます。</p>
   </section>
 </header>
-<main class="wrap" id="lib">
-  <div class="library-head">
-    <h2>プロンプト集 <span id="count" aria-live="polite">37</span></h2>
-    <label class="search">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-      <input type="search" id="q" aria-label="素材を検索" placeholder="ジャンル・撮影技法・事例を検索…" autocomplete="off"><kbd>/</kbd>
-    </label>
+<div class="wrap shortcuts">
+  <div class="cta">
+    <a class="open-builder" href="index.html#prompt"><span aria-hidden="true">🧩</span>プロンプト生成</a>
+    <a class="browse-all" href="#lib"><span aria-hidden="true">📚</span>素材集を見る</a>
+    <a href="index.html#install" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⚡</span>Claude Skill 導入</a>
+    <a href="https://os.aiolaola.com/en/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>OpenShorts で制作</a>
   </div>
-  <nav id="side-nav" aria-label="分類で絞り込む"></nav>
+  <div class="models"><small>モデル例</small><span>Seedance 2.0</span><span>Xiaoyunque</span><span>Sora</span><span>Kling</span><span>Jimeng</span><span>Veo</span><span>Hailuo</span><span>Wan</span><span>Runway</span><span>Pika</span></div>
+</div>
+<main class="wrap" id="lib">
+  <aside class="side">
+    <div class="library-head">
+      <h2>カテゴリー <span id="count" aria-live="polite">37</span></h2>
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="q" aria-label="素材を検索" placeholder="素材を検索…" autocomplete="off"><kbd>/</kbd>
+      </label>
+    </div>
+    <nav id="side-nav" aria-label="分類で絞り込む"></nav>
+    <div class="studio-link"><a href="index.html">編集室 ↗</a></div>
+  </aside>
   <div id="board"></div>
   <div class="return"><a href="#lib">↑ 絞り込みへ</a><a href="#top">↑ ページ上部へ</a></div>
   <noscript><a href="library.html">すべての作例を見る</a></noscript>
@@ -99,7 +114,6 @@
     <a href="guide.html#tips">早見表</a>
     <a href="guide.html#faq">FAQ</a>
     <a href="index.html#install" target="_blank" rel="noopener noreferrer">Claude Code への導入 ↗</a></div>
-    <p>モデル例　 Seedance 2.0 · Xiaoyunque · Sora · Kling · Jimeng · Veo · Hailuo · Wan · Runway · Pika</p>
   </div>
 </main>
 <dialog class="modal" id="modal" aria-labelledby="m-title"><div class="sheet">
@@ -108,9 +122,11 @@
     <div class="lang" id="m-lang">
       <button data-l="ja" aria-pressed="true">日本語</button><button data-l="zh">中文</button><button data-l="en">EN</button>
     </div>
-    <button class="sbtn primary" id="m-copy-prompt">⧉ 本文をコピー</button>
-    <button hidden class="sbtn" id="m-negative">除外指定をコピー</button>
-    <button class="sbtn" id="m-copy-all">全文をコピー</button>
+    <div class="copy-tools">
+      <button class="sbtn primary" id="m-copy-prompt">⧉ 本文をコピー</button>
+      <button hidden class="sbtn" id="m-negative">除外指定をコピー</button>
+      <button class="sbtn" id="m-copy-all">全文をコピー</button>
+    </div>
     <a class="sbtn" id="m-raw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button class="x" id="m-close" aria-label="閉じる">×</button>
   </div>

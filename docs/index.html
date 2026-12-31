@@ -70,32 +70,35 @@
 <a class="skip" href="#lib">跳到提示词库</a>
 <nav class="nav" aria-label="主菜单">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
-      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
-    </svg><b>AI 短片提示词库</b></a>
-    <div class="routes"><a href="#lib">提示词库</a><a href="watch.html">样片馆</a><a href="build.html">创作工作台 ↗</a></div>
-    <div class="languages"><a href="en/index.html" lang="en">EN</a><a lang="ja" href="ja/templates.html">日本語</a></div>
-    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="关注 X · @jnMetaCode">关注 X<span class="x-preview" aria-hidden="true"><img src="assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
-  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目 · jnMetaCode/ai-shortfilm-prompts">GitHub 项目 <span aria-hidden="true">↗</span></a></div>
-  </div>
-  <div class="network"><div class="wrap"><span class="nav-eco">
+    <a class="brand" href="#top"><span aria-hidden="true">🎬</span><b>AI 短片提示词库</b><small>Cinematic Prompt Library</small></a>
+    <span class="nav-eco">
     <span class="eco-lab">同系作品</span>
     <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="aiOlaOla — 免费学 AI 编程">学 AI 编程</a>
     <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Agency Orchestrator — 多智能体编排">AO</a>
     <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Superpowers — Claude Code 技能合集">SP</a>
   </span>
-  <a href="https://os.aiolaola.com/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">OpenShorts ↗</a>
-  </div></div>
+    <div class="routes">
+      <div class="nav-search">
+        <button id="find" aria-label="搜索" aria-controls="q" aria-keyshortcuts="/">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <span>搜索</span>
+        </button>
+      </div>
+      <a href="#lib">提示词库</a><a href="watch.html">样片馆</a><a class="generator" href="build.html#prompt"><span aria-hidden="true">🧩</span>生成器</a>
+    </div>
+    <div class="languages"><a href="en/index.html" lang="en">EN</a><a lang="ja" href="ja/templates.html">日本語</a></div>
+    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="关注 X · @jnMetaCode"><span class="follow-label">关注 X</span><span class="compact-x" aria-hidden="true">X</span><span class="x-preview" aria-hidden="true"><img src="assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
+  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目 · jnMetaCode/ai-shortfilm-prompts"><span aria-hidden="true">★</span> GitHub</a></div>
+  </div>
 </nav>
 <header class="hero wrap">
   <div class="intro">
     <div class="eyebrow">AI SHORT FILM PROMPTS</div>
     <h1>把一句话，写成<br><em>电影感 AI 短片</em></h1>
-    <p>从创意、剧本或现成模板出发。拆分镜头，固定角色与场景，再把每一镜的提示词带到视频模型里。</p>
+    <p>把剧本拆成分镜，统一角色和场景，逐镜写出提示词。也可以先选一份模板，从 21 种题材里找灵感。</p>
     <div class="start-links">
-      <a class="primary" href="build.html?start=idea#screenplay">我只有一个创意 <span>→</span></a>
-      <a href="build.html#screenplay">我已经有剧本</a>
+      <a class="primary" href="build.html?start=idea#screenplay">从创意开始 <span>→</span></a>
+      <a href="build.html#screenplay">粘贴剧本</a>
       <a id="browse" href="#lib">挑选模板 ↓</a>
     </div>
     <div class="more-links">
@@ -121,15 +124,27 @@
     <p id="media-error" role="status" hidden>暂时无法播放，可在逐镜对照中查看关键帧。</p>
   </section>
 </header>
-<main class="wrap" id="lib">
-  <div class="library-head">
-    <h2>提示词库 <span id="count" aria-live="polite">37</span></h2>
-    <label class="search">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-      <input type="search" id="q" aria-label="搜索提示词库" placeholder="搜索题材、手法、案例…" autocomplete="off"><kbd>/</kbd>
-    </label>
+<div class="wrap shortcuts">
+  <div class="cta">
+    <a class="open-builder" href="build.html#prompt"><span aria-hidden="true">🧩</span>提示词生成器</a>
+    <a class="browse-all" href="#lib"><span aria-hidden="true">📚</span>浏览提示词库</a>
+    <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.zh.md#安装claude-code-用户" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⚡</span>安装 Claude Skill</a>
+    <a href="https://os.aiolaola.com/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>开片 OpenShorts</a>
   </div>
-  <nav id="side-nav" aria-label="按分类筛选"></nav>
+  <div class="models"><small>模型参考</small><span>Seedance 2.0</span><span>小云雀</span><span>Sora</span><span>可灵</span><span>即梦</span><span>Veo</span><span>海螺</span><span>Wan</span><span>Runway</span><span>Pika</span></div>
+</div>
+<main class="wrap" id="lib">
+  <aside class="side">
+    <div class="library-head">
+      <h2>分类浏览 <span id="count" aria-live="polite">37</span></h2>
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="q" aria-label="搜索提示词库" placeholder="搜索模板 / 案例…" autocomplete="off"><kbd>/</kbd>
+      </label>
+    </div>
+    <nav id="side-nav" aria-label="按分类筛选"></nav>
+    <div class="studio-link"><a href="build.html">创作工作台 ↗</a></div>
+  </aside>
   <div id="board"></div>
   <div class="return"><a href="#lib">↑ 返回筛选</a><a href="#top">↑ 返回顶部</a></div>
   <noscript><a href="p/index.html">打开所有提示词独立页</a></noscript>
@@ -138,7 +153,6 @@
     <a href="p/cheatsheet.zh.html">拍摄速查表</a>
     <a href="p/faq.zh.html">FAQ</a>
     <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.zh.md#安装claude-code-用户" target="_blank" rel="noopener noreferrer">安装 Claude Skill ↗</a></div>
-    <p>模型参考　 Seedance 2.0 · 小云雀 · Sora · 可灵 · 即梦 · Veo · 海螺 · Wan · Runway · Pika</p>
   </div>
 </main>
 <dialog class="modal" id="modal" aria-labelledby="m-title"><div class="sheet">
@@ -147,9 +161,11 @@
     <div class="lang" id="m-lang">
       <button data-l="zh" aria-pressed="true">中文</button><button data-l="en">EN</button><button data-l="ja">日本語</button>
     </div>
-    <button class="sbtn primary" id="m-copy-prompt">⧉ 复制提示词</button>
-    <button hidden class="sbtn" id="m-negative">复制负面词</button>
-    <button class="sbtn" id="m-copy-all">复制全文</button>
+    <div class="copy-tools">
+      <button class="sbtn primary" id="m-copy-prompt">⧉ 复制提示词</button>
+      <button hidden class="sbtn" id="m-negative">复制负面词</button>
+      <button class="sbtn" id="m-copy-all">复制全文</button>
+    </div>
     <a class="sbtn" id="m-raw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     <button class="x" id="m-close" aria-label="关闭">×</button>
   </div>

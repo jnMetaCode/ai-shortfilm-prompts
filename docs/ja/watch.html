@@ -14,10 +14,11 @@
 <script defer src="../assets/watch.js"></script>
 </head>
 <body>
-<nav><a href="templates.html">AI Short Film Prompts</a><a lang="zh-CN" href="../watch.html">中文</a> <a lang="en" href="../en/watch.html">English</a> <a lang="ja" href="../ja/watch.html">日本語</a></nav>
-<header><h1>プロンプトと生成映像を見比べる</h1><p>6つの作例と同じ物語の2つの映像を無音で紹介。時刻を選び、指示どおりに映った部分と抜けた部分を確認できます。</p>
-<div class="chapters"><a href="#awakening">01　廃墟のロボット、再起動</a> <a href="#companion">02　そばに残った猫</a> <a href="#product-commercial">03　商品広告 · 機械式腕時計</a> <a href="#drone-fpv">04　旅の風景 · 峡谷の空撮</a> <a href="#pet-lifetime-narrative">05　ペット · 一緒に育つ</a> <a href="#micro-drama">06　短編ドラマ · 辞表</a> <a href="#store">A/B　コンビニ</a></div>
-<p><a href="index.html#review">自分の映像に試写メモを付ける →</a></p></header>
+<nav><a href="templates.html#lib">← 素材集</a><a lang="zh-CN" href="../watch.html" aria-current="false">中文</a> <a lang="en" href="../en/watch.html" aria-current="false">English</a> <a lang="ja" href="../ja/watch.html" aria-current="true">日本語</a></nav>
+<header id="clips"><h1>プロンプトと生成映像を見比べる</h1><p>6つの作例と同じ物語の2つの映像を無音で紹介。時刻を選び、指示どおりに映った部分と抜けた部分を確認できます。</p>
+<div class="chapters"><a href="#awakening"><img src="../assets/demo/awakening.jpg" alt=""><span>01</span><b>廃墟のロボット、再起動</b></a><a href="#companion"><img src="../assets/demo/companion.jpg" alt=""><span>02</span><b>そばに残った猫</b></a><a href="#product-commercial"><img src="../assets/demo/product-commercial-250.jpg" alt=""><span>03</span><b>商品広告 · 機械式腕時計</b></a><a href="#drone-fpv"><img src="../assets/demo/drone-fpv-250.jpg" alt=""><span>04</span><b>旅の風景 · 峡谷の空撮</b></a><a href="#pet-lifetime-narrative"><img src="../assets/demo/pet-lifetime-narrative-250.jpg" alt=""><span>05</span><b>ペット · 一緒に育つ</b></a><a href="#micro-drama"><img src="../assets/demo/micro-drama-250.jpg" alt=""><span>06</span><b>短編ドラマ · 辞表</b></a><a href="#store"><img src="../assets/demo/store-cloud-agnes.jpg" alt=""><span>A/B</span><b>コンビニ</b></a></div>
+<div class="watch-actions"><a href="#problems">問題から探す ↓</a>
+<a href="index.html#review">自分の映像に試写メモを付ける →</a></div></header>
 <main><article id="problems">
 <h2>問題から映像を探す</h2>
 <div id="topics" hidden><button type="button" data-topic="all" aria-pressed="true">すべて</button><button type="button" data-topic="subject" aria-pressed="false">被写体・小道具</button><button type="button" data-topic="action" aria-pressed="false">動作</button><button type="button" data-topic="frame" aria-pressed="false">構図・カメラ</button></div>
@@ -54,11 +55,20 @@
 </div></div>
 <a href="#store">人物が消えた例 · コンビニの再試行記録 →</a></article>
 <section id="awakening">
-  <div class="head"><span>01 / 15秒 · ワンカット</span><h2>廃墟のロボット、再起動</h2></div>
+  <div class="head"><span>01 / 15秒 · ワンカット</span><h2>廃墟のロボット、再起動</h2><a href="#clips">↑ 映像一覧</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="廃墟のロボット、再起動"
       poster="../assets/demo/awakening.jpg" src="../assets/demo/awakening.webm"></video>
-      <p>原稿を3秒ごとに区切って比較します。想定モデルは Seedance 2.0。実際の生成設定の記録はありません。</p><a href="../assets/demo/awakening.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/assets/demo-prompt.md">jnMetaCode ↗</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="時刻を選択"></div>
+        <p class="frame-hint">時刻を選んで指示と映像を比較できます。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="index.html?g=sci-fi-space#prompt">関連の作例を編集 →</a>
+      <a href="index.html?g=sci-fi-space&amp;inspect=awakening#review">映像を確認 ↗</a></div>
+      <p>原稿を3秒ごとに区切って比較します。想定モデルは Seedance 2.0。実際の生成設定の記録はありません。</p>
+      <details class="sources"><summary>素材・ダウンロード・練習</summary>
+      <a href="../assets/demo/awakening.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/assets/demo-prompt.md">jnMetaCode ↗</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.5">00.50 s</button>
@@ -152,11 +162,20 @@
     <a href="index.html?g=sci-fi-space&amp;study=awakening#versions">原稿と改稿を比較する →</a>
   </details>
 </section><section id="companion">
-  <div class="head"><span>02 / 13.4秒 · 3カット</span><h2>そばに残った猫</h2></div>
+  <div class="head"><span>02 / 13.4秒 · 3カット</span><h2>そばに残った猫</h2><a href="#clips">↑ 映像一覧</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="そばに残った猫"
       poster="../assets/demo/companion.jpg" src="../assets/demo/companion.webm"></video>
-      <p>OpenShorts で7カットを3カットに再構成。Agnes Video 2.5 Flash に同じ参照画像を渡し、各4秒で生成。横長を指定したが、完成版は縦長の704 × 1088。時刻は編集後の映像に合わせた。</p><a href="../assets/demo/companion.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat">OpenShorts ↗</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="時刻を選択"></div>
+        <p class="frame-hint">時刻を選んで指示と映像を比較できます。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="index.html?g=elderly-cat-companion#prompt">関連の作例を編集 →</a>
+      <a href="index.html?g=elderly-cat-companion&amp;inspect=companion#review">映像を確認 ↗</a></div>
+      <p>OpenShorts で7カットを3カットに再構成。Agnes Video 2.5 Flash に同じ参照画像を渡し、各4秒で生成。横長を指定したが、完成版は縦長の704 × 1088。時刻は編集後の映像に合わせた。</p>
+      <details class="sources"><summary>素材・ダウンロード・練習</summary>
+      <a href="../assets/demo/companion.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat">OpenShorts ↗</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="1.3">01.30 s</button>
@@ -199,16 +218,25 @@
     <a href="index.html?g=elderly-cat-companion&amp;study=companion#versions">原稿と改稿を比較する →</a>
   </details>
 </section><section id="product-commercial">
-  <div class="head"><span>03 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>商品広告 · 機械式腕時計</h2></div>
+  <div class="head"><span>03 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>商品広告 · 機械式腕時計</h2><a href="#clips">↑ 映像一覧</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="商品広告 · 機械式腕時計"
       poster="../assets/demo/product-commercial-250.jpg" src="../assets/demo/product-commercial.webm"></video>
-      <p>10秒分の4拍を4秒で生成。指と竜頭の接点に注目。</p><a href="../assets/demo/product-commercial.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/product-commercial.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="時刻を選択"></div>
+        <p class="frame-hint">時刻を選んで指示と映像を比較できます。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="index.html?g=product-commercial#prompt">関連の作例を編集 →</a>
+      <a href="index.html?g=product-commercial&amp;inspect=product-commercial#review">映像を確認 ↗</a></div>
+      <p>10秒分の4拍を4秒で生成。指と竜頭の接点に注目。</p>
+      <details class="sources"><summary>素材・ダウンロード・練習</summary>
+      <a href="../assets/demo/product-commercial.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/product-commercial.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
       <a href="index.html?g=product-commercial#storyboard">絵コンテで3カットを練習 →</a></p><a href="index.html?g=product-commercial&amp;demo=watch#storyboard">腕時計の絵コンテを再生・編集 →</a><p><a href="index.html?g=product-commercial&amp;demo=inspection">カット別の確認一覧を試す →</a></p><details id="watch-cut-study"><summary>編集記録 · 4.5秒の絵コンテから107コマへ</summary>
       <p>既存の腕時計の映像を1秒と3秒で分け、再結合しました。毎秒24コマで各24、48、35コマ。最後のカットは予定より1コマ短く、練習字幕は実尺の4.239秒で消えます。</p>
       <p>今回は編集と字幕の焼き込みのみで、モデルは呼び出していません。元の生成費用は不明です。竜頭の回転は判別できず、改稿案は未検証です。</p>
       <a href="../assets/cuts/watch-ja.webm">字幕付きの編集結果を再生 →</a> ·
-      <a href="index.html?g=product-commercial&amp;demo=director#storyboard">3カットの練習を開く →</a></details>
+      <a href="index.html?g=product-commercial&amp;demo=director#storyboard">3カットの練習を開く →</a></details></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -308,12 +336,21 @@ blurry, low resolution, soft focus, watermark, text overlay, subtitles, logo, ov
     <a href="index.html?g=product-commercial&amp;study=product-commercial#versions">原稿と改稿を比較する →</a>
   </details>
 </section><section id="drone-fpv">
-  <div class="head"><span>04 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>旅の風景 · 峡谷の空撮</h2></div>
+  <div class="head"><span>04 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>旅の風景 · 峡谷の空撮</h2><a href="#clips">↑ 映像一覧</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="旅の風景 · 峡谷の空撮"
       poster="../assets/demo/drone-fpv-250.jpg" src="../assets/demo/drone-fpv.webm"></video>
-      <p>原稿は約10秒。岩が流れる速さと川が見える瞬間を比べる。</p><a href="../assets/demo/drone-fpv.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/drone-fpv.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
-      <a href="index.html?g=drone-fpv#storyboard">絵コンテで3カットを練習 →</a></p>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="時刻を選択"></div>
+        <p class="frame-hint">時刻を選んで指示と映像を比較できます。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="index.html?g=drone-fpv#prompt">関連の作例を編集 →</a>
+      <a href="index.html?g=drone-fpv&amp;inspect=drone-fpv#review">映像を確認 ↗</a></div>
+      <p>原稿は約10秒。岩が流れる速さと川が見える瞬間を比べる。</p>
+      <details class="sources"><summary>素材・ダウンロード・練習</summary>
+      <a href="../assets/demo/drone-fpv.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/drone-fpv.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
+      <a href="index.html?g=drone-fpv#storyboard">絵コンテで3カットを練習 →</a></p></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -403,12 +440,21 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated 
     <a href="index.html?g=drone-fpv&amp;study=drone-fpv#versions">原稿と改稿を比較する →</a>
   </details>
 </section><section id="pet-lifetime-narrative">
-  <div class="head"><span>05 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>ペット · 一緒に育つ</h2></div>
+  <div class="head"><span>05 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>ペット · 一緒に育つ</h2><a href="#clips">↑ 映像一覧</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="ペット · 一緒に育つ"
       poster="../assets/demo/pet-lifetime-narrative-250.jpg" src="../assets/demo/pet-lifetime-narrative.webm"></video>
-      <p>一生を描く7カットの短縮版。同じ犬だとわかる目印を探す。</p><a href="../assets/demo/pet-lifetime-narrative.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/pet-lifetime-narrative.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
-      <a href="index.html?g=pet-lifetime-narrative#storyboard">絵コンテで3カットを練習 →</a></p>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="時刻を選択"></div>
+        <p class="frame-hint">時刻を選んで指示と映像を比較できます。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="index.html?g=pet-lifetime-narrative#prompt">関連の作例を編集 →</a>
+      <a href="index.html?g=pet-lifetime-narrative&amp;inspect=pet-lifetime-narrative#review">映像を確認 ↗</a></div>
+      <p>一生を描く7カットの短縮版。同じ犬だとわかる目印を探す。</p>
+      <details class="sources"><summary>素材・ダウンロード・練習</summary>
+      <a href="../assets/demo/pet-lifetime-narrative.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/pet-lifetime-narrative.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
+      <a href="index.html?g=pet-lifetime-narrative#storyboard">絵コンテで3カットを練習 →</a></p></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -518,12 +564,21 @@ blurry, low resolution, soft focus, watermark, text overlay, subtitles, logo, di
     <a href="index.html?g=pet-lifetime-narrative&amp;study=pet-lifetime-narrative#versions">原稿と改稿を比較する →</a>
   </details>
 </section><section id="micro-drama">
-  <div class="head"><span>06 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>短編ドラマ · 辞表</h2></div>
+  <div class="head"><span>06 / MiniMax-H3 · 768P · 16:9 · 設定4秒、プレビュー4.46秒</span><h2>短編ドラマ · 辞表</h2><a href="#clips">↑ 映像一覧</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="短編ドラマ · 辞表"
       poster="../assets/demo/micro-drama-250.jpg" src="../assets/demo/micro-drama.webm"></video>
-      <p>原稿は縦12秒、生成設定は横4秒。無音なのでセリフの内容は確認できない。</p><a href="../assets/demo/micro-drama.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/micro-drama.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
-      <a href="index.html?g=micro-drama#storyboard">絵コンテで3カットを練習 →</a></p><a href="index.html?g=micro-drama&amp;demo=cast#storyboard">2人の人物設定を練習 →</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="時刻を選択"></div>
+        <p class="frame-hint">時刻を選んで指示と映像を比較できます。</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="index.html?g=micro-drama#prompt">関連の作例を編集 →</a>
+      <a href="index.html?g=micro-drama&amp;inspect=micro-drama#review">映像を確認 ↗</a></div>
+      <p>原稿は縦12秒、生成設定は横4秒。無音なのでセリフの内容は確認できない。</p>
+      <details class="sources"><summary>素材・ダウンロード・練習</summary>
+      <a href="../assets/demo/micro-drama.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/micro-drama.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">生成スクリプト ↗</a> ·
+      <a href="index.html?g=micro-drama#storyboard">絵コンテで3カットを練習 →</a></p><a href="index.html?g=micro-drama&amp;demo=cast#storyboard">2人の人物設定を練習 →</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -633,6 +688,6 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, theatrical ove
   <span role="status"></span></details>
   <a href="https://github.com/jnMetaCode/openshorts/tree/e940fc320396e7a171138844ddb0767a2e2946a7/docs/cases/drama-convenience-store">OpenShorts ↗</a> · <a href="index.html#versions">自分の2案を比較 →</a>
 </article></main>
-<footer><a href="index.html?g=elderly-cat-companion">祖母と猫の作例を編集 →</a>
+<footer><a href="#clips">↑ 映像一覧</a><a href="index.html?g=elderly-cat-companion">祖母と猫の作例を編集 →</a>
 <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/CONTRIBUTING.md">投稿ガイド ↗</a></footer>
 </body></html>

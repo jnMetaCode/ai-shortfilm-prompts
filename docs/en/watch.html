@@ -14,10 +14,11 @@
 <script defer src="../assets/watch.js"></script>
 </head>
 <body>
-<nav><a href="index.html">AI Short Film Prompts</a><a lang="zh-CN" href="../watch.html">中文</a> <a lang="en" href="../en/watch.html">English</a> <a lang="ja" href="../ja/watch.html">日本語</a></nav>
-<header><h1>From prompt to footage</h1><p>Six shot studies and a pair of alternate takes, all silent. Choose a time to check what made it into the frame.</p>
-<div class="chapters"><a href="#awakening">01　Scavenger Awakening</a> <a href="#companion">02　The One Who Stayed</a> <a href="#product-commercial">03　Product · Mechanical watch</a> <a href="#drone-fpv">04　Travel · Canyon flight</a> <a href="#pet-lifetime-narrative">05　Pets · Growing up</a> <a href="#micro-drama">06　Drama · The resignation</a> <a href="#store">A/B　Night shop</a></div>
-<p><a href="build.html#review">Review your own clip →</a></p></header>
+<nav><a href="index.html#lib">← Prompt library</a><a lang="zh-CN" href="../watch.html" aria-current="false">中文</a> <a lang="en" href="../en/watch.html" aria-current="true">English</a> <a lang="ja" href="../ja/watch.html" aria-current="false">日本語</a></nav>
+<header id="clips"><h1>From prompt to footage</h1><p>Six shot studies and a pair of alternate takes, all silent. Choose a time to check what made it into the frame.</p>
+<div class="chapters"><a href="#awakening"><img src="../assets/demo/awakening.jpg" alt=""><span>01</span><b>Scavenger Awakening</b></a><a href="#companion"><img src="../assets/demo/companion.jpg" alt=""><span>02</span><b>The One Who Stayed</b></a><a href="#product-commercial"><img src="../assets/demo/product-commercial-250.jpg" alt=""><span>03</span><b>Product · Mechanical watch</b></a><a href="#drone-fpv"><img src="../assets/demo/drone-fpv-250.jpg" alt=""><span>04</span><b>Travel · Canyon flight</b></a><a href="#pet-lifetime-narrative"><img src="../assets/demo/pet-lifetime-narrative-250.jpg" alt=""><span>05</span><b>Pets · Growing up</b></a><a href="#micro-drama"><img src="../assets/demo/micro-drama-250.jpg" alt=""><span>06</span><b>Drama · The resignation</b></a><a href="#store"><img src="../assets/demo/store-cloud-agnes.jpg" alt=""><span>A/B</span><b>Night shop</b></a></div>
+<div class="watch-actions"><a href="#problems">Browse by issue ↓</a>
+<a href="build.html#review">Review your own clip →</a></div></header>
 <main><article id="problems">
 <h2>Find a problem in the footage</h2>
 <div id="topics" hidden><button type="button" data-topic="all" aria-pressed="true">All</button><button type="button" data-topic="subject" aria-pressed="false">Subject &amp; props</button><button type="button" data-topic="action" aria-pressed="false">Action</button><button type="button" data-topic="frame" aria-pressed="false">Camera</button></div>
@@ -54,11 +55,20 @@
 </div></div>
 <a href="#store">Missing character · Night shop retry log →</a></article>
 <section id="awakening">
-  <div class="head"><span>01 / 15 s · One take</span><h2>Scavenger Awakening</h2></div>
+  <div class="head"><span>01 / 15 s · One take</span><h2>Scavenger Awakening</h2><a href="#clips">↑ All clips</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="Scavenger Awakening"
       poster="../assets/demo/awakening.jpg" src="../assets/demo/awakening.webm"></video>
-      <p>The prompt uses five three-second beats. It targets Seedance 2.0. The run settings were not recorded.</p><a href="../assets/demo/awakening.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/assets/demo-prompt.md">jnMetaCode ↗</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="Select a timestamp"></div>
+        <p class="frame-hint">Pick a time to compare the prompt with the frame.</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=sci-fi-space#prompt">Use related template →</a>
+      <a href="build.html?g=sci-fi-space&amp;inspect=awakening#review">Inspect clip ↗</a></div>
+      <p>The prompt uses five three-second beats. It targets Seedance 2.0. The run settings were not recorded.</p>
+      <details class="sources"><summary>Sources, download &amp; exercises</summary>
+      <a href="../assets/demo/awakening.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/assets/demo-prompt.md">jnMetaCode ↗</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.5">00.50 s</button>
@@ -152,11 +162,20 @@
     <a href="build.html?g=sci-fi-space&amp;study=awakening#versions">Compare the original and revision →</a>
   </details>
 </section><section id="companion">
-  <div class="head"><span>02 / 13.4 s · Three shots</span><h2>The One Who Stayed</h2></div>
+  <div class="head"><span>02 / 13.4 s · Three shots</span><h2>The One Who Stayed</h2><a href="#clips">↑ All clips</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="The One Who Stayed"
       poster="../assets/demo/companion.jpg" src="../assets/demo/companion.webm"></video>
-      <p>OpenShorts adapted seven shots into three. Each Agnes Video 2.5 Flash request used four seconds and the same reference image. A landscape request yielded portrait footage (704 × 1088). Times follow the edit.</p><a href="../assets/demo/companion.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat">OpenShorts ↗</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="Select a timestamp"></div>
+        <p class="frame-hint">Pick a time to compare the prompt with the frame.</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=elderly-cat-companion#prompt">Use related template →</a>
+      <a href="build.html?g=elderly-cat-companion&amp;inspect=companion#review">Inspect clip ↗</a></div>
+      <p>OpenShorts adapted seven shots into three. Each Agnes Video 2.5 Flash request used four seconds and the same reference image. A landscape request yielded portrait footage (704 × 1088). Times follow the edit.</p>
+      <details class="sources"><summary>Sources, download &amp; exercises</summary>
+      <a href="../assets/demo/companion.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat">OpenShorts ↗</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="1.3">01.30 s</button>
@@ -199,16 +218,25 @@
     <a href="build.html?g=elderly-cat-companion&amp;study=companion#versions">Compare the original and revision →</a>
   </details>
 </section><section id="product-commercial">
-  <div class="head"><span>03 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Product · Mechanical watch</h2></div>
+  <div class="head"><span>03 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Product · Mechanical watch</h2><a href="#clips">↑ All clips</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="Product · Mechanical watch"
       poster="../assets/demo/product-commercial-250.jpg" src="../assets/demo/product-commercial.webm"></video>
-      <p>Four beats written for 10 seconds share a four-second request. Watch the crown.</p><a href="../assets/demo/product-commercial.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/product-commercial.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="Select a timestamp"></div>
+        <p class="frame-hint">Pick a time to compare the prompt with the frame.</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=product-commercial#prompt">Use related template →</a>
+      <a href="build.html?g=product-commercial&amp;inspect=product-commercial#review">Inspect clip ↗</a></div>
+      <p>Four beats written for 10 seconds share a four-second request. Watch the crown.</p>
+      <details class="sources"><summary>Sources, download &amp; exercises</summary>
+      <a href="../assets/demo/product-commercial.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/product-commercial.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
       <a href="build.html?g=product-commercial#storyboard">Try the three-shot storyboard exercise →</a></p><a href="build.html?g=product-commercial&amp;demo=watch#storyboard">Play and edit the watch storyboard →</a><p><a href="build.html?g=product-commercial&amp;demo=inspection">Try the shot review queue →</a></p><details id="watch-cut-study"><summary>Editing log · From a 4.5 s board to 107 frames</summary>
       <p>We split the existing watch clip at 1 and 3 seconds and reassembled it. At 24 fps the shots contain 24, 48 and 35 frames. The third is one frame shorter than planned. Its practice caption ends at 4.239 s.</p>
       <p>This edit adds captions without calling a model. Original generation cost is unknown. Crown rotation is still unclear. The prompt revision remains untested.</p>
       <a href="../assets/cuts/watch-en.webm">Play the captioned cut →</a> ·
-      <a href="build.html?g=product-commercial&amp;demo=director#storyboard">Open the three-shot exercise →</a></details>
+      <a href="build.html?g=product-commercial&amp;demo=director#storyboard">Open the three-shot exercise →</a></details></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -308,12 +336,21 @@ blurry, low resolution, soft focus, watermark, text overlay, subtitles, logo, ov
     <a href="build.html?g=product-commercial&amp;study=product-commercial#versions">Compare the original and revision →</a>
   </details>
 </section><section id="drone-fpv">
-  <div class="head"><span>04 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Travel · Canyon flight</h2></div>
+  <div class="head"><span>04 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Travel · Canyon flight</h2><a href="#clips">↑ All clips</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="Travel · Canyon flight"
       poster="../assets/demo/drone-fpv-250.jpg" src="../assets/demo/drone-fpv.webm"></video>
-      <p>The script spans 10 seconds. Compare passing rock edges with the first glimpse of the river.</p><a href="../assets/demo/drone-fpv.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/drone-fpv.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
-      <a href="build.html?g=drone-fpv#storyboard">Try the three-shot storyboard exercise →</a></p>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="Select a timestamp"></div>
+        <p class="frame-hint">Pick a time to compare the prompt with the frame.</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=drone-fpv#prompt">Use related template →</a>
+      <a href="build.html?g=drone-fpv&amp;inspect=drone-fpv#review">Inspect clip ↗</a></div>
+      <p>The script spans 10 seconds. Compare passing rock edges with the first glimpse of the river.</p>
+      <details class="sources"><summary>Sources, download &amp; exercises</summary>
+      <a href="../assets/demo/drone-fpv.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/drone-fpv.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
+      <a href="build.html?g=drone-fpv#storyboard">Try the three-shot storyboard exercise →</a></p></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -403,12 +440,21 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated 
     <a href="build.html?g=drone-fpv&amp;study=drone-fpv#versions">Compare the original and revision →</a>
   </details>
 </section><section id="pet-lifetime-narrative">
-  <div class="head"><span>05 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Pets · Growing up</h2></div>
+  <div class="head"><span>05 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Pets · Growing up</h2><a href="#clips">↑ All clips</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="Pets · Growing up"
       poster="../assets/demo/pet-lifetime-narrative-250.jpg" src="../assets/demo/pet-lifetime-narrative.webm"></video>
-      <p>Seven shots span a lifetime. What identifies the same dog across cuts?</p><a href="../assets/demo/pet-lifetime-narrative.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/pet-lifetime-narrative.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
-      <a href="build.html?g=pet-lifetime-narrative#storyboard">Try the three-shot storyboard exercise →</a></p>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="Select a timestamp"></div>
+        <p class="frame-hint">Pick a time to compare the prompt with the frame.</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=pet-lifetime-narrative#prompt">Use related template →</a>
+      <a href="build.html?g=pet-lifetime-narrative&amp;inspect=pet-lifetime-narrative#review">Inspect clip ↗</a></div>
+      <p>Seven shots span a lifetime. What identifies the same dog across cuts?</p>
+      <details class="sources"><summary>Sources, download &amp; exercises</summary>
+      <a href="../assets/demo/pet-lifetime-narrative.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/pet-lifetime-narrative.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
+      <a href="build.html?g=pet-lifetime-narrative#storyboard">Try the three-shot storyboard exercise →</a></p></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -518,12 +564,21 @@ blurry, low resolution, soft focus, watermark, text overlay, subtitles, logo, di
     <a href="build.html?g=pet-lifetime-narrative&amp;study=pet-lifetime-narrative#versions">Compare the original and revision →</a>
   </details>
 </section><section id="micro-drama">
-  <div class="head"><span>06 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Drama · The resignation</h2></div>
+  <div class="head"><span>06 / MiniMax-H3 · 768P · 16:9 · 4 s requested, 4.46 s preview</span><h2>Drama · The resignation</h2><a href="#clips">↑ All clips</a></div>
   <div class="compare">
     <div class="screen"><video controls muted playsinline preload="none" aria-label="Drama · The resignation"
       poster="../assets/demo/micro-drama-250.jpg" src="../assets/demo/micro-drama.webm"></video>
-      <p>A 12-second vertical script met a four-second landscape setting. These silent frames cannot verify the spoken line.</p><a href="../assets/demo/micro-drama.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/micro-drama.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
-      <a href="build.html?g=micro-drama#storyboard">Try the three-shot storyboard exercise →</a></p><a href="build.html?g=micro-drama&amp;demo=cast#storyboard">Try a two-person cast exercise →</a>
+      <div class="frame-tools" hidden>
+        <div class="frame-times" role="group" aria-label="Select a timestamp"></div>
+        <p class="frame-hint">Pick a time to compare the prompt with the frame.</p>
+        <div class="frame-note" hidden><b></b><p></p></div>
+      </div>
+      <div class="practice"><a href="build.html?g=micro-drama#prompt">Use related template →</a>
+      <a href="build.html?g=micro-drama&amp;inspect=micro-drama#review">Inspect clip ↗</a></div>
+      <p>A 12-second vertical script met a four-second landscape setting. These silent frames cannot verify the spoken line.</p>
+      <details class="sources"><summary>Sources, download &amp; exercises</summary>
+      <a href="../assets/demo/micro-drama.webm" download>↓ WebM</a> · <a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews/micro-drama.mp4">agency-orchestrator ↗</a><p><a href="https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs">Generation script ↗</a> ·
+      <a href="build.html?g=micro-drama#storyboard">Try the three-shot storyboard exercise →</a></p><a href="build.html?g=micro-drama&amp;demo=cast#storyboard">Try a two-person cast exercise →</a></details>
     </div>
     <div><ol><li>
       <div class="cue"><button disabled data-at="0.25">00.25 s</button>
@@ -633,6 +688,6 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, theatrical ove
   <span role="status"></span></details>
   <a href="https://github.com/jnMetaCode/openshorts/tree/e940fc320396e7a171138844ddb0767a2e2946a7/docs/cases/drama-convenience-store">OpenShorts ↗</a> · <a href="build.html#versions">Compare your own takes →</a>
 </article></main>
-<footer><a href="build.html?g=elderly-cat-companion">Adapt the grandmother and cat story →</a>
+<footer><a href="#clips">↑ All clips</a><a href="build.html?g=elderly-cat-companion">Adapt the grandmother and cat story →</a>
 <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
 </body></html>
