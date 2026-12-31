@@ -1,5 +1,6 @@
 """Check what the static server actually ships, including links emitted from Markdown."""
 import json
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
@@ -28,7 +29,9 @@ class Page(HTMLParser):
 
 class Site(unittest.TestCase):
     def test_references(self):
-        pages = {p: Page(p) for p in DOCS.rglob("*.html")}
+        # Match Git's exact filenames even on a case-insensitive Mac volume.
+        files = {p for p in DOCS.rglob("*") if p.is_file()}
+        pages = {p: Page(p) for p in files if p.suffix == ".html"}
         bad = []
         for path, page in pages.items():
             for url in page.links:
@@ -36,15 +39,21 @@ class Site(unittest.TestCase):
                 if link.scheme or link.netloc:
                     continue
                 name = unquote(link.path)
-                target = ((DOCS if name.startswith("/") else path.parent) / name.lstrip("/")).resolve() if name else path
+                base = DOCS if name.startswith("/") else path.parent
+                target = Path(os.path.abspath(base / name.lstrip("/"))) if name else path
                 if target.is_dir():
                     target /= "index.html"
-                if not target.is_file() or not target.is_relative_to(DOCS):
+                if target not in files or not target.resolve().is_relative_to(DOCS):
                     bad.append((path.name, url))
                 elif target in pages and link.fragment:
                     if unquote(link.fragment) not in pages[target].ids:
                         bad.append((path.name, url))
         self.assertFalse(bad, bad)
+
+    def test_japanese_skill_keeps_external_source(self):
+        guide = Page(DOCS / "ja" / "guide.html")
+        self.assertIn("https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/"
+                      "skills/shortfilm-prompt/SKILL.md", guide.links)
 
     def test_judge(self):
         n = len(CHECKLIST)

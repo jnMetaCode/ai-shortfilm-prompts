@@ -13,6 +13,7 @@ convention intact). Usage:
     python3 scripts/generate_pages.py
 """
 import os, re, glob, html as _html
+from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -416,9 +417,9 @@ def write_japanese_guide(genres):
             url = url[len(SITE + "/ja/"):]
             if url.startswith("?"):
                 url = "index.html" + url
-        elif url.endswith(".md"):
+        elif url.endswith(".md") and not (urlsplit(url).scheme or urlsplit(url).netloc):
             name = os.path.basename(url)
-            url = links.get(name, "../p/" + name[:-3] + ".html")
+            url = links.get(name, "../p/" + slug_of(name) + ".html")
         return "](" + url + ")"
     # Store both the unchanged Markdown and the HTML with local link targets.
     articles = {}

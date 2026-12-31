@@ -10,8 +10,8 @@
 > 一记硬切黑场、一拍标题。换掉世界,保住节奏。
 >
 > *延伸阅读(只取灵感,未照搬——全部用我们的结构重写):
-> [snubroot/Veo-3-Prompting-Guide](https://github.com/snubroot/Veo-3-Prompting-Guide)
-> 里的电影感/营销预告片分类(只取结构)以及
+> `snubroot/Veo-3-Prompting-Guide`
+> 里的电影感/营销预告片分类（仅参考结构，原链接已失效）以及
 > [zhangchenchen/awesome_sora2_prompt](https://github.com/zhangchenchen/awesome_sora2_prompt)
 > (MIT)。*
 >
