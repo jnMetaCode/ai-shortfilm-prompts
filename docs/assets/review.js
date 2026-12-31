@@ -99,11 +99,17 @@ function attachReview({t, output, download, name, changed, shot, genre, fitsRevi
     slow.setAttribute('aria-pressed','false');
     refresh();
   }
-  video.onloadedmetadata = () => {
+  function seekExample() {
+    // WebKit can fire loadedmetadata before a seekable frame exists.
+    if (video.readyState===1 && !video.seekable.length) return;
     if (exampleTime!==undefined && video.duration>exampleTime) {
       video.currentTime=exampleTime;
       exampleTime=undefined;
     }
+  }
+  video.addEventListener('loadeddata',seekExample);
+  video.onloadedmetadata = () => {
+    seekExample();
     transport.hidden=!url || !Number.isFinite(video.duration);
     video.ontimeupdate();
     refresh();
@@ -359,8 +365,17 @@ function attachReview({t, output, download, name, changed, shot, genre, fitsRevi
         url=(document.documentElement.lang==='zh-CN'?'./':'../')+'assets/demo/'+slug+'.webm';
         mediaRevision++;
         video.muted=true;
-        video.preload='metadata';
-        video.src=url;
+        video.preload='auto';
+        const revision=mediaRevision;
+        loadDemoSource(url,src=>{
+          // Closing the exercise or choosing another clip cancels this result.
+          if (!url || revision!==mediaRevision) {
+            if (src.startsWith('blob:')) URL.revokeObjectURL(src);
+            return;
+          }
+          url=src;
+          video.src=url;
+        });
         video.hidden=remove.hidden=false;
         practice.textContent=t('无声样片练习','Silent clip exercise','無音の確認練習')+' · '+label+' · '+exercise.at+' s';
       }

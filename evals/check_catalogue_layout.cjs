@@ -1,9 +1,47 @@
 // Optional Playwright regression check for the served HTML and CSS, including file://.
 const {chromium, firefox, webkit}=require('playwright');
-const {pathToFileURL}=require('node:url');
+const {pathToFileURL,fileURLToPath}=require('node:url');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const docs=pathToFileURL(path.resolve(__dirname,'../docs')+path.sep);
+
+// Emulate a static host that ignores Range requests and serves the whole WebM.
+async function checkHostedClips(page, gallery, editor){
+  const site='https://shortfilm.test/';
+  await page.route(site+'**',route=>{
+    const url=new URL(route.request().url());
+    const file=new URL(url.pathname.slice(1),docs);
+    if(!file.href.startsWith(docs.href)) return route.abort();
+    return route.fulfill({status:200,path:fileURLToPath(file)});
+  });
+  await page.goto(new URL(gallery.replace(/[^/]+$/, 'watch.html'),site).href);
+  const section=page.locator('#product-commercial');
+  const buttons=section.locator('.frame-times button');
+  await buttons.nth(1).evaluate(b=>{b.click();b.nextElementSibling.click()});
+  const target=Number(await section.locator('[data-at]').nth(2).getAttribute('data-at'));
+  await page.waitForFunction(t=>{
+    const v=document.querySelector('#product-commercial video');
+    return !v.seeking && v.readyState>=2 && Math.abs(v.currentTime-t)<.04;
+  },target);
+  assert.equal(await buttons.nth(2).getAttribute('aria-pressed'),'true');
+  await page.locator('#store').scrollIntoViewIfNeeded();
+  await page.locator('#store .transport button:last-child').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('#store video')].every(v=>
+    !v.seeking && v.readyState>=2 && Math.abs(v.currentTime/v.duration-.85)<.01));
+  const review=await section.locator('.practice a').last().getAttribute('href');
+  assert.ok(review.startsWith(path.basename(editor)+'?'));
+  await page.goto(new URL(review,page.url()).href);
+  await page.waitForFunction(()=>{
+    const v=document.getElementById('review-video');
+    const cue=window.FILM_STUDIES['product-commercial'].at;
+    return !v.seeking && v.readyState>=2 && Math.abs(v.currentTime-cue)<.04;
+  }).catch(async error=>{
+    const state=await page.locator('#review-video').evaluate(v=>({
+      time:v.currentTime, ready:v.readyState, seeking:v.seeking, error:v.error?.message
+    }));
+    throw new Error(editor+' review '+JSON.stringify(state),{cause:error});
+  });
+}
 
 async function check(engine){
   const browser=await engine.launch();
@@ -125,6 +163,8 @@ async function check(engine){
         assert.equal(await page.locator('.card').count(),1);
         console.log(engine.name(),gallery,editor,'OK');
       }
+      await checkHostedClips(page,gallery,editor);
+      console.log(engine.name(),gallery,'HTTP 200 video seeks OK');
       await page.close();
     }
     assert.deepEqual(errors,[]);

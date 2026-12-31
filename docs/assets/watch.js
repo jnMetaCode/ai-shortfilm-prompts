@@ -29,7 +29,7 @@ for (const section of document.querySelectorAll('section')) {
     return shortcut;
   });
   tools.hidden = false;
-  let current, pending;
+  let current, pending, loading = false, prepared = false;
   function mark(active) {
     if (current === active) return;
     current = active;
@@ -46,7 +46,7 @@ for (const section of document.querySelectorAll('section')) {
     note.querySelector('p').textContent = row.querySelector('p').textContent;
   }
   function seek() {
-    if (!pending) return;
+    if (!pending || loading || (video.readyState === 1 && !video.seekable.length)) return;
     const active = pending;
     pending = null;
     video.pause();
@@ -54,19 +54,32 @@ for (const section of document.querySelectorAll('section')) {
     mark(active);
   }
   video.addEventListener('loadedmetadata', seek);
+  video.addEventListener('loadeddata', seek);
   function select(button, fromList) {
     if (fromList && matchMedia('(max-width:780px)').matches) {
       video.scrollIntoView({block:'start'});
       shortcuts[buttons.indexOf(button)].focus({preventScroll:true});
     }
     if (video.error) return;
-    if (video.readyState) {
-      pending = button;
-      seek();
-    } else {
-      const loading = !!pending;
-      pending = button;
-      if (!loading) video.load();
+    const waiting = !!pending;
+    pending = button;
+    if (loading) return;
+    if (!prepared && /^https?:$/.test(location.protocol)) {
+      loading = true;
+      video.pause();
+      tools.setAttribute('aria-busy', 'true');
+      loadDemoSource(video.src, src => {
+        prepared = true;
+        loading = false;
+        tools.removeAttribute('aria-busy');
+        video.preload = 'auto';
+        video.src = src;
+        video.load();
+      });
+    } else if (video.readyState) seek();
+    else if (!waiting) {
+      video.preload = 'auto';
+      video.load();
     }
   }
   buttons.forEach((button, i) => {
@@ -108,6 +121,21 @@ if (store) {
   const videos = [...document.querySelectorAll('#store video')];
   const translate = (zh,en,ja) => ({'zh-CN':zh,en,ja})[document.documentElement.lang];
   pairTransport(store, videos, translate);
+  // Keep the A/B pair off the network until it is near the viewport.
+  function preparePair() {
+    for (const clip of videos) loadDemoSource(clip.getAttribute('src'), src => {
+      clip.preload = 'metadata';
+      clip.src = src;
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      near.disconnect();
+      preparePair();
+    }, {rootMargin:'480px'});
+    near.observe(document.getElementById('store'));
+  } else preparePair();
   for (const clip of videos) clip.onplay = () => {
     for (const other of document.querySelectorAll('section video')) if (!other.paused) other.pause();
   };

@@ -1,3 +1,19 @@
+// Some static hosts return 200 for WebM byte ranges. Chromium then clamps
+// every seek to zero. Buffer only our short bundled demos, never user files.
+function loadDemoSource(src, attach) {
+  if (!/^https?:$/.test(location.protocol) || !window.fetch || !URL.createObjectURL) {
+    attach(src);
+    return;
+  }
+  fetch(src, {mode:'same-origin'}).then(response => {
+    if (!response.ok) throw Error('Demo unavailable');
+    return response.blob();
+  }).then(blob => {
+    if (!blob.size || !blob.type.startsWith('video/')) throw Error('Invalid demo');
+    return URL.createObjectURL(blob);
+  }).then(attach, () => attach(src));
+}
+
 // Match equal lines in order. Cap the table so a large pasted script cannot freeze the editor.
 function compareLines(before, after) {
   const a = before ? before.split('\n') : [], b = after ? after.split('\n') : [];

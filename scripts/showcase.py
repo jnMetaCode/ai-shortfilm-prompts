@@ -77,7 +77,7 @@ def store_demo(tr, assets, builder):
     for i, (slug, _) in enumerate(STORE_POSTERS):
         title_side = ["A · MiniMax-H3 UD-Q2_K_XL · 7 s", "B · Agnes Video 2.5 Flash · 13.4 s"][i]
         pair += f"""<div class="version"><h3>{title_side}</h3>
-  <video controls muted playsinline preload="metadata" aria-label="{title_side}"
+  <video controls muted playsinline preload="none" aria-label="{title_side}"
     poster="{assets}demo/{slug}.jpg" src="{assets}demo/{slug}.webm"></video>
   <details><summary>{tr(["查看观察记录","View observations","観察記録を見る"])}</summary><p>{tr(notes[i])}</p></details></div>"""
     return f"""<article class="studio" id="store">
