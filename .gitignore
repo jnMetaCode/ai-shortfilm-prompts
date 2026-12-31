@@ -53,3 +53,9 @@ assets/问题登记/
 .dev.vars
 .env
 .env.*
+
+# Local extracted studio and its downloadable archive
+/dist/offline-studio/
+
+# Local animation exports and production sources
+/dist/companion-film/

@@ -75,7 +75,7 @@ def parse_variables(block: str) -> list:
         if len(cells) < 2 or set(cells[0]) <= set("-: "):
             continue
         name = re.sub(r"[`{}]", "", cells[0]).strip()
-        if not name or name in ("变量", "Variable", "项"):
+        if not name or name in ("变量", "Variable", "项", "変数"):
             continue
         # 变量名应当是标识符样式；表头/说明行会被这一条挡掉
         if not re.fullmatch(r"[A-Za-z0-9_一-龥\- ]{1,40}", name):
@@ -102,14 +102,34 @@ def first_paragraph(md: str) -> str:
 
 def build() -> None:
     items = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "templates", "*.md"))):
-        rel = os.path.relpath(path, ROOT)
+    # Preserve the existing EN/ZH order. Japanese exercises live in a subdirectory.
+    paths = sorted(glob.glob(os.path.join(ROOT, "templates", "*.md")))
+    paths.extend(sorted(glob.glob(os.path.join(ROOT, "templates", "ja", "*.md"))))
+    for path in paths:
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
         base = os.path.basename(path)
         lang = "zh" if base.endswith(".zh.md") else "en"
         slug = base[:-6] if lang == "zh" else base[:-3]
-        md = open(path, encoding="utf-8").read()
+        with open(path, encoding="utf-8") as f:
+            md = f.read()
         title_m = re.match(r"^#\s+(.+)", md)
-        prompt = section(md, PROMPT_HEADING)
+        if base == "project-planner.ja.md":
+            lang, slug = "ja", "project-planner"
+            variables = prompt = ""
+            description = first_paragraph(md)
+            source = SITE + "/ja/guide.html#planner"
+        elif rel.startswith("templates/ja/"):
+            lang = "ja"
+            variables, _, body = md.partition("## 動画生成プロンプト")
+            prompt, _, negative = body.partition("### ネガティブプロンプト")
+            prompt = prompt.strip()
+            description = next((s for s in prompt.splitlines() if s and not s.startswith("#")), "")
+            source = f"{SITE}/ja/library.html#{slug}"
+        else:
+            variables = section(md, VAR_HEADING)
+            prompt = section(md, PROMPT_HEADING)
+            description = first_paragraph(md)
+            source = f"{SITE}/p/{base[:-3]}.html"
         kind = "module" if slug in MODULES else "genre"
         items.append({
             "id": slug,
@@ -117,15 +137,17 @@ def build() -> None:
             "lang": lang,
             "title": (title_m.group(1).strip() if title_m else slug),
             "category": CATEGORY.get(slug, "构件" if kind == "module" else "其他"),
-            "description": first_paragraph(md),
-            "variables": parse_variables(section(md, VAR_HEADING)),
+            "description": description,
+            "variables": parse_variables(variables),
             "prompt": prompt,
             "hasPrompt": bool(prompt),
-            "source": f"{SITE}/p/{slug}.zh.html" if lang == "zh" else f"{SITE}/p/{slug}.html",
+            "source": source,
             "file": rel,
             "license": "MIT",
             "author": "jnMetaCode",
         })
+        if lang == "ja" and kind == "genre":
+            items[-1]["negative"] = negative.partition("```")[2].partition("```")[0].strip()
 
     data = {
         "version": 1,
@@ -140,8 +162,8 @@ def build() -> None:
 
     zh = [i for i in items if i["lang"] == "zh"]
     print(f"✅ {OUT}")
-    print(f"   共 {len(items)} 条（中文 {len(zh)}；题材 {sum(1 for i in zh if i['kind']=='genre')}、"
-          f"构件 {sum(1 for i in zh if i['kind']=='module')}）")
+    counts = [f"{lang}={sum(i['lang'] == lang for i in items)}" for lang in ("zh", "en", "ja")]
+    print(f"   共 {len(items)} 条（{', '.join(counts)}）")
     miss = [i["id"] for i in zh if i["kind"] == "genre" and not i["hasPrompt"]]
     if miss:
         print(f"   ⚠️ 这些题材模板没抽到「完整提示词」小节，消费方拿不到可复制内容：{', '.join(miss)}")

@@ -17,6 +17,7 @@
 <link rel="canonical" href="https://prompts.aiolaola.com/">
 <meta name="robots" content="index, follow">
 <link rel="alternate" hreflang="zh-CN" href="https://prompts.aiolaola.com/">
+<link rel="alternate" hreflang="ja" href="https://prompts.aiolaola.com/ja/templates.html">
 <link rel="alternate" hreflang="en" href="https://prompts.aiolaola.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://prompts.aiolaola.com/">
 <!-- Open Graph / Twitter -->
@@ -62,415 +63,235 @@
   ]
 }
 </script>
-<style>
-  :root{
-    --bg:#0a0b0e; --bg-soft:#0e1014; --panel:#14171d; --panel-2:#1b1f27;
-    --line:#272c36; --line-soft:#1d222b;
-    --txt:#eceef3; --txt-2:#aab2c0; --dim:#7b8494;
-    --gold:#e8b84b; --gold-soft:#f2d488; --blue:#6aa8ff; --green:#5fd08a;
-    --radius:15px; --radius-sm:10px;
-    --shadow:0 10px 40px -12px rgba(0,0,0,.7);
-    --glow:0 0 0 1px rgba(232,184,75,.35), 0 14px 40px -14px rgba(232,184,75,.25);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  /* 胶片颗粒覆层 */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  ::selection{background:rgba(232,184,75,.28)}
-
-  /* ── 顶栏 ── */
-  .nav{position:sticky;top:0;z-index:30;backdrop-filter:saturate(140%) blur(12px);
-    background:rgba(10,11,14,.78);border-bottom:1px solid var(--line-soft)}
-  .nav-in{display:flex;align-items:center;gap:16px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
-  .brand .mark{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--gold),#c9912b);color:#1a1505;font-size:15px;box-shadow:0 2px 10px rgba(232,184,75,.4)}
-  .brand b{font-size:15px}
-  .brand span{color:var(--dim);font-size:11px;font-weight:500}
-  .nav .spacer{flex:1}
-  .nav-search{position:relative;width:230px;max-width:38vw}
-  .nav-search input{width:100%;padding:8px 12px 8px 32px;border-radius:9px;border:1px solid var(--line);
-    background:var(--panel);color:var(--txt);font-size:13px;transition:border-color .15s}
-  .nav-search input:focus{outline:none;border-color:var(--gold)}
-  .nav-search .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px}
-  .nav-search kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--dim);
-    border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
-  .nav .gh{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:13px;
-    font-weight:600;border:1px solid var(--line);color:var(--txt);white-space:nowrap}
-  .nav .gh:hover{border-color:var(--gold);text-decoration:none}
-  .nav-eco{display:flex;align-items:center;gap:13px;font-size:13px;margin-left:18px;padding-left:18px;border-left:1px solid var(--line)}
-  .nav-eco .eco-lab{color:var(--dim);font-size:11px;letter-spacing:.5px}
-  .lead-credit{color:var(--dim);font-size:13px}
-  .nav-eco a{color:var(--txt-2);white-space:nowrap;font-weight:500}
-  .nav-eco a:hover{color:var(--gold-soft);text-decoration:none}
-  @media(max-width:980px){.nav-eco{display:none}}
-  @media(max-width:680px){.nav-search{display:none}.brand span{display:none}}
-
-  /* ── Hero ── */
-  .hero{position:relative;padding:74px 0 50px;overflow:hidden;
-    background:
-      radial-gradient(1100px 420px at 18% -160px,rgba(232,184,75,.13),transparent 60%),
-      radial-gradient(900px 380px at 88% -120px,rgba(106,168,255,.10),transparent 60%)}
-  .hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:30px;z-index:2;pointer-events:none}
-  .hero::before{top:0;background:linear-gradient(var(--bg),transparent)}
-  .hero .bars{position:absolute;inset:0;z-index:0;opacity:.5;
-    background:repeating-linear-gradient(180deg,transparent 0 6px,rgba(255,255,255,.012) 6px 7px)}
-  .hero-in{position:relative;z-index:2}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
-    color:var(--gold);font-weight:600;border:1px solid rgba(232,184,75,.3);border-radius:999px;padding:5px 13px;
-    background:rgba(232,184,75,.06);margin-bottom:20px}
-  .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:.4px;font-weight:800}
-  .hero h1 .g{background:linear-gradient(100deg,var(--gold),var(--gold-soft) 60%,#fff);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(15px,2.2vw,19px);color:var(--txt-2);max-width:640px;margin:0 0 28px}
-  .hero p.lead b{color:var(--txt)}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;
-    font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);
-    cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
-  .btn:hover{text-decoration:none;border-color:var(--gold);transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(135deg,var(--gold),#d9a23a);color:#1a1505;border-color:transparent;
-    box-shadow:0 8px 24px -8px rgba(232,184,75,.5)}
-  .btn.primary:hover{box-shadow:0 12px 30px -8px rgba(232,184,75,.6)}
-  .models{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .models .lab{color:var(--dim);font-size:12px;margin-right:2px}
-  .chip{font-size:12px;color:var(--txt-2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--panel)}
-  .chip b{color:var(--gold);font-weight:600}
-
-  /* ── 过滤标签 ── */
-  .filters{position:sticky;top:60px;z-index:20;background:rgba(10,11,14,.9);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line-soft);padding:14px 0}
-  .filters-in{display:flex;flex-wrap:wrap;gap:8px}
-  .tab{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);
-    background:var(--panel);color:var(--txt-2);font-size:13px;cursor:pointer;user-select:none;transition:all .15s}
-  .tab:hover{border-color:var(--dim);color:var(--txt)}
-  .tab.active{background:linear-gradient(135deg,var(--gold),#d9a23a);color:#1a1505;border-color:transparent;font-weight:600}
-  .tab .ct{font-size:11px;opacity:.7;background:rgba(255,255,255,.08);border-radius:6px;padding:0 6px}
-  .tab.active .ct{background:rgba(0,0,0,.16);opacity:.85}
-
-  /* ── 左侧分类侧栏布局 ── */
-  .layout{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;position:relative;z-index:2;padding-bottom:44px}
-  .side{position:sticky;top:78px;align-self:start}
-  .side-title{font-size:12px;color:var(--dim);letter-spacing:1px;margin:4px 0 10px;padding-left:5px}
-  .side-nav{display:flex;flex-direction:column;gap:3px}
-  .side-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;cursor:pointer;
-    color:var(--txt-2);font-size:14px;border:1px solid transparent;user-select:none;transition:all .14s}
-  .side-item:hover{background:var(--panel);color:var(--txt);text-decoration:none}
-  .side-item.active{background:var(--panel-2);color:var(--txt);border-color:var(--line);font-weight:600}
-  .side-item .si-ico{font-size:15px;width:18px;text-align:center}
-  .side-item .si-label{flex:1}
-  .side-item .si-ct{font-size:11px;color:var(--dim);background:rgba(255,255,255,.06);border-radius:6px;padding:1px 7px}
-  .side-item.active .si-ct{color:var(--gold-soft);background:rgba(232,184,75,.12)}
-  .side-foot{margin-top:16px;padding:13px 5px 0;border-top:1px solid var(--line-soft)}
-  .side-foot p{font-size:11px;color:var(--dim);line-height:1.55;margin:9px 0 0}
-  .content{min-width:0}
-  .content .sec:first-child{margin-top:2px}
-  @media(max-width:820px){
-    .layout{grid-template-columns:1fr;gap:6px}
-    .side{position:static;margin-top:6px}
-    .side-title,.side-foot{display:none}
-    .side-nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-    .side-item{white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:999px}
-    .side-item .si-label{flex:none}
-  }
-
-  /* ── 区块 + 卡片 ── */
-  main{position:relative;z-index:2;padding-bottom:30px}
-  .sec{margin-top:40px}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 4px;flex-wrap:wrap}
-  .sec-head h2{font-size:19px;margin:0;letter-spacing:.3px}
-  .sec-head .badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;letter-spacing:.3px}
-  .badge.mit{background:rgba(95,208,138,.13);color:var(--green);border:1px solid rgba(95,208,138,.3)}
-  .sec-head .n{color:var(--dim);font-size:12px;margin-left:auto}
-  .sec-desc{color:var(--dim);font-size:13px;margin:6px 0 18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
-
-  .card{position:relative;background:linear-gradient(180deg,var(--panel),#11141a);
-    border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:9px;
-    transition:transform .14s ease,border-color .14s,box-shadow .14s;overflow:hidden}
-  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
-    background:linear-gradient(90deg,transparent,rgba(232,184,75,.0));transition:background .2s}
-  .card:hover{transform:translateY(-4px);border-color:rgba(232,184,75,.4);box-shadow:var(--glow)}
-  .card:hover::before{background:linear-gradient(90deg,var(--gold),transparent 70%)}
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .card .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:21px;
-    background:radial-gradient(circle at 30% 25%,var(--panel-2),#0e1116);border:1px solid var(--line)}
-  .card .tag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;letter-spacing:.4px;
-    color:var(--green);background:rgba(95,208,138,.12);border:1px solid rgba(95,208,138,.25)}
-  .card h3{margin:2px 0 0;font-size:16px;letter-spacing:.2px}
-  .card .en{color:var(--dim);font-size:12px;margin-top:-2px;font-style:italic}
-  .card p{margin:2px 0 0;color:var(--txt-2);font-size:13px;flex:1}
-  .card .feat{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gold);font-weight:600}
-  .card-actions{display:flex;gap:8px;margin-top:12px;padding-top:13px;border-top:1px solid var(--line-soft)}
-  .act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:9px;
-    font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);
-    transition:all .14s}
-  .act:hover{border-color:var(--gold);color:var(--gold)}
-  .act.copy.ok{border-color:var(--green);color:var(--green)}
-
-  /* ── 弹窗 ── */
-  .modal{position:fixed;inset:0;z-index:50;display:none;background:rgba(4,5,8,.8);backdrop-filter:blur(4px);
-    padding:34px 16px;overflow-y:auto}
-  .modal.open{display:block}
-  .sheet{max-width:920px;margin:0 auto;background:var(--bg-soft);border:1px solid var(--line);
-    border-radius:18px;overflow:hidden;box-shadow:var(--shadow);animation:rise .2s cubic-bezier(.2,.8,.2,1)}
-  @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
-  .sheet-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);
-    position:sticky;top:0;background:rgba(14,16,20,.96);backdrop-filter:blur(8px);z-index:3;flex-wrap:wrap}
-  .sheet-bar h2{font-size:16px;margin:0;flex:1;min-width:140px;letter-spacing:.2px}
-  .sbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--line);
-    background:var(--panel-2);color:var(--txt);font-size:13px;cursor:pointer;font-weight:600;transition:all .14s;white-space:nowrap}
-  .sbtn:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
-  .sbtn.primary{background:linear-gradient(135deg,var(--gold),#d9a23a);color:#1a1505;border-color:transparent}
-  .sbtn.primary:hover{color:#1a1505;filter:brightness(1.05)}
-  .sbtn.ok{border-color:var(--green);color:var(--green)}
-  .lang{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-  .lang button{padding:7px 11px;background:var(--panel-2);color:var(--dim);border:none;font-size:12px;font-weight:600;cursor:pointer}
-  .lang button.on{background:var(--gold);color:#1a1505}
-  .lang.hide{display:none}
-  .x{cursor:pointer;color:var(--dim);font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
-  .x:hover{color:var(--txt);background:var(--panel-2)}
-  .md{padding:24px 28px 44px}
-  .md>:first-child{margin-top:0}
-  .md h1,.md h2,.md h3{line-height:1.3;letter-spacing:.2px}
-  .md h1{font-size:25px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-top:30px}
-  .md h2{font-size:19px;margin-top:30px;color:var(--gold-soft)}
-  .md h3{font-size:16px;margin-top:22px}
-  .md p,.md li{color:var(--txt-2)}
-  .md strong{color:var(--txt)}
-  .md code{background:var(--panel-2);padding:2px 6px;border-radius:5px;font-size:.88em;color:var(--gold-soft);
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .md blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;color:var(--dim);background:rgba(232,184,75,.04)}
-  .md table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
-  .md th,.md td{border:1px solid var(--line);padding:8px 11px;text-align:left}
-  .md th{background:var(--panel-2);color:var(--txt)}
-  .md a{color:var(--blue)}
-  .md img{max-width:100%;border-radius:8px}
-  .md hr{border:none;border-top:1px solid var(--line);margin:24px 0}
-  /* 代码块 + 逐块复制 */
-  .prewrap{position:relative;margin:16px 0}
-  .prewrap pre{background:#0c0e13;border:1px solid var(--line);border-radius:11px;padding:16px 16px;overflow-x:auto;margin:0}
-  .prewrap pre code{background:none;padding:0;color:#d6dbe6;font-size:13px;line-height:1.7;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .precopy{position:absolute;top:9px;right:9px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);
-    background:rgba(20,23,29,.92);color:var(--txt-2);font-size:12px;font-weight:600;cursor:pointer;
-    opacity:0;transition:opacity .15s,border-color .14s,color .14s}
-  .prewrap:hover .precopy{opacity:1}
-  .precopy:hover{border-color:var(--gold);color:var(--gold)}
-  .precopy.ok{border-color:var(--green);color:var(--green);opacity:1}
-  .loading{padding:60px;text-align:center;color:var(--dim)}
-
-  /* ── Toast ── */
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:80;
-    background:var(--panel);border:1px solid var(--green);color:var(--txt);padding:11px 20px;border-radius:11px;
-    font-size:14px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .toast .dot{color:var(--green);margin-right:7px}
-
-  .follow{margin:0 0 22px}
-  .follow-links{font-size:14px;margin:0 0 16px}
-  .follow-links b{color:var(--txt)}
-  .follow-links .sep{color:var(--line);margin:0 7px}
-  .qr-row{display:flex;gap:22px;flex-wrap:wrap}
-  .qr-row figure{margin:0;text-align:center}
-  .qr-row img{height:150px;width:auto;border-radius:10px;border:1px solid var(--line);display:block}
-  .qr-row figcaption{margin-top:8px;font-size:12px;color:var(--dim)}
-  footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:54px;padding:34px 0 56px;color:var(--dim);font-size:13px}
-  footer .badge.mit{background:rgba(95,208,138,.13);color:var(--green);border:1px solid rgba(95,208,138,.3);
-    font-size:11px;padding:1px 8px;border-radius:999px;font-weight:600}
-  footer a{color:var(--txt-2);text-decoration:underline}
-  .empty{padding:50px 0;text-align:center;color:var(--dim)}
-</style>
+<link rel="stylesheet" href="assets/catalogue.css">
+<link rel="stylesheet" href="assets/social.css">
 </head>
-<body>
-
-<nav class="nav"><div class="wrap nav-in">
-  <a class="brand" href="#top">
-    <span class="mark">🎬</span>
-    <b>AI 短片提示词库</b><span>Cinematic Prompt Library</span>
-  </a>
-  <span class="nav-eco">
+<body id="top">
+<a class="skip" href="#lib">跳到提示词库</a>
+<nav class="nav" aria-label="主菜单">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
+      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
+    </svg><b>AI 短片提示词库</b></a>
+    <div class="routes"><a href="#lib">提示词库</a><a href="watch.html">样片馆</a><a href="build.html">创作工作台 ↗</a></div>
+    <div class="languages"><a href="en/index.html" lang="en">EN</a><a lang="ja" href="ja/templates.html">日本語</a></div>
+    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="关注 X · @jnMetaCode">关注 X<span class="x-preview" aria-hidden="true"><img src="assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
+  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目 · jnMetaCode/ai-shortfilm-prompts">GitHub 项目 <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="network"><div class="wrap"><span class="nav-eco">
     <span class="eco-lab">同系作品</span>
-    <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" title="aiOlaOla — 免费学 AI 编程">学 AI 编程</a>
-    <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" title="Agency Orchestrator — 多智能体编排">AO</a>
-    <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" title="Superpowers — Claude Code 技能合集">SP</a>
+    <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="aiOlaOla — 免费学 AI 编程">学 AI 编程</a>
+    <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Agency Orchestrator — 多智能体编排">AO</a>
+    <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Superpowers — Claude Code 技能合集">SP</a>
   </span>
-  <span class="spacer"></span>
-  <div class="nav-search">
-    <span class="si">🔍</span>
-    <input id="q" type="search" placeholder="搜索模板 / 案例…" autocomplete="off">
-    <kbd>/</kbd>
-  </div>
-  <a class="gh" href="build.html" title="提示词生成器">🧩 生成器</a>
-  <a class="gh" href="en/" title="English version">EN</a>
-  <a class="gh" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank">★ GitHub</a>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="bars"></div>
-  <div class="wrap hero-in">
-    <div class="eyebrow">实战验证 · 多来源持续收录</div>
-    <h1>把一句话，写成<span class="g">电影感 AI 短片</span></h1>
-    <p class="lead">电影感 AI 视频提示词库 —— 经实战验证的 <b>5 段式方法论</b> + 可复制模板库 + Claude Code Skill。
-      覆盖变身、多分镜叙事、产品广告、食物 ASMR、萌宠亲情、电影预告片等题材，一份提示词直接粘进
-      Seedance / 可灵 / 即梦 / Sora / Veo 就能跑。
-      <br><span class="lead-credit">5 段式方法首发拆解自 Mx-Shell《丧尸清道夫》，并持续收录更多创作者的方法。</span></p>
-    <div class="cta">
-      <a class="btn primary" href="build.html">🧩 提示词生成器</a>
-      <a class="btn" href="#lib">📚 浏览提示词库</a>
-      <a class="btn" href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/skills/shortfilm-prompt/SKILL.md" target="_blank">⚡ 安装 Claude Skill</a>
-      <a class="btn" href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/methodology.zh.md" target="_blank">📖 方法论</a>
-      <a class="btn" href="https://os.aiolaola.com/?utm_source=prompts&utm_campaign=shortfilm" target="_blank">🎬 出成片 · 开片 OpenShorts</a>
+  <a href="https://os.aiolaola.com/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">OpenShorts ↗</a>
+  </div></div>
+</nav>
+<header class="hero wrap">
+  <div class="intro">
+    <div class="eyebrow">AI SHORT FILM PROMPTS</div>
+    <h1>把一句话，写成<br><em>电影感 AI 短片</em></h1>
+    <p>从创意、剧本或现成模板出发。拆分镜头，固定角色与场景，再把每一镜的提示词带到视频模型里。</p>
+    <div class="start-links">
+      <a class="primary" href="build.html?start=idea#screenplay">我只有一个创意 <span>→</span></a>
+      <a href="build.html#screenplay">我已经有剧本</a>
+      <a id="browse" href="#lib">挑选模板 ↓</a>
     </div>
-    <div class="models">
-      <span class="lab">适配模型</span>
-      <span class="chip"><b>Seedance 2.0</b></span><span class="chip"><b>小云雀</b></span>
-      <span class="chip"><b>Sora</b></span><span class="chip"><b>可灵</b></span>
-      <span class="chip"><b>即梦</b></span><span class="chip"><b>Veo</b></span>
-      <span class="chip">海螺</span><span class="chip">Wan</span><span class="chip">Runway</span><span class="chip">Pika</span>
+    <div class="more-links">
+      <a href="build.html?g=micro-drama&amp;demo=script#screenplay">练习《旧车票》</a>
+      <a href="build.html#storyboard">多镜头故事板</a>
+      <a href="p/methodology.zh.html">五段式方法</a>
     </div>
   </div>
+  <section class="cinema" aria-label="精选样片">
+    <div class="screen">
+      <video playsinline muted preload="none" aria-label="一生相伴" src="assets/demo/pet-lifetime-narrative.webm" poster="assets/demo/pet-lifetime-narrative-250.jpg"></video>
+      <button id="play" aria-label="播放 · 一生相伴"><span aria-hidden="true"></span></button>
+      <span class="film-label">精选样片　/　<span id="film-number">01</span></span>
+      <span class="duration">4.46 s　·　无声</span>
+    </div>
+    <div class="film-switch"><button data-film="pet-lifetime-narrative" aria-pressed="true" aria-label="一生相伴">
+        <img src="assets/demo/pet-lifetime-narrative-250.jpg" alt="男孩蹲在纸箱前，与一只小狗初次见面" width="60" height="34"><span>一生相伴</span></button><button data-film="product-commercial" aria-pressed="false" aria-label="腕表微距">
+        <img src="assets/demo/product-commercial-4100.jpg" alt="暖色侧光下的机械腕表" width="60" height="34"><span>腕表微距</span></button><button data-film="drone-fpv" aria-pressed="false" aria-label="飞越峡谷">
+        <img src="assets/demo/drone-fpv-4100.jpg" alt="夕阳下的河谷与岩壁" width="60" height="34"><span>飞越峡谷</span></button></div>
+    <div class="film-detail"><span id="film-name" aria-live="polite">一生相伴</span>
+    <a id="study" href="watch.html#pet-lifetime-narrative">逐镜对照 ↗</a>
+    <a id="use-film" href="build.html?g=pet-lifetime-narrative#prompt">套用模板 →</a></div>
+    <p id="media-error" role="status" hidden>暂时无法播放，可在逐镜对照中查看关键帧。</p>
+  </section>
 </header>
-
-<main class="layout wrap" id="lib">
-  <aside class="side">
-    <div class="side-title">分类浏览</div>
-    <nav class="side-nav" id="side-nav"></nav>
-    <div class="side-foot">
-      <span class="badge mit">MIT · 可自由使用</span>
-      <p>模板 / 方法 / Skill 为 jnMetaCode 原创；存档区为 Mx-Shell 原始材料，仅作教育存档参考。</p>
-    </div>
-  </aside>
-  <div class="content"><div id="board"></div></div>
+<main class="wrap" id="lib">
+  <div class="library-head">
+    <h2>提示词库 <span id="count" aria-live="polite">37</span></h2>
+    <label class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="q" aria-label="搜索提示词库" placeholder="搜索题材、手法、案例…" autocomplete="off"><kbd>/</kbd>
+    </label>
+  </div>
+  <nav id="side-nav" aria-label="按分类筛选"></nav>
+  <div id="board"></div>
+  <div class="return"><a href="#lib">↑ 返回筛选</a><a href="#top">↑ 返回顶部</a></div>
+  <noscript><a href="p/index.html">打开所有提示词独立页</a></noscript>
+  <div class="resources"><h2>创作工具</h2>
+    <div><a href="build.html#prompt">提示词生成器</a>
+    <a href="p/cheatsheet.zh.html">拍摄速查表</a>
+    <a href="p/faq.zh.html">FAQ</a>
+    <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.zh.md#安装claude-code-用户" target="_blank" rel="noopener noreferrer">安装 Claude Skill ↗</a></div>
+    <p>模型参考　 Seedance 2.0 · 小云雀 · Sora · 可灵 · 即梦 · Veo · 海螺 · Wan · Runway · Pika</p>
+  </div>
 </main>
-
-<div class="modal" id="modal"><div class="sheet">
+<dialog class="modal" id="modal" aria-labelledby="m-title"><div class="sheet">
   <div class="sheet-bar">
     <h2 id="m-title">…</h2>
     <div class="lang" id="m-lang">
-      <button data-l="zh" class="on">中文</button><button data-l="en">EN</button>
+      <button data-l="zh" aria-pressed="true">中文</button><button data-l="en">EN</button><button data-l="ja">日本語</button>
     </div>
     <button class="sbtn primary" id="m-copy-prompt">⧉ 复制提示词</button>
+    <button hidden class="sbtn" id="m-negative">复制负面词</button>
     <button class="sbtn" id="m-copy-all">复制全文</button>
-    <a class="sbtn" id="m-raw" target="_blank">GitHub ↗</a>
-    <span class="x" id="m-close">✕</span>
+    <a class="sbtn" id="m-raw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button class="x" id="m-close" aria-label="关闭">×</button>
   </div>
+  <div id="example" hidden>
+    <div class="sample-tools"><label><input type="checkbox" id="filled" checked> 填入示例值</label>
+    <a id="use-current">在编辑器中修改 ↗</a></div>
+    <pre id="sample-text"></pre></div>
   <div class="md" id="m-body"><div class="loading">加载中…</div></div>
-</div></div>
+</div></dialog>
 
-<div class="toast" id="toast"><span class="dot">✓</span><span id="toast-t">已复制</span></div>
+<div class="toast" role="status" id="toast"><span class="dot">✓</span><span id="toast-t">已复制</span></div>
 
-<footer><div class="wrap">
-  <div class="follow">
-    <p class="follow-links"><b>作者 · 关注</b>
-      <span class="sep">|</span>
-      <a href="https://aiolaola.com/course/ai-comic-drama?utm_source=prompts_site&utm_campaign=shortfilm" target="_blank"><b style="color:var(--gold-soft)">AI 漫剧实战</b> · 用模板前先过四道门(免费)</a>
-      <span class="sep">·</span>
-      <a href="https://aiolaola.com/" target="_blank"><b style="color:var(--gold-soft)">aiOlaOla</b> · 免费学 AI 编程</a>
-      <span class="sep">·</span>
-      <a href="https://x.com/jnMetaCode" target="_blank">X @jnMetaCode</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/jnMetaCode" target="_blank">GitHub @jnMetaCode</a>
-    </p>
-    <p class="follow-links" style="margin-top:-6px">
-      <b>同系作品</b> <span style="color:var(--dim)">· aiOlaOla 出品</span>
-      <span class="sep">|</span>
-      <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank"><b style="color:var(--gold-soft)">学 AI 编程</b> · 182 节免费实操课</a>
-      <span class="sep">·</span>
-      <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank"><b>AO</b> · 多智能体编排</a>
-      <span class="sep">·</span>
-      <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank"><b>SP</b> · Claude Code 技能合集</a>
-    </p>
-    <div class="qr-row">
-      <figure><img src="assets/qr-wechat.jpg" alt="微信公众号 AI 不止语" loading="lazy"><figcaption>微信公众号「AI 不止语」</figcaption></figure>
-      <figure><img src="assets/qr-douyin.jpg" alt="抖音 AI 不止语" loading="lazy"><figcaption>抖音 @AI不止语 · AIBZY</figcaption></figure>
+
+<footer class="site-footer" id="follow">
+  <div class="wrap">
+    <div class="footer-directory">
+      <div class="author">
+        <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
+      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
+    </svg>jnMetaCode</strong>
+        <a class="x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer">关注 X<span class="sr-only"> @jnMetaCode</span><span aria-hidden="true"> ↗</span></a>
+        <a class="profile-link" href="https://github.com/jnMetaCode" target="_blank" rel="noopener noreferrer">GitHub 主页<span aria-hidden="true"> ↗</span></a>
+      </div>
+      <section>
+        <h2>创作资源</h2>
+        <a href="p/index.html">全部提示词索引</a>
+        <a class="course" href="https://aiolaola.com/course/ai-comic-drama?utm_source=prompts_site&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">AI 漫剧实战 · 免费课<span aria-hidden="true"> ↗</span></a>
+        <a class="course" href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer">免费学 AI 编程<span aria-hidden="true"> ↗</span></a>
+      </section>
+      <section>
+        <h2>同系作品 <a class="publisher" href="https://aiolaola.com/" target="_blank" rel="noopener noreferrer">aiOlaOla<span aria-hidden="true"> ↗</span></a></h2>
+        <a class="project" href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer"><b>AO</b> · 多智能体编排<span aria-hidden="true"> ↗</span></a>
+        <a class="project" href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer"><b>SP</b> · Claude Code 技能合集<span aria-hidden="true"> ↗</span></a>
+        <a class="project" href="https://os.aiolaola.com/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer"><b>OpenShorts</b> · 开片<span aria-hidden="true"> ↗</span></a>
+      </section>
+    </div>
+    <section class="channels">
+      <div class="channels-heading"><h2>扫码关注</h2><span>点按微信或抖音二维码放大</span></div>
+      <div class="qr-row">
+        <a class="x-code" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer">
+          <img src="assets/qr-x.png" width="148" height="148" alt="" loading="lazy">
+          <b>X <span aria-hidden="true">↗</span></b><span>@jnMetaCode</span>
+        </a>
+        <figure>
+          <a class="qr-zoom" href="assets/qr-wechat.jpg" aria-label="放大微信公众号二维码" aria-describedby="wechat-name">
+            <img src="assets/qr-wechat.jpg" width="440" height="440" loading="lazy" alt="">
+          </a>
+          <figcaption id="wechat-name"><b>微信公众号</b><span>AI 不止语</span></figcaption>
+        </figure>
+        <figure>
+          <a class="qr-zoom" href="assets/qr-douyin.jpg" aria-label="放大抖音二维码" aria-describedby="douyin-name">
+            <img src="assets/qr-douyin.jpg" width="440" height="657" loading="lazy" alt="">
+          </a>
+          <figcaption id="douyin-name"><b>抖音</b><span>AI不止语 · AIBZY</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="legal">
+      <div><p>方法论、模板与 Skill 由 jnMetaCode 创作，采用 <span class="mit">MIT</span> 许可。</p>
+      <p>五段式写法源于对 Mx-Shell《丧尸清道夫》的拆解。原始存档仅供学习。</p></div>
+      <a class="repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer">GitHub 项目<span aria-hidden="true"> ↗</span></a>
     </div>
   </div>
-  <p style="margin:0 0 6px"><b style="color:var(--txt-2)">许可</b> · 方法论 / 模板 / Skill 为 jnMetaCode 原创
-    <span class="badge mit">MIT</span> 自由使用。</p>
-  <p style="margin:0 0 6px"><a href="p/">📑 全部提示词索引（独立页 · 可收藏分享）</a></p>
-  <p style="margin:0">本页内容随仓库 <code>main</code> 分支自动更新。</p>
-</div></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</footer>
+<dialog class="qr-lightbox" aria-labelledby="qr-title">
+  <div class="qr-panel">
+    <div><h2 id="qr-title"></h2><form method="dialog"><button aria-label="关闭" autofocus>×</button></form></div>
+    <img alt="">
+    <div><span id="qr-account"></span><a target="_blank" rel="noopener noreferrer">查看原图 ↗</a></div>
+  </div>
+</dialog>
+<script src="assets/builder-data.js"></script>
+<script src="ja/genres.js"></script>
+<script src="ja/catalogue.js"></script>
+<script src="assets/library-copy.js"></script>
 <script>
-// 数据源：本地 http 预览（localhost）走相对路径，能看到未推送内容；线上走 jsDelivr。
-const LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
-const GH = LOCAL ? "../" : "https://cdn.jsdelivr.net/gh/jnMetaCode/ai-shortfilm-prompts@main/";
-const REPO = "https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/";
-
 const ITEMS = [
   // 情感叙事（同时归模板库，置顶 featured）
   {cat:["template","emotion"], ico:"🐕", title:"萌宠亲情 · 一生的陪伴", en:"Pet × Family, A Lifetime", feat:1,
-   desc:"一只狗陪孩子长大到老去。时间靠季节+光、调色锁一档，结尾克制不煽情。", path:"templates/pet-lifetime-narrative.zh.md"},
+   desc:"用季节和光线串起男孩与小狗一起长大的岁月，最后一镜留给陪伴。", path:"templates/pet-lifetime-narrative.zh.md"},
   {cat:["template","emotion"], ico:"🍲", title:"妈妈的菜谱 · 传承", en:"A Mother's Recipe", feat:1,
-   desc:"一张手写菜谱传一生：母亲教、孩子学、再传给下一代。空椅子催泪。", path:"templates/family-recipe-farewell.zh.md"},
+   desc:"一张手写菜谱，从母亲传到孩子手里。用同一张餐桌和一把空椅子讲离别。", path:"templates/family-recipe-farewell.zh.md"},
   {cat:["template","emotion"], ico:"🐈", title:"奶奶与猫 · 留守陪伴", en:"Grandmother & Cat", feat:1,
-   desc:"独居老人与流浪猫的安静岁月，沉默的手机扛起空巢之痛。", path:"templates/elderly-cat-companion.zh.md"},
+   desc:"一位独居老人收留了流浪猫。用日常的陪伴和始终没响的手机讲思念。", path:"templates/elderly-cat-companion.zh.md"},
   // 新增题材 · 病毒/带货
   {cat:["template","viral"], ico:"📦", title:"产品广告片 · 带货", en:"Product Commercial", feat:1,
-   desc:"分秒 beat 的产品硬广骨架，微距质感 + 真实瑕疵，杜绝塑料 CG 感。", path:"templates/product-commercial.zh.md"},
+   desc:"按秒安排产品亮相、微距特写和收尾。用细小划痕和反光表现真实材质。", path:"templates/product-commercial.zh.md"},
   {cat:["template","viral"], ico:"🍳", title:"食物 ASMR · 音画同步", en:"Food ASMR", feat:1,
-   desc:"极致微距 + 原生同步音效，补齐「音画同步」短板，病毒吃播题材。", path:"templates/food-asmr.zh.md"},
+   desc:"把切开食物的微距动作和声音对齐，拍清表面纹理和断面的变化。", path:"templates/food-asmr.zh.md"},
   {cat:["template","viral"], ico:"🐶", title:"拟人动物 VLog", en:"Talking Animal VLog", feat:1,
-   desc:"手机自拍口播的萌宠 VLog，病毒形态，与亲情线天然协同。", path:"templates/animal-vlog.zh.md"},
+   desc:"给宠物写一段自拍口播，把表情、动作和台词安排在同一镜里。", path:"templates/animal-vlog.zh.md"},
   // 模板库
   {cat:["template"], ico:"🦾", title:"15 秒变身骨架", en:"15s Transformation",
-   desc:"去 IP 通用的单镜头变身模板，填空即用。", path:"templates/15s-transformation.zh.md"},
+   desc:"用一个连续镜头交代变身前的状态、变化过程和最终造型。", path:"templates/15s-transformation.zh.md"},
   {cat:["template"], ico:"🎬", title:"多分镜叙事骨架", en:"Multi-Shot Narrative",
-   desc:"把一个事件拆成 N 个 5–8 秒镜头再剪辑成片。", path:"templates/multi-shot-narrative.zh.md"},
+   desc:"把一件事拆成多个 5 到 8 秒的镜头，逐镜安排动作和衔接。", path:"templates/multi-shot-narrative.zh.md"},
   {cat:["template"], ico:"🎥", title:"五大类型片运镜 SOP", en:"Genre Camera SOP",
-   desc:"恐怖/动作/爱情/悬疑/史诗，决定镜头怎么动。", path:"templates/genre-camera-sop.zh.md"},
+   desc:"按恐怖、动作、爱情、悬疑和史诗五种类型选择机位与运镜。", path:"templates/genre-camera-sop.zh.md"},
   {cat:["template"], ico:"🎞️", title:"运镜技法库 · 50 式", en:"Camera-Move Library",
-   desc:"五大技法模块 50 种运镜话术，按技法查。", path:"templates/camera-move-library.zh.md"},
+   desc:"按技法查找 50 种运镜写法，从推拉摇移到复杂的组合动作。", path:"templates/camera-move-library.zh.md"},
   {cat:["template"], ico:"🌫️", title:"氛围/画质预制块", en:"Atmosphere Prefabs",
-   desc:"按类型复制粘贴的「氛围与画质」段落模板。", path:"templates/atmosphere-prefabs.zh.md"},
+   desc:"按题材选取光线、色彩和画面质感的描述，补到提示词里。", path:"templates/atmosphere-prefabs.zh.md"},
   {cat:["template"], ico:"🚫", title:"反向提示词 · 防瑕疵块", en:"Negative Prompts",
-   desc:"压住化手/塑料皮/抖帧/游戏感，按模型分流。", path:"templates/negative-prompts.zh.md"},
+   desc:"针对手部变形、皮肤塑料感和画面抖动，按模型选择合适的负面词。", path:"templates/negative-prompts.zh.md"},
   {cat:["template"], ico:"🎟️", title:"电影预告片骨架", en:"Cinematic Teaser Trailer",
-   desc:"递进式多分镜预告：锁一档调色、声音设计扛节奏、克制收在切黑 + 片名。", path:"templates/movie-trailer.zh.md"},
+   desc:"用声音带动多镜头节奏，保持统一调色，在切黑后打出片名。", path:"templates/movie-trailer.zh.md"},
   {cat:["template"], ico:"🌃", title:"赛博城市漫游", en:"Cyberpunk City Roam",
-   desc:"以城市为主角的氛围空镜：雨夜霓虹、活的环境＝氛围，gritty-cyber 相机组合。", path:"templates/cyberpunk-city.zh.md"},
+   desc:"用雨夜霓虹、路面倒影和街道里的细微动静拍出城市氛围。", path:"templates/cyberpunk-city.zh.md"},
   {cat:["template"], ico:"🧱", title:"定格 / 黏土动画", en:"Stop-Motion / Claymation",
-   desc:"12fps 步进手作风：瑕疵即风格，故意打破呼吸感规则、固定机位。", path:"templates/claymation.zh.md"},
+   desc:"固定机位，以每秒 12 帧的节奏移动角色，保留手工塑形的痕迹。", path:"templates/claymation.zh.md"},
   {cat:["template"], ico:"🌄", title:"自然 / 风景延时", en:"Nature Timelapse",
-   desc:"时间靠光标记、全程锁一档调色；三脚架机位，压住闪曝。", path:"templates/nature-timelapse.zh.md"},
+   desc:"固定相机，让光线变化表现时间流逝，减少曝光跳动。", path:"templates/nature-timelapse.zh.md"},
   {cat:["template","viral"], ico:"📹", title:"CCTV / 伪纪录恐怖", en:"Found-Footage Horror",
-   desc:"劣质监控画质即美学（IR/噪点/时间戳）；固定机位，克制造恐怖。", path:"templates/found-footage-horror.zh.md"},
+   desc:"用固定机位、红外噪点和时间戳营造监控画面里的不安。", path:"templates/found-footage-horror.zh.md"},
   {cat:["template","viral"], ico:"🎴", title:"动漫转真人", en:"Anime → Live-Action",
-   desc:"2D 媒介转真实材质、保留剪影；重点防 IP 触发器。", path:"templates/anime-to-real.zh.md"},
+   desc:"保留原创角色的轮廓，把平面色块转成真实的布料、皮肤和光影。", path:"templates/anime-to-real.zh.md"},
   {cat:["template","viral"], ico:"🎵", title:"音乐 MV / 表演", en:"Music Video",
-   desc:"唯一「该用音乐」的题材；卡点剪辑，进 hook 加快。", path:"templates/music-video.zh.md"},
+   desc:"跟着节拍安排表演和剪辑，在副歌加快切镜速度。", path:"templates/music-video.zh.md"},
   {cat:["template","viral"], ico:"🏃", title:"运动高速慢镜", en:"Sports Slow-Motion",
-   desc:"Phantom 高速摄影 + 决定性瞬间；汗水/发力细节,拒插帧假慢动作。", path:"templates/sports-slowmo.zh.md"},
+   desc:"用高速摄影抓住发力的一瞬，拍清肌肉动作和飞散的汗珠。", path:"templates/sports-slowmo.zh.md"},
   {cat:["template"], ico:"👗", title:"时尚大片", en:"Fashion Film",
-   desc:"服装运动即主角 + 时装硬光;质感优先于叙事,编辑式定格收尾。", path:"templates/fashion-film.zh.md"},
+   desc:"用侧光勾出面料纹理和衣摆的运动，收在一个定格姿势上。", path:"templates/fashion-film.zh.md"},
   {cat:["template","viral"], ico:"🧳", title:"旅拍 Vlog", en:"Travel Vlog",
-   desc:"地点蒙太奇 + 真实微单手持;用感官细节标记「在哪」。", path:"templates/travel-vlog.zh.md"},
+   desc:"从手持镜头里的街景和日常细节，让观众认出一座城。", path:"templates/travel-vlog.zh.md"},
   {cat:["template","viral"], ico:"🚁", title:"无人机 / FPV", en:"Drone / FPV",
-   desc:"航拍/穿越机运镜即内容;一镜连贯,尺度与速度感。", path:"templates/drone-fpv.zh.md"},
+   desc:"设计一条连续飞行路线，穿过狭窄空间后再揭开远景。", path:"templates/drone-fpv.zh.md"},
   {cat:["template","viral"], ico:"🎭", title:"竖屏短剧", en:"Vertical Micro-Drama",
-   desc:"抖音短剧语法:2 秒冷开钩子 + 正反打 + 悬念切,竖屏脸要大。", path:"templates/micro-drama.zh.md"},
+   desc:"前两秒抛出冲突，用竖屏近景和正反打表现反应，留一个悬念。", path:"templates/micro-drama.zh.md"},
   {cat:["template","viral"], ico:"🚀", title:"科幻太空", en:"Sci-Fi Space / Zero-G",
-   desc:"失重物理 + 真空静音(舱外无声)+ 渺小见尺度;克制不堆特效。", path:"templates/sci-fi-space.zh.md"},
+   desc:"用漂浮物、舱外的寂静和人物与飞船的大小对比表现失重与尺度。", path:"templates/sci-fi-space.zh.md"},
   {cat:["template"], ico:"🚗", title:"汽车广告", en:"Car Commercial",
-   desc:"光带扫反光车身揭示车形 + 真实反射;贴地跟拍/摇臂机位。", path:"templates/car-commercial.zh.md"},
+   desc:"让光带扫过车身，再用低机位跟拍或摇臂镜头展示车身线条。", path:"templates/car-commercial.zh.md"},
   {cat:["template","viral"], ico:"💃", title:"舞蹈编舞", en:"Dance Film",
-   desc:"与 MV 相反:身体连续运动一镜到底、别裁肢体;卡拍、看全身。", path:"templates/dance.zh.md"},
+   desc:"用一个连续全身镜头跟随舞者，手脚始终留在画面里。", path:"templates/dance.zh.md"},
   // 方法 / 案例 / Skill
   {cat:["method"], ico:"📐", title:"方法论 · 5 段式结构", en:"Methodology",
    desc:"核心主题/人物/氛围/运镜/分镜——整套写法。", path:"methodology.zh.md"},
   {cat:["method"], ico:"🧩", title:"拆解案例库", en:"Case Studies",
-   desc:"真实作品逐段拆解，看 5 段式怎么落地。", path:"cases.zh.md"},
+   desc:"从人物漂移到镜头接不上，按症状查找 14 个常见问题的原因与修法。", path:"cases.zh.md"},
   {cat:["method"], ico:"⚡", title:"Claude Code Skill", en:"shortfilm-prompt skill",
-   desc:"装进 Claude Code，一句话生成合规提示词。", path:"skills/shortfilm-prompt/SKILL.zh.md"},
+   desc:"查看 Claude Code 编写提示词的五段式规则和自查清单。", path:"skills/shortfilm-prompt/SKILL.zh.md"},
   {cat:["method"], ico:"📋", title:"多分镜项目规划表", en:"Project Planner", feat:1,
    desc:"3 镜以上作品开工前必填：主体登记表+氛围锁定+分镜出入场方向核对。", path:"templates/project-planner.zh.md"},
   // Mx-Shell 原始提示词（存档）
@@ -485,180 +306,9 @@ const ITEMS = [
   {cat:["archive"], ico:"🤖", title:"环太平洋 / 高达机甲", en:"Pacific Rim / Gundam",
    desc:"大场面机甲史诗段提示词。", path:"prompts/pacific-rim-gundam.md"},
   {cat:["archive"], ico:"🗡️", title:"赛博武侠", en:"Cyber Wuxia",
-   desc:"港片武侠 + 赛博风格融合。", path:"prompts/cyber-wuxia.md"},
+   desc:"人物、构图与光影设定，故事和分镜由你续写。", path:"prompts/cyber-wuxia.md"},
 ];
-
-const SECTIONS = [
-  {cat:"template", title:"模板库", badge:'<span class="badge mit">MIT · 可自由使用</span>',
-   desc:"jnMetaCode 原创的去 IP 通用骨架，复制粘贴即可改成自己的设定。"},
-  {cat:"method", title:"方法论 · 案例 · Skill", badge:'<span class="badge mit">MIT</span>',
-   desc:"想理解「为什么这么写」从这里开始。"},
-  {cat:"archive", title:"Mx-Shell 原始提示词", badge:'',
-   desc:"源自 Mx-Shell《丧尸清道夫》系列，整理存档便于查阅。"},
-];
-const TABS = [
-  {cat:"all", label:"全部"}, {cat:"emotion", label:"💛 情感叙事"}, {cat:"viral", label:"🔥 病毒/带货"},
-  {cat:"template", label:"模板库"}, {cat:"method", label:"方法/案例"}, {cat:"archive", label:"存档"},
-];
-
-let curCat="all", curQ="";
-const board=document.getElementById('board'), sideNav=document.getElementById('side-nav');
-
-function countOf(cat){return ITEMS.filter(it=>cat==="all"?1:it.cat.includes(cat)).length;}
-function slugOf(p){return p.split('/').pop().replace(/\.md$/,'').toLowerCase();}
-function matches(it){
-  const inCat = curCat==="all" || it.cat.includes(curCat);
-  const q=curQ.trim().toLowerCase();
-  return inCat && (!q || (it.title+it.en+it.desc).toLowerCase().includes(q));
-}
-function cardHTML(it){
-  const i=ITEMS.indexOf(it);
-  return `<div class="card">
-    <div class="card-top">
-      <div class="ico">${it.ico}</div>
-      ${it.cat.includes("archive")?'':'<span class="tag">MIT</span>'}
-    </div>
-    <h3>${it.title}</h3><div class="en">${it.en}</div>
-    <p>${it.desc}</p>
-    ${it.feat?'<div class="feat">⭐ 精选</div>':''}
-    <div class="card-actions">
-      <a class="act" href="p/${slugOf(it.path)}.html" title="独立页面（可收藏/分享）">🔗 页面</a>
-      <button class="act view" data-i="${i}">👁 查看</button>
-      <button class="act copy" data-i="${i}">⧉ 复制提示词</button>
-    </div>
-  </div>`;
-}
-const CATS=[
-  {cat:"all",ico:"🗂️",label:"全部"},
-  {cat:"emotion",ico:"💛",label:"情感叙事"},
-  {cat:"viral",ico:"🔥",label:"病毒/带货"},
-  {cat:"template",ico:"🧩",label:"模板库"},
-  {cat:"method",ico:"📐",label:"方法/案例"},
-  {cat:"archive",ico:"🗃️",label:"存档"},
-];
-function renderSide(){
-  sideNav.innerHTML=CATS.map(t=>
-    `<a class="side-item ${t.cat===curCat?'active':''}" data-cat="${t.cat}">`
-    +`<span class="si-ico">${t.ico}</span><span class="si-label">${t.label}</span>`
-    +`<span class="si-ct">${countOf(t.cat)}</span></a>`
-  ).join("");
-  sideNav.querySelectorAll('.side-item').forEach(t=>t.onclick=()=>{
-    curCat=t.dataset.cat;renderSide();render();
-    if(window.matchMedia('(max-width:820px)').matches)
-      document.getElementById('lib').scrollIntoView({behavior:'smooth',block:'start'});
-  });
-}
-function render(){
-  const flat = (curCat!=="all" && !SECTIONS.some(s=>s.cat===curCat)) || (curCat==="all" && curQ.trim());
-  if(flat){
-    const list=ITEMS.filter(matches);
-    board.innerHTML = list.length?`<div class="sec"><div class="grid">${list.map(cardHTML).join("")}</div></div>`
-      :`<div class="empty">没有匹配的结果。</div>`;
-    return bind();
-  }
-  const cats = curCat==="all"?SECTIONS.map(s=>s.cat):[curCat];
-  let html="",any=false;
-  cats.forEach(c=>{
-    const s=SECTIONS.find(x=>x.cat===c); const list=ITEMS.filter(it=>it.cat.includes(c)&&matches(it));
-    if(!list.length)return; any=true;
-    html+=`<section class="sec">
-      <div class="sec-head"><h2>${s.title}</h2>${s.badge||''}<span class="n">${list.length} 项</span></div>
-      <div class="sec-desc">${s.desc}</div>
-      <div class="grid">${list.map(cardHTML).join("")}</div></section>`;
-  });
-  board.innerHTML = any?html:`<div class="empty">没有匹配的结果。</div>`;
-  bind();
-}
-function bind(){
-  board.querySelectorAll('.view').forEach(b=>b.onclick=()=>openDoc(ITEMS[+b.dataset.i]));
-  board.querySelectorAll('.copy').forEach(b=>b.onclick=()=>quickCopy(ITEMS[+b.dataset.i],b));
-}
-
-// ── 复制工具 ──
-function extractPrompt(md){
-  // 1) 优先抓「完整提示词 / complete prompt」整段（worked example：含正文段 + 围栏块）
-  const lines=md.split("\n");
-  const re=/^#{1,4}\s.*(完整提示词|complete prompt|copy-paste|可直接复制)/i;
-  let start=-1;
-  for(let i=0;i<lines.length;i++){if(re.test(lines[i])){start=i+1;break;}}
-  if(start>=0){
-    let end=lines.length;
-    for(let i=start;i<lines.length;i++){if(/^##\s/.test(lines[i])){end=i;break;}}
-    const region=lines.slice(start,end).join("\n").replace(/^\s*-{3,}\s*$/gm,"").trim();
-    if(region)return region;
-  }
-  // 2) 退而求其次：所有围栏代码块
-  const blocks=[...md.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m=>m[1].trim());
-  if(blocks.length)return blocks.join("\n\n");
-  // 3) 全文
-  return md.trim();
-}
-async function copy(text){await navigator.clipboard.writeText(text);}
-function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-t').textContent=msg;
-  t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
-async function quickCopy(it,btn){
-  const old=btn.innerHTML;btn.innerHTML="复制中…";
-  try{const r=await fetch(GH+it.path);const md=await r.text();await copy(extractPrompt(md));
-    btn.innerHTML="✓ 已复制";btn.classList.add('ok');toast("提示词已复制 · 可直接粘进视频模型");
-    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1600);}
-  catch(e){btn.innerHTML="复制失败";setTimeout(()=>btn.innerHTML=old,1600);}
-}
-
-// ── 弹窗 ──
-const modal=document.getElementById('modal'),mBody=document.getElementById('m-body'),mTitle=document.getElementById('m-title'),
-  mRaw=document.getElementById('m-raw'),mLang=document.getElementById('m-lang');
-let curItem=null,curLang="zh",curMd="";
-function pathFor(it,lang){return lang==="en"&&it.path.includes(".zh.md")?it.path.replace(".zh.md",".md"):it.path;}
-function hasEN(it){return it.path.includes(".zh.md");}
-
-async function openDoc(it){
-  curItem=it;curLang="zh";mTitle.textContent=it.title;
-  mLang.classList.toggle('hide',!hasEN(it));
-  mLang.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l==="zh"));
-  modal.classList.add('open');document.body.style.overflow='hidden';
-  await loadDoc();
-}
-async function loadDoc(){
-  const p=pathFor(curItem,curLang);mRaw.href=REPO+p;
-  mBody.innerHTML='<div class="loading">加载中…</div>';
-  try{
-    const r=await fetch(GH+p);if(!r.ok)throw new Error(r.status);
-    curMd=await r.text();
-    mBody.innerHTML=marked.parse(curMd);
-    decoratePres();
-  }catch(e){mBody.innerHTML=`<div class="loading">加载失败（${e.message}）。<a href="${REPO+p}" target="_blank">去 GitHub 查看 ↗</a></div>`;curMd="";}
-}
-function decoratePres(){
-  mBody.querySelectorAll('pre').forEach(pre=>{
-    const wrap=document.createElement('div');wrap.className='prewrap';
-    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
-    const b=document.createElement('button');b.className='precopy';b.textContent='复制';
-    b.onclick=async()=>{await copy(pre.innerText);b.textContent='✓ 已复制';b.classList.add('ok');
-      toast("已复制该段");setTimeout(()=>{b.textContent='复制';b.classList.remove('ok');},1500);};
-    wrap.appendChild(b);
-  });
-}
-function closeDoc(){modal.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('m-close').onclick=closeDoc;
-modal.onclick=e=>{if(e.target===modal)closeDoc();};
-document.addEventListener('keydown',e=>{
-  if(e.key==="Escape")closeDoc();
-  if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.getElementById('q').focus();}
-});
-mLang.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  curLang=b.dataset.l;mLang.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));loadDoc();});
-document.getElementById('m-copy-prompt').onclick=async e=>{
-  if(!curMd)return;await copy(extractPrompt(curMd));const b=e.target;const o=b.textContent;
-  b.textContent='✓ 已复制提示词';b.classList.add('ok');toast("提示词已复制 · 可直接粘进视频模型");
-  setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1600);};
-document.getElementById('m-copy-all').onclick=async e=>{
-  if(!curMd)return;await copy(curMd);const b=e.target;const o=b.textContent;
-  b.textContent='✓ 已复制';b.classList.add('ok');toast("全文已复制");
-  setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1600);};
-
-document.getElementById('q').oninput=e=>{curQ=e.target.value;if(curCat!=="emotion")render();else render();};
-
-renderSide();render();
 </script>
+<script src="assets/catalogue.js"></script>
 </body>
 </html>

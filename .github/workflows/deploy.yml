@@ -16,7 +16,10 @@ permissions:
   contents: read
 
 jobs:
+  verify:
+    uses: ./.github/workflows/japanese.yml
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

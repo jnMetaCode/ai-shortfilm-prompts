@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: "📖 Contributing guide · 投稿指南"
+  - name: "📖 Contributing guide · 投稿指南 · 投稿ガイド"
     url: https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/CONTRIBUTING.md
-    about: "Read this before submitting a prompt · 投稿前先看这个"
+    about: "Read this before submitting a prompt · 投稿前先看这个 · 投稿前にお読みください"

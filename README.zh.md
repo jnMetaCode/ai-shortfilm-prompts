@@ -1,7 +1,6 @@
 # ai-shortfilm-prompts · AI 短片提示词方法论
 
-
-
+**[English](./README.md) · [日本語版・導入ガイド](./README.ja.md) · [日本語でプロンプトを作る](https://prompts.aiolaola.com/ja/)**
 
 <!-- aiolaola:start -->
 > 📖 **免费配套学习** · [aiOlaOla — 从零学会 AI 编程 →](https://aiolaola.com/?utm_source=github&utm_campaign=shortfilm)
@@ -17,18 +16,68 @@
 > 🎥 **提示词写好了，想直接出成片？** → 同作者的 [开片 OpenShorts](https://os.aiolaola.com)：一段故事 → 三镜 AI 短剧，花钱前逐镜报价，本机草稿档 0 元。
 > 🧩 **或直接用 [提示词生成器](https://prompts.aiolaola.com/build.html)** —— 21 题材选一个、填几个空,现场生成完整多镜提示词 + 负面提示词,不用装 Claude Code。
 
-<!-- ═══ 顶部 demo 片位 —— 出片后两步发布：
-     1. 把你的 demo.mp4 拖进任意 GitHub issue/PR 评论框，复制它生成的
-        https://user-images.githubusercontent.com/... 链接。
-     2. 在下面这个块里，去掉外面的注释符，把 PASTE_VIDEO_URL_HERE 换成那个链接。
-     生成这条片的提示词：./assets/demo-prompt.md
-     （想用 gif？把 video 那行换成：<img src="./assets/demo.gif" width="720">） ═══ -->
-<!--
-<p align="center">
-  <video src="PASTE_VIDEO_URL_HERE" width="720" autoplay loop muted playsinline></video>
-  <br><sub>▶ 15 秒 demo —— 由本仓库 Skill 写的提示词生成（<a href="./assets/demo-prompt.md">提示词</a>）</sub>
+**从创意、剧本或模板开始。** 输入一句动作，在本机起草 9 秒三镜剧本。同步后可确认角色档案、核对字幕变化、直接取用当前镜头试片。有故事板的 ZIP 用 `prompt.txt` 汇总分镜提示词，用 `template.txt` 保留模板原稿。[体验腕表改稿对比](./docs/build.html?g=product-commercial&study=product-commercial#versions)，可记录自己的复拍结果与实际花费。
+
+[试做《旧车票》两集](./docs/build.html?g=micro-drama&demo=episodes#screenplay) · 剧本用 ## 加集名分集，长稿按场景拆成每集最多 64 镜的项目。项目首页可汇总各集 JSON，核对衔接和验收进度。
+
+**系列交接。** 在项目首页检查缺集、缺镜、试片、字幕与跨集连续性。编辑某集人物档案后可预览差异，选择要同步的分集。按单位查看费用和失败成本，填写单镜单价可估算剩余开支。
+
+**系列恢复、回退和预演。** 在项目首页恢复本机系列副本、对照上一版，或连续预演静帧与字幕。汇入修改后点「打包已汇入的交付资料」，解压并打开 `index.html`，查看逐镜提示词、人物档案、字幕和交付清单。
+
+[腕表三镜练习](./docs/build.html?g=product-commercial&demo=director#storyboard) · 在「本地试片连播」逐镜选视频，或按 01.mp4、02.mp4 批量匹配。剧本区可搜索原文并定位对白超时、重复动作和出场变化。素材库可为同一人物或场景保存多张命名参考图。
+
+[查看腕表粗剪实录](./docs/watch.html#watch-cut-study) · 选齐视频后，在「本地试片连播」展开「粗剪成片与角色回看」。单独确认后导出的 ZIP 包含原视频和元数据。解压后用 Python 3.9+、FFmpeg 和 ffprobe 在本机生成 MP4、按实长同步的字幕和每镜三张回看图。烧录字幕另需 pango-view。A/B 对比可按所选帧率步进。
+
+[打开项目首页](./docs/build.html) · 查看五项进度，在剧本、角色与场景、故事板、提示词、试片和版本对比间切换。每个题材可分别撤销、重做。浏览器存储可用时默认自动保存，重新打开后可在首页选择恢复副本。跨设备请导出 JSON，视频需单独保管。
+
+[找出站台短剧的六处问题](./docs/build.html?g=micro-drama&demo=preflight) · 点「生成前检查」，跟着提示核对第 02 镜的外套、雨伞、运镜、入镜状态、字幕和未填变量。点每条提示可直接修改。项目 ZIP 的 `checks.txt` 同步保留待核对内容。
+
+[用腕表三镜练习建单](./docs/build.html?g=product-commercial&demo=watch#home) · 首页可批量登记生成任务。手工记录平台编号、费用和进度，收到视频后从对应任务开始验收。试片归档保留原始编号。素材库可按服装、道具搜索，同名资料可仅在本镜使用副本。工作台不会调用外部模型。
+
+**费用与失败复盘。** 任务失败后，可保留原提示词、费用和失败原因，按当前分镜重新建单。首页按镜头、模型和单位汇总已登记费用，支持导出 CSV。打开[便利店第三镜复盘](./docs/watch.html#store)，区分两段实际样片与一次只有验收记录的重试。
+
+[打开腕表验收练习](./docs/build.html?g=product-commercial&demo=inspection) · 第 02 镜打开「从问题标记改稿并建单」，核对原片 1.250 秒处的表冠，修改动作或运镜并预览提示词。提交和收片由你完成。回片归档后，可一键比较两版、锁定视频时差并查看同单位费用差额。
+
+在故事板的「创作经验库」按问题查找做法。返工版标记为「已解决」后可收藏，需说明实际处理方式与复核结果。剪辑经验可加入本镜复核清单。按改稿重新生成的经验还可预览并调整对应字段。经验库单独导入和导出。
+
+在「经验效果追踪」按经验和实际模型查看使用次数、有效率和预计节省。复核清单与直接替换的内容需手工判定。通过经验建单的返工会跟踪重试费用与回片判定。可选择将本项目的记录同步到本机经验库。
+
+[试用本镜经验推荐](./docs/build.html?g=product-commercial&demo=inspection&recommend=demo)。在模拟练习中先看 DEMO A 的两种做法，改按 CNY 平均费用排序，再切换到 DEMO B。回到本镜后，只有同类问题、同一用法下至少有 3 次明确判定且有效过半的经验才会入选。查看原记录后，自己决定是否采用。
+
+[打开成片质量复盘练习](./docs/build.html?g=product-commercial&demo=inspection&recap=demo)。在项目首页查看哪些镜头失败次数多、各模型重试和返工花了多少、下一部优先检查什么。展开逐镜记录可以回查任务和费用。实际复盘可单独导出，也随项目 ZIP 保存为 `quality.txt`。
+
+[试算下一部的回片预算](./docs/build.html?portfolio=demo#home)。项目首页的「跨项目复盘」支持多选同语言项目 JSON，也可以加入当前项目快照。按题材筛选，比较不同模型的生成失败率、验收通过率和含失败支出的回片成本，查看多个项目反复出现的问题。列表只在当前页面保留。
+
+在跨项目复盘里展开「下一部制片计划」，读取当前故事板，按镜头调整试片顺序所用的模型和预算。已验收、已有任务和需要先看试片的镜头会单独列出。此计划可导出，不会自动提交生成任务。
+
+[按问题找样片](./docs/watch.html#problems) · 从动作不清、主体偏移或构图变化进入对应时间点。用无声样片练习人工验收，或在手机上按镜号跳转、半速查看自己的视频。项目 ZIP 会附上选用版本的逐镜验收表。
+
+**每镜可保留 20 个试片版本。** 保存提示词、时间点笔记、模型设置和费用，放入 A/B 对比或标记选用。更换角色参考图会提醒关联镜头重新确认。可选连续三镜与 OpenShorts 交换 JSON 备份，回传文字追加为新版本。视频另存。
+
+**回看原始标记。** 在腕表验收练习里点第 02 镜，选择「回看原始标记」，查看原片 1.25 秒的表冠动作。自己的视频需要重新选择并确认是原片。改写总结不会改动原标记。换参考图、调镜序或改字幕后需复核。项目 ZIP 的 `markers.txt` 保存选用版标记，只有剪辑仍匹配且时间在镜内时才估算计划时间。
+
+[打开多镜头故事板](https://prompts.aiolaola.com/build.html#storyboard) · [提示词与成片对比](https://prompts.aiolaola.com/build.html#versions) · [看便利店双片对照](https://prompts.aiolaola.com/watch.html#store)
+
+[从剧本开始 ·《旧车票》](https://prompts.aiolaola.com/build.html?g=micro-drama&demo=script#screenplay)。点击「同步到故事板」，将两场戏拆为 3 镜，再修改对白并重新同步。保留镜号即可匹配已编辑的镜头。角色和场景可收藏到本机素材库，跨项目复用。
+
+[打开双人短剧练习](https://prompts.aiolaola.com/build.html?g=micro-drama&demo=cast#storyboard)。试着修改角色档案里的服装和道具，再拖动镜头卡片换序、拖右边调整时长。可选择 Seedance、可灵或 Veo 分镜提示词格式。点击「打包项目 ZIP」可保存图文分镜、缩略图、试片记录和可重新编辑的项目，原图和视频请另存。
+
+[预演转场与字幕](./docs/build.html?g=product-commercial&demo=director#storyboard) · 点击「全片预演」查看 4.5 秒的无声静帧练习。点击缩略图编辑镜头，拖动滑块设置字幕出入点。可单独导出 SRT，也可以从项目 ZIP 中取出。
+
+[播放 4.5 秒腕表图像分镜](https://prompts.aiolaola.com/build.html?g=product-commercial&demo=watch#storyboard)。示例用已有样片的截帧重新安排节奏。可以上传首尾帧、复用上一镜尾帧、核对人物和场景参考图，再打印图文分镜表。草稿和 JSON 默认含缩略图，分享时可选「导出无图 JSON」。
+
+填好模板后，点击「从当前正文拆分」，逐镜核对人物、场景和前后状态。未标秒数的段落默认 4 秒。改写前把当前镜头存入 A，改完再取到 B。草稿和 JSON 保存文字，两段视频请单独保管。
+
+**[▶ 六个逐段对照案例和两版实测短片](https://prompts.aiolaola.com/watch.html)**
+
+<p>
+  <a href="./docs/assets/demo/awakening.webm"><img src="./docs/assets/demo/awakening.jpg" width="62%" alt="拾荒者苏醒 · 15 秒"></a>
+  <a href="./docs/assets/demo/companion.webm"><img src="./docs/assets/demo/companion.jpg" width="22.6%" alt="留下来的那个 · 三镜"></a>
 </p>
--->
+
+[拾荒者苏醒 · 15 秒](./docs/assets/demo/awakening.webm) · [原始提示词](./assets/demo-prompt.md)　/　[留下来的那个 · 三镜](./docs/assets/demo/companion.webm) · [实际分镜节选](./assets/companion-shots.md)
+
+[用自己的成片做对照](https://prompts.aiolaola.com/build.html#review)　选好题材，在「试片记录」中载入本地视频，填入实际使用的提示词。暂停并标记时间，写下偏差和下次要改的一处。保存草稿或导出 JSON 可继续编辑，视频需另行保管。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/jnMetaCode/ai-shortfilm-prompts?style=social)](https://github.com/jnMetaCode/ai-shortfilm-prompts)
@@ -47,7 +96,7 @@
   <a href="https://prompts.aiolaola.com/build.html">
     <img src="./assets/builder-preview.png" width="760" alt="免装提示词生成器 — 21 题材选题填空,输出完整多镜提示词+负面提示词">
   </a>
-  <br><sub>🧩 <a href="https://prompts.aiolaola.com/build.html">免装提示词生成器</a> — 21 题材 · 填空出完整多镜提示词 · 负面词一键复制 · 纯前端不留数据</sub>
+  <br><sub>🧩 <a href="https://prompts.aiolaola.com/build.html">免装提示词生成器</a> — 21 题材 · 填空出完整多镜提示词 · 负面词一键复制 · 本地保存与导出</sub>
 </p>
 
 ---
@@ -193,7 +242,7 @@ ai-shortfilm-prompts/
 │   └── dance.md                     ← 实战范例：舞蹈编舞
 │
 ├── assets/                          ← 图示 + README 顶部 demo 提示词
-│   ├── demo-prompt.md               ← Skill 写的可复制 15 秒提示词（顶部片位）
+│   ├── demo-prompt.md               ← Skill 写的可复制 15 秒提示词（成片对照）
 │   └── 5-stage-structure.svg        ← 5 段式结构图
 │
 ├── skills/shortfilm-prompt/ ← Claude Code Skill

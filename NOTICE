@@ -18,13 +18,13 @@ A Chinese translation is available at NOTICE.zh.
 
 Scope (files and authored content by jnMetaCode):
 
-  - methodology.md / methodology.zh.md
-  - faq.md / faq.zh.md
+  - methodology.md / methodology.zh.md / methodology.ja.md
+  - faq.md / faq.zh.md / faq.ja.md
   - templates/ directory (all generalized templates)
   - skills/shortfilm-prompt/ (SKILL.md, TESTING.md, examples/)
   - .claude-plugin/ metadata
   - credits.md / credits.zh.md
-  - README.md / README.zh.md
+  - README.md / README.zh.md / README.ja.md
   - All code, scripts, comments, and document structure authored by
     jnMetaCode
 
@@ -112,3 +112,21 @@ Quick reference for end users
 ─────────────────────────────────────────────────────────────────────────────
 Last updated: May 2026
 ─────────────────────────────────────────────────────────────────────────────
+
+Media credits for docs/assets/demo/
+  awakening — jnMetaCode, Scavenger Awakening (assets/demo-prompt.md).
+  companion — jnMetaCode / OpenShorts, The One Who Stayed (Agnes AI).
+  AI-generated video previews and poster frames retain the applicable source
+  terms. See assets/companion-shots.md for the original shot excerpts.
+  OpenShorts documentation © 2026 OpenShorts contributors (MIT).
+  https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat
+  product-commercial, drone-fpv, pet-lifetime-narrative, micro-drama —
+  jnMetaCode / agency-orchestrator, MiniMax-H3 via Metaso. Silent WebM
+  transcodes and JPEG stills. Text reconstructed from the archived examples.
+  https://github.com/jnMetaCode/agency-orchestrator/tree/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews
+  Source project license copy in assets/agency-orchestrator-LICENSE.txt.
+  docs/assets/cuts/watch-*.webm re-edits product-commercial with practice
+  captions. The same source media terms apply.
+  store-local-draft-q2 and store-cloud-agnes — jnMetaCode / OpenShorts.
+  Silent transcodes and stills from the MiniMax-H3 and Agnes AI takes.
+  https://github.com/jnMetaCode/openshorts/tree/e940fc320396e7a171138844ddb0767a2e2946a7/docs/cases/drama-convenience-store

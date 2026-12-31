@@ -1,6 +1,6 @@
 ---
 name: shortfilm-prompt
-description: Generate cinematic AI shortfilm prompts (works with Seedance 2.0, Xiaoyunque, Sora, Kling, Jimeng, Veo) using the 5-stage structure from Mx-Shell's Zombie Scavenger. Trigger when the user wants transformation sequences, multi-shot narrative shorts, weapon-charge/combat segments, emotional family/pet/farewell narratives (催泪/亲情/萌宠/离别), or any cinematic video prompt.
+description: Generate cinematic AI shortfilm prompts (works with Seedance 2.0, Xiaoyunque, Sora, Kling, Jimeng, Veo) using the 5-stage structure from Mx-Shell's Zombie Scavenger. Trigger when the user wants transformation sequences, multi-shot narrative shorts, weapon-charge/combat segments, emotional family/pet/farewell narratives (催泪/亲情/萌宠/离别), or any cinematic video prompt. 日本語の動画プロンプト、カメラワーク、絵コンテの作成にも対応。
 ---
 
 # shortfilm-prompt — Cinematic AI Video Prompt Generator
@@ -13,8 +13,29 @@ Jimeng / Veo.
 
 **Model-agnostic core**: the 5-stage structure itself is the same across
 all models. At the end of your output, give one line of model-specific
-advice (Sora prefers concise; Kling is more permissive on IP names;
-Seedance blocks IP names; etc.).
+advice based on the target model and the controls available to the user.
+
+## Japanese requests
+
+For Japanese briefs, ask questions and give direction in Japanese. Write one
+Japanese prompt by default. Honour explicit language choices, including a
+separate language for the prompt. Preserve quoted dialogue and its language.
+For the 21 genres in `README.ja.md`, read the matching example under
+`templates/ja/` alongside the main template. For example, a Japanese product
+ad uses `templates/ja/product-commercial.md`. The examples last eight seconds.
+Retain the requested duration and adapt every beat, prop and sound to the
+user’s subject. Three time ranges can describe a continuous shot. Mark cuts
+only when requested or appropriate. Use the regular workflow for other genres.
+
+For Japanese projects with three or more shots, use the worksheet in
+`templates/project-planner.ja.md` with the user before drafting shot one.
+
+For Japanese output, the following equivalents satisfy the exact wording
+rules below. Apply the same exceptions for deliberate fixed-camera shots.
+
+- テーマ / 被写体と場面 / 光と質感 / カメラと音 / カット割りと時間配分
+- 手持ちで、呼吸に合わせたごくわずかな揺れを残す。
+- 音楽は入れず、現場音のみ。
 
 ## Workflow (execute in order)
 
@@ -26,8 +47,8 @@ skip Step 2 and go straight to Step 3:
 - Video type (transformation / multi-shot narrative / **emotional
   narrative (family · pet · farewell)** / atmospheric single shot /
   weapon-charge / combat / static character poster)
-- Duration (5s / 10s / 15s / 20s / multi-shot edited)
-- Subject base setup (person / robot / mech)
+- Duration (5s / 8s / 10s / 15s / longer edits)
+- Subject (person, animal, object or environment)
 - Scene (location + time + atmosphere)
 - Visual style preference (reference film or aesthetic)
 
@@ -90,6 +111,8 @@ holds together or drifts by shot 3–4.
 |---|---|
 | 15s single-shot transformation | `templates/15s-transformation.md` |
 | Multi-shot edited narrative | `templates/multi-shot-narrative.md` |
+| **Family memory told through cooking** | `templates/family-recipe-farewell.md` |
+| **Older person and cat, everyday companionship** | `templates/elderly-cat-companion.md` |
 | **Emotional narrative (family · pet · farewell)** | `templates/pet-lifetime-narrative.md` (full worked example) |
 | **Product commercial / hero ad** | `templates/product-commercial.md` (beat-driven worked example) |
 | **Food ASMR / sensory close-up** (native synced audio) | `templates/food-asmr.md` (worked example) |
@@ -191,7 +214,7 @@ Three lines: **Single-shot / Angle / Breathing**.
 - **Single-shot**: *"One continuous take, no edit"* (if a one-take); or
   *"Edited across shots"* (if multi).
 - **Angle**: Shot size + angle + motion direction.
-- **Breathing**: ALWAYS include this exact sentence —
+- **Breathing**: for handheld shots use this sentence in the output language —
   *"Handheld shot. Throughout, maintain an extremely subtle, breath-like
   camera float to enhance presence."*
   Mx-Shell includes it in nearly every prompt. Forces subtle handheld
@@ -285,12 +308,14 @@ Candidate combos (pick one based on style):
 - Hong Kong noir / wuxia: **Kodak 35mm bleach-bypass**
 - Commercial portrait (for image gen): **Canon EF 85mm f/1.2**
 
-**Self-check**: search your output for one of these combo names. None
-present → add.
+**Self-check**: name one camera and lens appropriate for the shot. Keep a
+specific rig from the brief or template, including a drone’s built-in lens.
 
-### Rule 3 — Always include the "breathing" line
+### Rule 3 — Match camera motion to the shot
 
-Exact phrasing:
+For locked cameras, stop motion, drones or mounted rigs, specify the support
+and allowed movement. Omit handheld float in these shots. For handheld shots
+use the following sentence or its Japanese equivalent above.
 > *"Handheld shot. Throughout, maintain an extremely subtle, breath-like
 > camera float to enhance presence."*
 
@@ -303,6 +328,8 @@ heavy shaking.
 ```
 Sound: No score. Production audio only.
 ```
+
+For an explicitly requested music video, specify how edits line up with the supplied track and which ambient sounds remain audible.
 
 For scenes with signature ambient sounds, **enumerate explicitly**
 (rain, thunder, metal scrape, low-frequency energy hum). Don't make the
@@ -369,8 +396,8 @@ warning line at the end**:
 
 - [ ] All 5 stages present (core theme / character / atmosphere / camera / storyboard)
 - [ ] Camera + lens model named (Rule 2)
-- [ ] Full "breath-like float" sentence (Rule 3)
-- [ ] "Sound: No score. Production audio only." (Rule 4)
+- [ ] Handheld float or an explicit fixed/rigged camera instruction (Rule 3)
+- [ ] Sound instruction appropriate to the request (Rule 4)
 - [ ] ≥2 imperfection descriptions (Rule 5)
 - [ ] Closing is empty / restrained, no FX pile-up (Rule 6)
 - [ ] No vague praise words: "perfect / stunning / epic / handsome / 4K / texture-rich" (Rule 1)

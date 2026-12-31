@@ -46,31 +46,32 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="back" href="../">← 提示词库</a>
-  <a class="ghlink" href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/templates/project-planner.md" target="_blank" rel="noopener">在 GitHub 查看源文件 ↗</a>
+  <a class="back" href="../en/">← Library</a>
+  <a class="ghlink" href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/templates/project-planner.md" target="_blank" rel="noopener">Source on GitHub ↗</a>
 </header>
 <main class="doc">
   <div class="doc-actions">
-    <button id="copyPrompt">⧉ 复制提示词</button>
-    <button id="copyAll">复制全文</button>
+    <button id="copyPrompt">⧉ Copy prompt</button>
+    <button id="copyNegative" hidden>Copy negative</button>
+    <button id="copyAll">Copy all</button>
     <a class="langsw" href="./project-planner.zh.html">中文</a>
   </div>
   <article class="md">
-<h1>Multi-Shot Project Planner — Lock Consistency Before You Generate Shot 1</h1>
+<h1 id="multi-shot-project-planner--lock-consistency-before-you-generate-shot-1">Multi-Shot Project Planner — Lock Consistency Before You Generate Shot 1</h1>
 <blockquote><p>Original worksheet by jnMetaCode (MIT). Multi-shot pieces fail most often not because any single shot looks bad, but because the <em>subject quietly changes</em> across shots — a different scar, a swapped Portrait number, a motion direction that doesn't rhyme with the previous cut. Those failure modes are already named in <a href="multi-shot-narrative.html">multi-shot-narrative.md</a>'s Debugging tips and in the Skill's emotional-narrative rules — this file turns them into a worksheet you actually fill in, instead of a tip you remember too late.</p>
 <p><strong>How to use</strong>: copy this file (or just the tables) into your project notes. Fill it out <strong>before</strong> writing your first shot prompt. Re-check it before every new shot — not just once at the start.</p>
 <p><strong><a href="project-planner.zh.html">中文版 →</a></strong></p></blockquote>
 <hr>
-<h2>0 · Is this worksheet for you?</h2>
+<h2 id="0--is-this-worksheet-for-you">0 · Is this worksheet for you?</h2>
 <p>Skip it for single-shot pieces (15s-transformation, atmosphere-only pieces) — nothing to keep consistent across shots. Use it for anything edited from <strong>3+ shots</strong>: multi-shot narrative, emotional/pet/family pieces, movie trailers, micro-drama, MVs.</p>
 <hr>
-<h2>1 · Subject registry (fill before Shot 1)</h2>
+<h2 id="1--subject-registry-fill-before-shot-1">1 · Subject registry (fill before Shot 1)</h2>
 <p>One row per subject that appears in more than one shot. This <em>is</em> the consistency lock — every shot's Character &amp; Scene section must restate these exact details, not a rephrased approximation.</p>
 <table><thead><tr><th>Portrait #</th><th>Role</th><th>Face / features (100% preserved wording)</th><th>Clothing / props (material-first)</th><th>≥2 imperfection anchors (must recur every shot)</th></tr></thead><tbody><tr><td>Portrait1</td><td>e.g. protagonist</td><td></td><td></td><td></td></tr><tr><td>Portrait2</td><td>e.g. companion / animal</td><td></td><td></td><td></td></tr><tr><td>Portrait3</td><td>e.g. scene reference</td><td></td><td></td><td></td></tr></tbody></table>
 <p><strong>Rule</strong>: Portrait numbering is fixed for the whole project. Portrait1 is always the same role in every shot's prompt — never renumber or swap mid-project (see <code>multi-shot-narrative.md</code> Debugging tip #4).</p>
 <p><strong>Tip</strong>: generate the <strong>first and last shot first</strong> to lock the look before filling the middle (this is how <code>pet-lifetime-narrative.md</code> and <code>family-recipe-farewell.md</code> were built) — it's cheaper to notice a drifted face on shot 1-of-2 than on shot 5-of-7.</p>
 <hr>
-<h2>2 · Atmosphere lock (must stay identical across every shot)</h2>
+<h2 id="2--atmosphere-lock-must-stay-identical-across-every-shot">2 · Atmosphere lock (must stay identical across every shot)</h2>
 <p>Fill this once. Paste the same wording into every shot's Stage 3 — don't rephrase it shot-to-shot; that's the #1 cause of color-drift in edited pieces.</p>
 <pre><code>Core theme tags: {{3–6 tags, | separated}}
 Camera + lens combo: {{e.g. Sony Venice + Canon K-35 / IMAX + Panavision C-series}}
@@ -78,40 +79,41 @@ Color &amp; tone: {{one locked description — write it once, copy verbatim}}
 Grain / style core: {{}}</code></pre>
 <p><strong>Rule</strong>: if you find yourself writing a <em>slightly</em> different color line for shot 4 than shot 1, stop — that's exactly what breaks a multi-shot edit in post. Go back and paste the Section-2 wording verbatim.</p>
 <hr>
-<h2>3 · Shot list (fill as you plan, check as you generate)</h2>
+<h2 id="3--shot-list-fill-as-you-plan-check-as-you-generate">3 · Shot list (fill as you plan, check as you generate)</h2>
 <p>The <strong>Exit</strong> and next row's <strong>Entry</strong> columns must agree — motion reads as one continuous action across the cut only when they rhyme (<code>multi-shot-narrative.md</code> Debugging tip #2).</p>
-<table><thead><tr><th>Shot #</th><th>Shot size / composition</th><th>Camera move</th><th>Content (subject does X → Y happens)</th><th>Exit direction / state</th><th>Next shot's Entry (must match)</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td><td>e.g. exits frame-right</td><td>—</td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td>must enter frame-right ✓/✗</td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<table><thead><tr><th>Shot #</th><th>Shot size / composition</th><th>Camera move</th><th>Content (subject does X → Y happens)</th><th>Exit direction / state</th><th>Next shot's Entry (must match)</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td><td>e.g. exits frame-right</td><td>—</td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td>enter from frame-left, still moving right ✓/✗</td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
 <p><strong>Rule of thumb</strong>: 3–8 shots per edited piece; each shot generated independently at 5–10s, stitched in post (don't attempt one 30s+ generation — reroll success collapses past ~15s, see <code>cheatsheet.md</code>).</p>
 <hr>
-<h2>4 · Pre-flight checklist (before generating Shot 1)</h2>
+<h2 id="4--pre-flight-checklist-before-generating-shot-1">4 · Pre-flight checklist (before generating Shot 1)</h2>
 <ul><li>[ ] Every subject that recurs has a Section-1 row with ≥2 imperfection anchors</li><li>[ ] Section-2 atmosphere wording is finalized — you will copy-paste it, not rewrite it, into every shot</li><li>[ ] Shot list drafted with exit/entry directions checked for rhyme</li><li>[ ] You've budgeted rerolls realistically — see "Reroll &amp; budget expectations" in <a href="cheatsheet.html">cheatsheet.md</a> (roughly 5–10× your final shot count in generations, industry-reported)</li><li>[ ] You know which shot you're generating <strong>first</strong> to lock the look (usually shot 1, sometimes shot 1 + last shot together)</li></ul>
 <p>Less than full pass = you'll likely hit consistency drift by shot 3–4. Fill the gaps first.</p>
 <hr>
-<h2>See also</h2>
+<h2 id="see-also">See also</h2>
 <ul><li><a href="multi-shot-narrative.html">multi-shot-narrative.md</a> — the shot skeleton + vocabulary this worksheet feeds into</li><li><a href="genre-camera-sop.html">genre-camera-sop.md</a> — camera-move phrasing by genre, once your shot list is drafted</li><li><a href="cases.html">cases.md</a> §3 "Motion &amp; timing" — fixes if you're already mid-project and drift has happened</li></ul>
   </article>
   <footer class="doc-foot">
     <p>许可 · <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT · 可自由使用</a></p>
-    <p><a href="../">← 回提示词库</a> · <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=docpage" target="_blank" rel="noopener">aiOlaOla 学 AI 编程</a></p>
+    <p><a href="../en/">← Library</a> · <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=docpage" target="_blank" rel="noopener">aiOlaOla 学 AI 编程</a></p>
   </footer>
 </main>
 <div class="toast" id="toast"></div>
+<script src="../assets/builder-data.js"></script>
+<script src="../assets/library-copy.js"></script>
 <script>
-const RAW = "# Multi-Shot Project Planner — Lock Consistency Before You Generate Shot 1\n\n> Original worksheet by jnMetaCode (MIT). Multi-shot pieces fail most\n> often not because any single shot looks bad, but because the *subject\n> quietly changes* across shots — a different scar, a swapped Portrait\n> number, a motion direction that doesn't rhyme with the previous cut.\n> Those failure modes are already named in\n> [multi-shot-narrative.md](./multi-shot-narrative.md)'s Debugging tips\n> and in the Skill's emotional-narrative rules — this file turns them\n> into a worksheet you actually fill in, instead of a tip you remember\n> too late.\n>\n> **How to use**: copy this file (or just the tables) into your project\n> notes. Fill it out **before** writing your first shot prompt. Re-check\n> it before every new shot — not just once at the start.\n>\n> **[中文版 →](./project-planner.zh.md)**\n\n---\n\n## 0 · Is this worksheet for you?\n\nSkip it for single-shot pieces (15s-transformation, atmosphere-only\npieces) — nothing to keep consistent across shots. Use it for anything\nedited from **3+ shots**: multi-shot narrative, emotional/pet/family\npieces, movie trailers, micro-drama, MVs.\n\n---\n\n## 1 · Subject registry (fill before Shot 1)\n\nOne row per subject that appears in more than one shot. This *is* the\nconsistency lock — every shot's Character & Scene section must restate\nthese exact details, not a rephrased approximation.\n\n| Portrait # | Role | Face / features (100% preserved wording) | Clothing / props (material-first) | ≥2 imperfection anchors (must recur every shot) |\n|---|---|---|---|---|\n| Portrait1 | e.g. protagonist | | | |\n| Portrait2 | e.g. companion / animal | | | |\n| Portrait3 | e.g. scene reference | | | |\n\n**Rule**: Portrait numbering is fixed for the whole project. Portrait1\nis always the same role in every shot's prompt — never renumber or\nswap mid-project (see `multi-shot-narrative.md` Debugging tip #4).\n\n**Tip**: generate the **first and last shot first** to lock the look\nbefore filling the middle (this is how `pet-lifetime-narrative.md` and\n`family-recipe-farewell.md` were built) — it's cheaper to notice a\ndrifted face on shot 1-of-2 than on shot 5-of-7.\n\n---\n\n## 2 · Atmosphere lock (must stay identical across every shot)\n\nFill this once. Paste the same wording into every shot's Stage 3 —\ndon't rephrase it shot-to-shot; that's the #1 cause of color-drift in\nedited pieces.\n\n```\nCore theme tags: {{3–6 tags, | separated}}\nCamera + lens combo: {{e.g. Sony Venice + Canon K-35 / IMAX + Panavision C-series}}\nColor & tone: {{one locked description — write it once, copy verbatim}}\nGrain / style core: {{}}\n```\n\n**Rule**: if you find yourself writing a *slightly* different color\nline for shot 4 than shot 1, stop — that's exactly what breaks a\nmulti-shot edit in post. Go back and paste the Section-2 wording\nverbatim.\n\n---\n\n## 3 · Shot list (fill as you plan, check as you generate)\n\nThe **Exit** and next row's **Entry** columns must agree — motion\nreads as one continuous action across the cut only when they rhyme\n(`multi-shot-narrative.md` Debugging tip #2).\n\n| Shot # | Shot size / composition | Camera move | Content (subject does X → Y happens) | Exit direction / state | Next shot's Entry (must match) |\n|---|---|---|---|---|---|\n| 1 | | | | e.g. exits frame-right | — |\n| 2 | | | | | must enter frame-right ✓/✗ |\n| 3 | | | | | |\n| … | | | | | |\n\n**Rule of thumb**: 3–8 shots per edited piece; each shot generated\nindependently at 5–10s, stitched in post (don't attempt one 30s+\ngeneration — reroll success collapses past ~15s, see `cheatsheet.md`).\n\n---\n\n## 4 · Pre-flight checklist (before generating Shot 1)\n\n- [ ] Every subject that recurs has a Section-1 row with ≥2 imperfection anchors\n- [ ] Section-2 atmosphere wording is finalized — you will copy-paste it, not rewrite it, into every shot\n- [ ] Shot list drafted with exit/entry directions checked for rhyme\n- [ ] You've budgeted rerolls realistically — see \"Reroll & budget expectations\" in [cheatsheet.md](../cheatsheet.md) (roughly 5–10× your final shot count in generations, industry-reported)\n- [ ] You know which shot you're generating **first** to lock the look (usually shot 1, sometimes shot 1 + last shot together)\n\nLess than full pass = you'll likely hit consistency drift by shot 3–4.\nFill the gaps first.\n\n---\n\n## See also\n\n- [multi-shot-narrative.md](./multi-shot-narrative.md) — the shot skeleton + vocabulary this worksheet feeds into\n- [genre-camera-sop.md](./genre-camera-sop.md) — camera-move phrasing by genre, once your shot list is drafted\n- [cases.md](../cases.md) §3 \"Motion & timing\" — fixes if you're already mid-project and drift has happened\n";
-function extractPrompt(md){
-  const lines=md.split("\n");
-  const re=/^#{1,4}\s.*(完整提示词|complete prompt|copy-paste|可直接复制)/i;
-  let s=-1; for(let i=0;i<lines.length;i++){if(re.test(lines[i])){s=i+1;break;}}
-  if(s>=0){let e=lines.length;for(let i=s;i<lines.length;i++){if(/^##\s/.test(lines[i])){e=i;break;}}
-    const r=lines.slice(s,e).join("\n").replace(/^\s*-{3,}\s*$/gm,"").trim();if(r)return r;}
-  const b=[...md.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m=>m[1].trim());
-  return b.length?b.join("\n\n"):md.trim();
-}
+const RAW = "# Multi-Shot Project Planner — Lock Consistency Before You Generate Shot 1\n\n> Original worksheet by jnMetaCode (MIT). Multi-shot pieces fail most\n> often not because any single shot looks bad, but because the *subject\n> quietly changes* across shots — a different scar, a swapped Portrait\n> number, a motion direction that doesn't rhyme with the previous cut.\n> Those failure modes are already named in\n> [multi-shot-narrative.md](./multi-shot-narrative.md)'s Debugging tips\n> and in the Skill's emotional-narrative rules — this file turns them\n> into a worksheet you actually fill in, instead of a tip you remember\n> too late.\n>\n> **How to use**: copy this file (or just the tables) into your project\n> notes. Fill it out **before** writing your first shot prompt. Re-check\n> it before every new shot — not just once at the start.\n>\n> **[中文版 →](./project-planner.zh.md)**\n\n---\n\n## 0 · Is this worksheet for you?\n\nSkip it for single-shot pieces (15s-transformation, atmosphere-only\npieces) — nothing to keep consistent across shots. Use it for anything\nedited from **3+ shots**: multi-shot narrative, emotional/pet/family\npieces, movie trailers, micro-drama, MVs.\n\n---\n\n## 1 · Subject registry (fill before Shot 1)\n\nOne row per subject that appears in more than one shot. This *is* the\nconsistency lock — every shot's Character & Scene section must restate\nthese exact details, not a rephrased approximation.\n\n| Portrait # | Role | Face / features (100% preserved wording) | Clothing / props (material-first) | ≥2 imperfection anchors (must recur every shot) |\n|---|---|---|---|---|\n| Portrait1 | e.g. protagonist | | | |\n| Portrait2 | e.g. companion / animal | | | |\n| Portrait3 | e.g. scene reference | | | |\n\n**Rule**: Portrait numbering is fixed for the whole project. Portrait1\nis always the same role in every shot's prompt — never renumber or\nswap mid-project (see `multi-shot-narrative.md` Debugging tip #4).\n\n**Tip**: generate the **first and last shot first** to lock the look\nbefore filling the middle (this is how `pet-lifetime-narrative.md` and\n`family-recipe-farewell.md` were built) — it's cheaper to notice a\ndrifted face on shot 1-of-2 than on shot 5-of-7.\n\n---\n\n## 2 · Atmosphere lock (must stay identical across every shot)\n\nFill this once. Paste the same wording into every shot's Stage 3 —\ndon't rephrase it shot-to-shot; that's the #1 cause of color-drift in\nedited pieces.\n\n```\nCore theme tags: {{3–6 tags, | separated}}\nCamera + lens combo: {{e.g. Sony Venice + Canon K-35 / IMAX + Panavision C-series}}\nColor & tone: {{one locked description — write it once, copy verbatim}}\nGrain / style core: {{}}\n```\n\n**Rule**: if you find yourself writing a *slightly* different color\nline for shot 4 than shot 1, stop — that's exactly what breaks a\nmulti-shot edit in post. Go back and paste the Section-2 wording\nverbatim.\n\n---\n\n## 3 · Shot list (fill as you plan, check as you generate)\n\nThe **Exit** and next row's **Entry** columns must agree — motion\nreads as one continuous action across the cut only when they rhyme\n(`multi-shot-narrative.md` Debugging tip #2).\n\n| Shot # | Shot size / composition | Camera move | Content (subject does X → Y happens) | Exit direction / state | Next shot's Entry (must match) |\n|---|---|---|---|---|---|\n| 1 | | | | e.g. exits frame-right | — |\n| 2 | | | | | enter from frame-left, still moving right ✓/✗ |\n| 3 | | | | | |\n| … | | | | | |\n\n**Rule of thumb**: 3–8 shots per edited piece; each shot generated\nindependently at 5–10s, stitched in post (don't attempt one 30s+\ngeneration — reroll success collapses past ~15s, see `cheatsheet.md`).\n\n---\n\n## 4 · Pre-flight checklist (before generating Shot 1)\n\n- [ ] Every subject that recurs has a Section-1 row with ≥2 imperfection anchors\n- [ ] Section-2 atmosphere wording is finalized — you will copy-paste it, not rewrite it, into every shot\n- [ ] Shot list drafted with exit/entry directions checked for rhyme\n- [ ] You've budgeted rerolls realistically — see \"Reroll & budget expectations\" in [cheatsheet.md](../cheatsheet.md) (roughly 5–10× your final shot count in generations, industry-reported)\n- [ ] You know which shot you're generating **first** to lock the look (usually shot 1, sometimes shot 1 + last shot together)\n\nLess than full pass = you'll likely hit consistency drift by shot 3–4.\nFill the gaps first.\n\n---\n\n## See also\n\n- [multi-shot-narrative.md](./multi-shot-narrative.md) — the shot skeleton + vocabulary this worksheet feeds into\n- [genre-camera-sop.md](./genre-camera-sop.md) — camera-move phrasing by genre, once your shot list is drafted\n- [cases.md](../cases.md) §3 \"Motion & timing\" — fixes if you're already mid-project and drift has happened\n";
+const data=libraryCopy('templates/project-planner.md',RAW);
+const zh=document.documentElement.lang==='zh-CN';
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');
   clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),1700);}
-async function cp(t,msg){try{await navigator.clipboard.writeText(t);toast(msg);}catch(e){toast('复制失败');}}
-document.getElementById('copyPrompt').onclick=()=>cp(extractPrompt(RAW),'提示词已复制 · 可直接粘进视频模型');
-document.getElementById('copyAll').onclick=()=>cp(RAW,'全文已复制');
+async function cp(text){
+  try{await libraryWrite(text);toast(zh?'已复制':'Copied');}
+  catch{toast(zh?'复制失败，请手动选择文字':'Copy failed. Select the text manually.');}
+}
+document.getElementById('copyPrompt').onclick=()=>cp(data.prompt);
+const negative=document.getElementById('copyNegative');
+negative.hidden=!data.negative;
+negative.onclick=()=>cp(data.negative);
+document.getElementById('copyAll').onclick=()=>cp(RAW);
 </script>
 </body>
 </html>

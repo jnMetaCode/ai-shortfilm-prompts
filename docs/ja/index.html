@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI動画プロンプト作成ツール｜21ジャンルの日本語作例</title>
+<meta name="description" content="被写体と場所を選んで、光、カメラワーク、音、秒ごとの動きを日本語で編集。21ジャンルの短編動画プロンプトをブラウザだけで作れます。">
+<link rel="canonical" href="https://prompts.aiolaola.com/ja/">
+<link rel="alternate" hreflang="ja" href="https://prompts.aiolaola.com/ja/">
+<link rel="alternate" hreflang="en" href="https://prompts.aiolaola.com/en/build.html">
+<link rel="alternate" hreflang="zh-CN" href="https://prompts.aiolaola.com/build.html">
+<meta property="og:image" content="https://prompts.aiolaola.com/assets/og-cover.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="genres.js"></script>
+<link rel="stylesheet" href="../assets/projects.css">
+<script defer src="../assets/inspection.js"></script>
+<script defer src="../assets/review.js"></script>
+<script defer src="../assets/rework.js"></script>
+<script defer src="../assets/lesson-results.js"></script>
+<script defer src="../assets/lesson-recommendations.js"></script>
+<script defer src="../assets/lessons.js"></script>
+<script defer src="../assets/takes.js"></script>
+<script defer src="../assets/ledger.js"></script>
+<script defer src="../assets/quality.js"></script>
+<script defer src="../assets/jobs.js"></script>
+<script defer src="../assets/openshorts.js"></script>
+<script defer src="../assets/storyboard.js"></script>
+<script defer src="../assets/frames.js"></script>
+<script defer src="../assets/director.js"></script>
+<script defer src="../assets/shot-writing.js"></script>
+<script defer src="../assets/preflight.js"></script>
+<script defer src="../assets/timeline.js"></script>
+<script defer src="../assets/studies.js"></script>
+<script defer src="../assets/compare.js"></script>
+<script defer src="../assets/watch-stills.js"></script>
+<script defer src="../assets/project-archive.js"></script>
+<script defer src="../assets/series-review.js"></script>
+<script defer src="../assets/series-history.js"></script>
+<script defer src="../assets/script-notes.js"></script>
+<script defer src="../assets/cut-renderer.js"></script>
+<script defer src="../assets/rough-cut.js"></script>
+<script defer src="../assets/clip-reel.js"></script>
+<script defer src="../assets/series-reel.js"></script>
+<script defer src="../assets/episodes.js"></script>
+<script defer src="../assets/screenplay.js"></script>
+<script defer src="../assets/asset-shelf.js"></script>
+<script defer src="../assets/desk-state.js"></script>
+<script defer src="../assets/workspace.js"></script>
+<script defer src="../assets/portfolio-plan.js"></script>
+<script defer src="../assets/portfolio.js"></script>
+<script defer src="../assets/projects.js"></script>
+<script defer src="builder.js"></script>
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/director.css">
+<link rel="stylesheet" href="../assets/workspace.css">
+<link rel="stylesheet" href="../assets/social.css">
+</head>
+<body>
+<nav>
+  <a href="templates.html" class="brand"><span aria-hidden="true">▶</span> AI Short Film Prompts</a>
+  <a href="templates.html#lib">素材集</a>
+  <a hreflang="zh-CN" lang="zh-CN" href="../build.html" id="zh">中文</a>
+  <a hreflang="en" lang="en" href="../en/build.html" id="en">EN</a>
+  <a href="https://x.com/jnMetaCode" class="x-follow" target="_blank" rel="noopener noreferrer">X をフォロー<span class="x-preview" aria-hidden="true"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
+  <a class="repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</nav>
+<main id="home">
+  <header>
+    <p class="eyebrow">日本語版　 /　21 ジャンル</p>
+    <h1>短い映像を、<wbr><em>言葉で組み立てる。</em></h1>
+    <p>作例を選び、光やカメラの動きを調整して、お使いの動画生成ツールに貼り付けてください。</p>
+    <p class="links"><a href="index.html?g=micro-drama&amp;demo=script#screenplay" target="_blank" rel="noopener">脚本から絵コンテへ ↗</a><a href="watch.html" target="_blank" rel="noopener">生成映像と原稿を比較 ↗</a><a href="guide.html" target="_blank" rel="noopener">撮影ガイド・FAQ ↗</a><a href="library.html" target="_blank" rel="noopener">21本の作例を読む →</a><a href="#install">Claude Code で使う ↓</a></p>
+  </header>
+  <div id="projects" hidden></div>
+  <details class="studio" id="screenplay" hidden></details>
+  <details class="studio" id="storyboard" hidden></details>
+  <details class="studio" id="versions" hidden></details>
+  <details id="review" hidden></details>
+  <p id="loading">編集画面が開かない場合は、<a href="library.html">作例集</a>から直接コピーできます。</p>
+  <div class="workspace" id="prompt" hidden>
+    <section>
+      <h2><span>01</span> ジャンルを選ぶ</h2>
+      <div id="genres" role="group" aria-label="ジャンル"></div>
+      <label for="mobile-genre" class="mobile">ジャンル</label>
+      <select id="mobile-genre" class="mobile"></select>
+      <h2><span>02</span> 長さと被写体を決める</h2>
+      <div id="durations" role="group" aria-label="動画の長さ"></div>
+      <p class="note">長さを変えると、3区間の時間配分も変わります。生成ツールで選べる秒数に合わせてください。</p>
+      <div id="fields"></div>
+      <p class="note">入力した内容はブラウザ内だけで処理します。自動保存のコピーは「プロジェクト」から復元できます。大切な編集は下書きやJSONでも保存してください。</p>
+    </section>
+    <section>
+      <h2><span>03</span> プロンプトを仕上げる</h2>
+      <div class="row"><strong id="title"></strong><button id="reset">作例に戻す</button></div>
+      <p class="note">被写体と場所は「02」で編集します。動きや音は作例をもとに自分で調整してください。</p>
+      <div id="stages"></div>
+      <details id="preview"><summary>コピーする内容を確認</summary><pre id="full-text"></pre></details>
+      <p id="incomplete" class="note" hidden>空欄の項目を入力するとコピーできます。</p>
+      <button id="copy" class="primary">5項目をまとめてコピー</button>
+      <div class="row"><label for="negative">ネガティブプロンプト</label><button id="copyNeg">コピー</button></div>
+      <textarea id="negative" rows="2"></textarea>
+      <p class="note">専用の入力欄がある場合のみ、別に貼り付けてください。</p>
+      <p class="links"><a id="example" target="_blank" rel="noopener">元の作例を読む ↗</a><a id="source" target="_blank" rel="noopener">GitHub で見る ↗</a></p>
+    </section>
+  </div>
+  <section id="install">
+    <h2>Claude Code にインストール</h2>
+    <p>Claude Code で上から順に、1行ずつ実行します。</p>
+    <div class="command"><code>/plugin marketplace add jnMetaCode/ai-shortfilm-prompts</code><button hidden>コピー</button></div>
+    <div class="command"><code>/plugin install ai-shortfilm-prompts@ai-shortfilm-prompts</code><button hidden>コピー</button></div>
+    <p>次に、スキル名に続けて撮りたい場面を書きます。</p>
+    <div class="command"><code>/ai-shortfilm-prompts:shortfilm-prompt 雨の夜、パン屋の店主が照明を消す。Kling 向けに8秒のワンカットで、実写風に。日本語でお願いします。</code><button hidden>コピー</button></div>
+    <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.ja.md">日本語ガイドと作例を見る ↗</a>
+  </section>
+</main>
+<footer>AI Short Film Prompts　·　<a href="../index.html" lang="zh-CN">中文提示词库</a>　·　<a href="../en/index.html" lang="en">English library</a><div class="ja-follow">
+<a class="x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer">X をフォロー · @jnMetaCode ↗</a>
+<a href="https://github.com/jnMetaCode/ai-shortfilm-prompts">GitHub</a>
+<a href="https://www.aiolaola.com/">AIプログラミング</a>
+<a href="https://ao.aiolaola.com/">AO</a>
+<a href="https://sp.aiolaola.com/">SP</a>
+<a class="x-code" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy"><span>スキャンまたはタップで X へ<br>@jnMetaCode ↗</span></a></div></footer>
+<textarea id="manual" aria-label="手動コピー用のテキスト" readonly hidden></textarea>
+<div role="status" id="status"></div>
+</body>
+</html>

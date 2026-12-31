@@ -19,7 +19,8 @@ DOCS = os.path.join(ROOT, "docs")
 OUT  = os.path.join(DOCS, "p")
 SITE = "https://prompts.aiolaola.com"
 REPO = "https://github.com/jnMetaCode/ai-shortfilm-prompts"
-BUILD_DATE = os.environ.get("BUILD_DATE", "2026-06-23")
+BUILD_DATE = os.environ.get("BUILD_DATE")
+LASTMOD = f"<lastmod>{BUILD_DATE}</lastmod>" if BUILD_DATE else ""
 PAGE_SLUGS = set()  # populated in build(); lets in-content .md links resolve to generated pages
 
 # ── which sources become public pages ───────────────────────────────────────
@@ -35,7 +36,7 @@ def sources():
     for pat in PATTERNS:
         for f in sorted(glob.glob(os.path.join(ROOT, pat))):
             rel = os.path.relpath(f, ROOT)
-            if os.path.basename(rel).lower().startswith("readme"):
+            if rel.endswith(".ja.md") or os.path.basename(rel).lower().startswith("readme"):
                 continue
             if rel not in seen:
                 seen.add(rel); out.append(rel)
@@ -65,9 +66,12 @@ def inline(text):
         txt, url = m.group(1), m.group(2)
         if re.match(r"^(https?:|#|mailto:)", url):
             href = url
-        elif url.endswith(".md"):
-            s = os.path.basename(url)[:-3].lower()
-            href = f"{s}.html" if s in PAGE_SLUGS else REPO
+        elif url.partition("#")[0].endswith(".md"):
+            path, sep, anchor = url.partition("#")
+            s = os.path.basename(path)[:-3].lower()
+            href = f"{s}.html{sep}{anchor}" if s in PAGE_SLUGS else REPO
+        elif url in ("./prompts/", "./templates/"):
+            href = REPO + "/tree/main/" + url[2:]
         else:
             href = url
         ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
@@ -112,7 +116,7 @@ def render_list(buf):
     htmlstr, _ = build(0, base)
     return htmlstr
 
-def convert(md):
+def convert(md, anchors=None):
     lines = md.split("\n")
     out, para, i, n = [], [], 0, len(md.split("\n"))
     def flush():
@@ -131,14 +135,27 @@ def convert(md):
         m = re.match(r"^(#{1,6})\s+(.*)$", line)
         if m:
             flush(); lvl = len(m.group(1))
-            out.append(f"<h{lvl}>" + inline(m.group(2).strip()) + f"</h{lvl}>"); i += 1; continue
+            heading = m.group(2).strip()
+            attr = ""
+            if anchors is not None:
+                base = re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
+                slug = base
+                suffix = 0
+                while slug in anchors:
+                    suffix += 1
+                    slug = f"{base}-{suffix}"
+                anchors.add(slug)
+                attr = f' id="{slug}"'
+            out.append(f"<h{lvl}{attr}>" + inline(heading) + f"</h{lvl}>")
+            i += 1
+            continue
         if re.match(r"^\s*([-*_])\1\1+\s*$", line):
             flush(); out.append("<hr>"); i += 1; continue
         if line.startswith(">"):
             flush(); buf = []
             while i < n and lines[i].startswith(">"):
                 buf.append(lines[i][1:].lstrip()); i += 1
-            out.append("<blockquote>" + convert("\n".join(buf)) + "</blockquote>"); continue
+            out.append("<blockquote>" + convert("\n".join(buf), anchors) + "</blockquote>"); continue
         if line.lstrip().startswith("|") and i + 1 < n and "-" in lines[i+1] \
            and re.match(r"^\s*\|?[\s:|-]+\|?\s*$", lines[i+1]):
             flush()
@@ -256,7 +273,7 @@ def _extract_prompt_and_negative(md):
     lines = md.split("\n")
     start = None
     for i, l in enumerate(lines):
-        if re.match(r"^##\s+.*(完整提示词|complete prompt)", l, re.I):
+        if re.match(r"^##\s+.*(完整提示词|complete prompt|動画生成プロンプト)", l, re.I):
             start = i + 1
             break
     if start is None:
@@ -267,7 +284,7 @@ def _extract_prompt_and_negative(md):
         if re.match(r"^##\s", lines[i]):
             end = i
             break
-        if neg_at is None and re.match(r"^###\s+.*(负面提示词|反向提示词|negative prompt)", lines[i], re.I):
+        if neg_at is None and re.match(r"^###\s+.*(负面提示词|反向提示词|negative prompt|ネガティブプロンプト)", lines[i], re.I):
             neg_at = i
     seg_end = neg_at if neg_at is not None else end
 
@@ -326,12 +343,126 @@ def _extract_prompt_and_negative(md):
         prev = typ
     return "".join(out).strip(), negative
 
+def write_japanese_library(genres):
+    """Render the same 8-second defaults as the editor, usable without JS."""
+    toc, examples = [], []
+    for genre in genres:
+        slug = genre["id"]
+        label = esc(genre["label"])
+        fields = {v["name"]: v["example"] for v in genre["vars"]}
+        prompt = re.sub(r"\{\{([a-z_]+)\}\}", lambda m: fields[m[1]], genre["prompt"])
+        prompt = re.sub(r"^(\d · .+)\n\n", r"\1\n", prompt, flags=re.M)
+        toc.append(f'<a href="#{slug}">{esc(genre["ico"])} {label}</a>')
+        examples.append(f"""<section id="{slug}">
+  <div class="row"><h2>{label}</h2><a href="index.html?g={slug}">この作例を編集 →</a></div>
+  <pre>{esc(prompt)}</pre>
+  <p>ネガティブプロンプト（専用欄がある場合）</p>
+  <pre>{esc(genre["negative"])}</pre>
+  <p class="links"><a href="#top">一覧に戻る ↑</a>
+    <a href="../p/{slug}.html" lang="en">English</a>
+    <a href="../p/{slug}.zh.html" lang="zh-CN">中文</a></p>
+</section>""")
+    page = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語の動画プロンプト作例集｜AI Short Film Prompts</title>
+<meta name="description" content="8秒の映像を5項目で設計する日本語の作例集。各ジャンルのカメラワーク、光、音、時間配分を比べられます。">
+<link rel="canonical" href="{SITE}/ja/library.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<nav><a href="templates.html" class="brand"><span aria-hidden="true">▶</span> AI Short Film Prompts</a>
+<a href="index.html">編集画面へ →</a></nav>
+<main class="library">
+  <header>
+    <p class="eyebrow">日本語版　 /　{len(genres)} ジャンル</p>
+    <h1>8秒の映像で学ぶ、<wbr><em>プロンプト作例集。</em></h1>
+    <p>ジャンルを選び、必要な本文を選択してコピーしてください。長さや場面を変えたいときは「この作例を編集」を選んでください。</p>
+    <div class="toc">{''.join(toc)}</div>
+  </header>
+  {chr(10).join(examples)}
+</main>
+</body>
+</html>
+"""
+    with open(os.path.join(DOCS, "ja", "library.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
+def write_japanese_guide(genres):
+    """Reuse the Markdown sources and link to other chapters offline."""
+    import json
+    chapters = [
+        ("method", "書き方", "methodology.ja.md"),
+        ("planner", "撮影計画表", "templates/project-planner.ja.md"),
+        ("faq", "FAQ", "faq.ja.md"),
+        ("tips", "早見表", "cheatsheet.ja.md"),
+        ("15s-transformation", "15秒の変身", "guides/ja/15s-transformation.ja.md"),
+        ("multi-shot-narrative", "複数カットの物語", "guides/ja/multi-shot-narrative.ja.md"),
+        ("genre-camera-sop", "ジャンル別の撮影", "guides/ja/genre-camera-sop.ja.md"),
+        ("camera-move-library", "撮影技法50選", "guides/ja/camera-move-library.ja.md"),
+        ("atmosphere-prefabs", "光と質感", "guides/ja/atmosphere-prefabs.ja.md"),
+        ("negative-prompts", "避けたい描写", "guides/ja/negative-prompts.ja.md"),
+        ("cases", "試写のトラブル14例", "guides/ja/cases.ja.md"),
+        ("skill", "Claude Code 入門", "guides/ja/skill.ja.md"),
+    ]
+    links = {os.path.basename(path): "#" + anchor for anchor, _, path in chapters}
+    links.update({"README.ja.md": "index.html", "CONTRIBUTING.md": REPO + "/blob/main/CONTRIBUTING.md"})
+    def local_link(match):
+        url = match[1]
+        if url.startswith(SITE + "/ja/"):
+            url = url[len(SITE + "/ja/"):]
+            if url.startswith("?"):
+                url = "index.html" + url
+        elif url.endswith(".md"):
+            name = os.path.basename(url)
+            url = links.get(name, "../p/" + name[:-3] + ".html")
+        return "](" + url + ")"
+    # Store both the unchanged Markdown and the HTML with local link targets.
+    articles = {}
+    def read_article(path):
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            raw = f.read()
+        html = convert(re.sub(r"\]\(([^)\s]+)\)", local_link, raw))
+        articles[path] = [raw, html]
+        return html
+
+    sections = []
+    for anchor, title, path in chapters:
+        sections.append(f'<section id="{anchor}">{read_article(path)}<a href="#top">目次に戻る ↑</a></section>')
+    for genre in genres:
+        read_article("templates/ja/" + genre["id"] + ".md")
+    with open(os.path.join(DOCS, "ja", "content.js"), "w", encoding="utf-8") as f:
+        f.write("// Generated by scripts/generate_pages.py\nwindow.JA_CONTENT = ")
+        f.write(json.dumps(articles, ensure_ascii=False, indent=2) + ";\n")
+    toc = "".join(f'<a href="#{anchor}">{title}</a>' for anchor, title, _ in chapters)
+    page = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI動画の撮影ガイド・計画表・FAQ</title>
+<link rel="canonical" href="{SITE}/ja/guide.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<nav><a href="templates.html" class="brand">AI Short Film Prompts</a><a href="watch.html">映像で確認</a></nav>
+<main class="library guide"><div class="toc">{toc}</div>{''.join(sections)}</main>
+</body></html>
+"""
+    with open(os.path.join(DOCS, "ja", "guide.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def write_builder_data():
     import json
-    data = {"zh": [], "en": []}
+    data = {"zh": [], "en": [], "ja": []}
     for slug, ico, zh_label, en_label in BUILDER_GENRES:
         for lang, label, fname in (("zh", zh_label, f"templates/{slug}.zh.md"),
-                                   ("en", en_label, f"templates/{slug}.md")):
+                                   ("en", en_label, f"templates/{slug}.md"),
+                                   ("ja", None, f"templates/ja/{slug}.md")):
             path = os.path.join(ROOT, fname)
             if not os.path.exists(path):
                 print(f"  ! builder: missing {fname}, skipped")
@@ -343,12 +474,20 @@ def write_builder_data():
                 print(f"  ! builder: no prompt section in {fname}, skipped")
                 continue
             data[lang].append({
-                "id": slug, "ico": ico, "label": label,
+                "id": slug, "ico": ico, "label": label or first_h1(md),
                 "title": first_h1(md),
                 "vars": _extract_vars(md),
                 "prompt": prompt,
                 "negative": negative,
             })
+    # Keep the shorter Japanese exercises separate from the full EN/ZH catalogue.
+    os.makedirs(os.path.join(DOCS, "ja"), exist_ok=True)
+    ja_genres = data.pop("ja")
+    write_japanese_library(ja_genres)
+    write_japanese_guide(ja_genres)
+    with open(os.path.join(DOCS, "ja", "genres.js"), "w", encoding="utf-8") as f:
+        f.write("// Generated by scripts/generate_pages.py from templates/ja/\n")
+        f.write("window.JA_GENRES = " + json.dumps(ja_genres, ensure_ascii=False, indent=2) + ";\n")
     out_path = os.path.join(DOCS, "assets", "builder-data.js")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
@@ -357,7 +496,7 @@ def write_builder_data():
                 + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
                 + ";\n")
     print(f"✓ builder data → docs/assets/builder-data.js "
-          f"(zh={len(data['zh'])} en={len(data['en'])} genres)")
+          f"(zh={len(data['zh'])} en={len(data['en'])} ja={len(ja_genres)} genres)")
 
 # ── page template ────────────────────────────────────────────────────────────
 PAGE = """<!DOCTYPE html>
@@ -389,13 +528,14 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <header class="topbar">
-  <a class="back" href="../">← 提示词库</a>
-  <a class="ghlink" href="{repo}/blob/main/{src}" target="_blank" rel="noopener">在 GitHub 查看源文件 ↗</a>
+  <a class="back" href="{home}">← {back}</a>
+  <a class="ghlink" href="{repo}/blob/main/{src}" target="_blank" rel="noopener">{source_label} ↗</a>
 </header>
 <main class="doc">
   <div class="doc-actions">
-    <button id="copyPrompt">⧉ 复制提示词</button>
-    <button id="copyAll">复制全文</button>
+    <button id="copyPrompt">⧉ {copy_prompt}</button>
+    <button id="copyNegative" hidden>{copy_negative}</button>
+    <button id="copyAll">{copy_all}</button>
     {langswitch}
   </div>
   <article class="md">
@@ -403,26 +543,27 @@ PAGE = """<!DOCTYPE html>
   </article>
   <footer class="doc-foot">
     <p>许可 · <a href="{license_url}" target="_blank" rel="noopener">{license_label}</a></p>
-    <p><a href="../">← 回提示词库</a> · <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=docpage" target="_blank" rel="noopener">aiOlaOla 学 AI 编程</a></p>
+    <p><a href="{home}">← {back}</a> · <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=docpage" target="_blank" rel="noopener">aiOlaOla 学 AI 编程</a></p>
   </footer>
 </main>
 <div class="toast" id="toast"></div>
+<script src="../assets/builder-data.js"></script>
+<script src="../assets/library-copy.js"></script>
 <script>
 const RAW = {raw_json};
-function extractPrompt(md){{
-  const lines=md.split("\\n");
-  const re=/^#{{1,4}}\\s.*(完整提示词|complete prompt|copy-paste|可直接复制)/i;
-  let s=-1; for(let i=0;i<lines.length;i++){{if(re.test(lines[i])){{s=i+1;break;}}}}
-  if(s>=0){{let e=lines.length;for(let i=s;i<lines.length;i++){{if(/^##\\s/.test(lines[i])){{e=i;break;}}}}
-    const r=lines.slice(s,e).join("\\n").replace(/^\\s*-{{3,}}\\s*$/gm,"").trim();if(r)return r;}}
-  const b=[...md.matchAll(/```[^\\n]*\\n([\\s\\S]*?)```/g)].map(m=>m[1].trim());
-  return b.length?b.join("\\n\\n"):md.trim();
-}}
+const data=libraryCopy('{src}',RAW);
+const zh=document.documentElement.lang==='zh-CN';
 function toast(t){{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');
   clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),1700);}}
-async function cp(t,msg){{try{{await navigator.clipboard.writeText(t);toast(msg);}}catch(e){{toast('复制失败');}}}}
-document.getElementById('copyPrompt').onclick=()=>cp(extractPrompt(RAW),'提示词已复制 · 可直接粘进视频模型');
-document.getElementById('copyAll').onclick=()=>cp(RAW,'全文已复制');
+async function cp(text){{
+  try{{await libraryWrite(text);toast(zh?'已复制':'Copied');}}
+  catch{{toast(zh?'复制失败，请手动选择文字':'Copy failed. Select the text manually.');}}
+}}
+document.getElementById('copyPrompt').onclick=()=>cp(data.prompt);
+const negative=document.getElementById('copyNegative');
+negative.hidden=!data.negative;
+negative.onclick=()=>cp(data.negative);
+document.getElementById('copyAll').onclick=()=>cp(RAW);
 </script>
 </body>
 </html>
@@ -453,6 +594,7 @@ def build():
     PAGE_SLUGS = slugs
     pages = []
     meta = []
+    articles = {}
     for rel in srcs:
         with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
             md = f.read()
@@ -472,23 +614,42 @@ def build():
                         f'<link rel="alternate" hreflang="{other}" href="{SITE}/p/{sib}">')
         langswitch = (f'<a class="langsw" href="./{sib}.html">{"EN" if zh else "中文"}</a>'
                       if sib in slugs else "")
-        article = convert(md)
+        article = convert(md, set())
+        articles[rel] = [md, article]
         page = PAGE.format(
             lang=lang, locale=locale, title_seo=esc(title_seo), title_og=esc(title),
             desc=esc(desc), site=SITE, slug=slug, hreflang=hreflang,
             jsonld=jsonld_for(rel, title, desc, slug, lang, lic_url),
             repo="https://github.com/jnMetaCode/ai-shortfilm-prompts", src=rel,
             langswitch=langswitch, article=article,
+            copy_prompt="复制提示词" if zh else "Copy prompt",
+            copy_negative="复制负面词" if zh else "Copy negative",
+            copy_all="复制全文" if zh else "Copy all",
+            home="../" if zh else "../en/", back="提示词库" if zh else "Library",
+            source_label="在 GitHub 查看源文件" if zh else "Source on GitHub",
             license_label=esc(lic_label), license_url=lic_url or (SITE + "/"),
-            raw_json=json.dumps(md, ensure_ascii=False),
+            raw_json=json.dumps(md, ensure_ascii=False).replace("<", r"\u003c"),
         )
         with open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8") as f:
             f.write(page)
         pages.append(slug)
         meta.append((slug, title, rel))
+    # One lazy, same-origin snapshot for the two gallery readers. The rendered
+    # HTML and the copied Markdown always match the standalone pages.
+    with open(os.path.join(DOCS, "assets", "library-content.js"), "w", encoding="utf-8") as f:
+        f.write("// Generated by scripts/generate_pages.py. Original sources and rights in NOTICE.\n")
+        f.write("window.LIBRARY_CONTENT = {\n")
+        for source, document in articles.items():
+            f.write(json.dumps(source) + ":" + json.dumps(document, ensure_ascii=False) + ",\n")
+        f.write("};\n")
     write_index(meta)
     write_sitemap(pages)
     write_builder_data()
+    if __package__:
+        from .showcase import build_showcase
+    else:
+        from showcase import build_showcase
+    build_showcase()
     print(f"✓ generated {len(pages)} pages → docs/p/  + index.html + sitemap.xml")
     return pages
 
@@ -521,6 +682,7 @@ def write_index(meta):
 </head>
 <body>
 <header class="topbar"><a class="back" href="../">← 提示词库首页</a>
+  <a href="../ja/library.html" lang="ja">日本語の作例集</a>
   <a class="ghlink" href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a></header>
 <main class="doc">
   <article class="md">
@@ -536,13 +698,19 @@ def write_index(meta):
         f.write(doc)
 
 def write_sitemap(pages):
-    urls = [f"  <url><loc>{SITE}/</loc><lastmod>{BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>",
-            f"  <url><loc>{SITE}/build.html</loc><lastmod>{BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>",
-            f"  <url><loc>{SITE}/en/</loc><lastmod>{BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>",
-            f"  <url><loc>{SITE}/en/build.html</loc><lastmod>{BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>",
-            f"  <url><loc>{SITE}/p/</loc><lastmod>{BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>"]
+    urls = [f"  <url><loc>{SITE}/</loc>{LASTMOD}<changefreq>weekly</changefreq><priority>1.0</priority></url>",
+            f"  <url><loc>{SITE}/build.html</loc>{LASTMOD}<changefreq>weekly</changefreq><priority>0.9</priority></url>",
+            f"  <url><loc>{SITE}/en/</loc>{LASTMOD}<changefreq>weekly</changefreq><priority>0.9</priority></url>",
+            f"  <url><loc>{SITE}/en/build.html</loc>{LASTMOD}<changefreq>weekly</changefreq><priority>0.9</priority></url>",
+            f"  <url><loc>{SITE}/ja/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>",
+            f"  <url><loc>{SITE}/ja/templates.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>",
+            f"  <url><loc>{SITE}/ja/library.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>",
+            f"  <url><loc>{SITE}/p/</loc>{LASTMOD}<changefreq>weekly</changefreq><priority>0.9</priority></url>"]
+    urls.append(f"  <url><loc>{SITE}/ja/guide.html</loc></url>")
+    for prefix in ("", "en/", "ja/"):
+        urls.append(f"  <url><loc>{SITE}/{prefix}watch.html</loc></url>")
     for slug in pages:
-        urls.append(f"  <url><loc>{SITE}/p/{slug}</loc><lastmod>{BUILD_DATE}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>")
+        urls.append(f"  <url><loc>{SITE}/p/{slug}</loc>{LASTMOD}<changefreq>monthly</changefreq><priority>0.8</priority></url>")
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            + "\n".join(urls) + "\n</urlset>\n")

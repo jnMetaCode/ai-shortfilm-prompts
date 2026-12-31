@@ -1,0 +1,60 @@
+name: Editors and film comparisons
+
+on:
+  pull_request:
+    paths:
+      - 'templates/**'
+      - 'scripts/*.py'
+      - 'docs/**'
+      - 'assets/*.md'
+      - 'assets/h3-preview-inputs.json'
+      - '*.ja.md'
+      - 'evals/test_*'
+      - 'evals/run_evals.py'
+      - '.github/workflows/japanese.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'templates/**'
+      - 'scripts/*.py'
+      - 'docs/**'
+      - 'assets/*.md'
+      - 'assets/h3-preview-inputs.json'
+      - '*.ja.md'
+      - 'evals/test_*'
+      - 'evals/run_evals.py'
+      - '.github/workflows/japanese.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check generated examples and catalogue
+        run: |
+          python3 scripts/generate_pages.py
+          python3 scripts/gen_index.py
+          git diff --exit-code -- docs templates/index.json
+          test -z "$(git ls-files --others --exclude-standard -- docs templates/index.json)"
+          python3 evals/test_japanese.py
+          python3 evals/test_site.py
+      - name: Check local rough cuts and case study footage
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg pango1.0-tools
+          python3 evals/test_cut.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test editor interactions
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ja-tests" --no-save --no-package-lock --ignore-scripts jsdom@26.1.0
+          NODE_PATH="$RUNNER_TEMP/ja-tests/node_modules" node --test evals/test_*.cjs

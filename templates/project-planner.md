@@ -79,7 +79,7 @@ reads as one continuous action across the cut only when they rhyme
 | Shot # | Shot size / composition | Camera move | Content (subject does X → Y happens) | Exit direction / state | Next shot's Entry (must match) |
 |---|---|---|---|---|---|
 | 1 | | | | e.g. exits frame-right | — |
-| 2 | | | | | must enter frame-right ✓/✗ |
+| 2 | | | | | enter from frame-left, still moving right ✓/✗ |
 | 3 | | | | | |
 | … | | | | | |
 

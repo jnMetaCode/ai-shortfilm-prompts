@@ -1,11 +1,7 @@
 # Camera-Move Library — 50 Moves in 5 Technique Modules
 
-> Original camera-move library by jnMetaCode (MIT). Camera moves are
-> universal film craft — the naming, phrasing, examples, and 5-stage
-> integration here are **our own original work**, a from-scratch
-> reference covering the standard techniques every director's toolkit
-> contains.
->
+> Original library of 50 camera moves by jnMetaCode (MIT). Try the doorway exercise from @yygmind at the end to practise timing a push-in and a tilt.
+
 > Companion to [genre-camera-sop.md](./genre-camera-sop.md): that file
 > indexes moves **by genre** (horror / action / romance / suspense /
 > epic); this one indexes them **by technique** (movement / composition
@@ -136,3 +132,50 @@ color grade across the cut (color drift wrecks a multi-shot edit).
 > Reminder: the breathing line and `Sound: No score. Production audio
 > only.` are not decoration — they're the line between these and a
 > generic "make it cinematic" prompt. Keep them in.
+
+---
+
+## Practice · Push through a doorway, then tilt up
+
+Watch the last edge of the doorframe. When it clears the frame, stop
+moving forward and tilt up. Follow that visual cue even if it comes
+a little earlier or later than the four-second mark.
+
+Exercise idea from [@yygmind · PR #6](https://github.com/jnMetaCode/ai-shortfilm-prompts/pull/6).
+The [Rapidata camera movement dataset](https://huggingface.co/datasets/Rapidata/image-to-video-relative-camera-movement-human-feedback-benchmark)
+shows clips made with the original instructions. **The clock repair shop
+and eight-second timeline below are an untested adaptation.**
+
+```
+1 · Theme
+One continuous eight-second shot. Follow a ticking sound into an empty
+clock repair shop and reveal its source.
+
+2 · Setting
+Start in the hall, both wooden doorposts in view. A bench stands against
+the far wall. A round clock hangs high above it, out of the opening shot.
+
+3 · Look
+Sony VENICE with a Canon K-35 35 mm lens at f/4. Side light catches
+chipped paint on the doorposts and fine scratches on the bench.
+
+4 · Camera and sound
+Handheld shot. Throughout, maintain an extremely subtle, breath-like
+camera float. Keep the focal length fixed. Sound: No score. Production
+audio only. Soft footfalls stop at the threshold. The ticking continues.
+
+5 · Timing
+0–4 s   Move straight ahead at eye height with the lens level. The doorposts
+        slide out past the edges much faster than the bench grows.
+4–7 s   As the last doorpost clears the frame, stop moving forward.
+        From that spot, tilt up until the clock face is centred.
+7–8 s   Hold on the clock as the second hand advances one tick.
+```
+
+**Check the take**
+
+- **Looks like a zoom?** Compare the doorposts with the bench. If they
+  enlarge at the same rate, start closer to the posts and move the
+  camera through the opening at a fixed focal length.
+- **Clock appears too early?** Keep the bench near the bottom of the
+  frame until both posts disappear. Only then start the tilt.

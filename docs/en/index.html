@@ -16,6 +16,7 @@
 <meta name="keywords" content="cinematic ai video prompts, sora prompts, veo 3 prompts, kling prompts, seedance prompts, ai short film prompt, ai video prompt templates, product commercial prompt, food asmr prompt, cinematic prompt library">
 <link rel="canonical" href="https://prompts.aiolaola.com/en/">
 <meta name="robots" content="index, follow">
+<link rel="alternate" hreflang="ja" href="https://prompts.aiolaola.com/ja/templates.html">
 <link rel="alternate" hreflang="en" href="https://prompts.aiolaola.com/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://prompts.aiolaola.com/">
 <link rel="alternate" hreflang="x-default" href="https://prompts.aiolaola.com/">
@@ -62,399 +63,227 @@
   ]
 }
 </script>
-<style>
-  :root{
-    --bg:#0a0b0e; --bg-soft:#0e1014; --panel:#14171d; --panel-2:#1b1f27;
-    --line:#272c36; --line-soft:#1d222b;
-    --txt:#eceef3; --txt-2:#aab2c0; --dim:#7b8494;
-    --gold:#e8b84b; --gold-soft:#f2d488; --blue:#6aa8ff; --green:#5fd08a;
-    --radius:15px; --radius-sm:10px;
-    --shadow:0 10px 40px -12px rgba(0,0,0,.7);
-    --glow:0 0 0 1px rgba(232,184,75,.35), 0 14px 40px -14px rgba(232,184,75,.25);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  /* film grain overlay */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  ::selection{background:rgba(232,184,75,.28)}
-
-  /* ── top nav ── */
-  .nav{position:sticky;top:0;z-index:30;backdrop-filter:saturate(140%) blur(12px);
-    background:rgba(10,11,14,.78);border-bottom:1px solid var(--line-soft)}
-  .nav-in{display:flex;align-items:center;gap:16px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
-  .brand .mark{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--gold),#c9912b);color:#1a1505;font-size:15px;box-shadow:0 2px 10px rgba(232,184,75,.4)}
-  .brand b{font-size:15px}
-  .brand span{color:var(--dim);font-size:11px;font-weight:500}
-  .nav .spacer{flex:1}
-  .nav-search{position:relative;width:230px;max-width:38vw}
-  .nav-search input{width:100%;padding:8px 12px 8px 32px;border-radius:9px;border:1px solid var(--line);
-    background:var(--panel);color:var(--txt);font-size:13px;transition:border-color .15s}
-  .nav-search input:focus{outline:none;border-color:var(--gold)}
-  .nav-search .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px}
-  .nav-search kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--dim);
-    border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
-  .nav .gh{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:13px;
-    font-weight:600;border:1px solid var(--line);color:var(--txt);white-space:nowrap}
-  .nav .gh:hover{border-color:var(--gold);text-decoration:none}
-  .nav-eco{display:flex;align-items:center;gap:13px;font-size:13px;margin-left:18px;padding-left:18px;border-left:1px solid var(--line)}
-  .nav-eco .eco-lab{color:var(--dim);font-size:11px;letter-spacing:.5px}
-  .lead-credit{color:var(--dim);font-size:13px}
-  .nav-eco a{color:var(--txt-2);white-space:nowrap;font-weight:500}
-  .nav-eco a:hover{color:var(--gold-soft);text-decoration:none}
-  @media(max-width:980px){.nav-eco{display:none}}
-  @media(max-width:680px){.nav-search{display:none}.brand span{display:none}}
-
-  /* ── Hero ── */
-  .hero{position:relative;padding:74px 0 50px;overflow:hidden;
-    background:
-      radial-gradient(1100px 420px at 18% -160px,rgba(232,184,75,.13),transparent 60%),
-      radial-gradient(900px 380px at 88% -120px,rgba(106,168,255,.10),transparent 60%)}
-  .hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:30px;z-index:2;pointer-events:none}
-  .hero::before{top:0;background:linear-gradient(var(--bg),transparent)}
-  .hero .bars{position:absolute;inset:0;z-index:0;opacity:.5;
-    background:repeating-linear-gradient(180deg,transparent 0 6px,rgba(255,255,255,.012) 6px 7px)}
-  .hero-in{position:relative;z-index:2}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
-    color:var(--gold);font-weight:600;border:1px solid rgba(232,184,75,.3);border-radius:999px;padding:5px 13px;
-    background:rgba(232,184,75,.06);margin-bottom:20px}
-  .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:.4px;font-weight:800}
-  .hero h1 .g{background:linear-gradient(100deg,var(--gold),var(--gold-soft) 60%,#fff);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(15px,2.2vw,19px);color:var(--txt-2);max-width:640px;margin:0 0 28px}
-  .hero p.lead b{color:var(--txt)}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;
-    font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);
-    cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
-  .btn:hover{text-decoration:none;border-color:var(--gold);transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(135deg,var(--gold),#d9a23a);color:#1a1505;border-color:transparent;
-    box-shadow:0 8px 24px -8px rgba(232,184,75,.5)}
-  .btn.primary:hover{box-shadow:0 12px 30px -8px rgba(232,184,75,.6)}
-  .models{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .models .lab{color:var(--dim);font-size:12px;margin-right:2px}
-  .chip{font-size:12px;color:var(--txt-2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--panel)}
-  .chip b{color:var(--gold);font-weight:600}
-
-  /* ── filter tabs ── */
-  .filters{position:sticky;top:60px;z-index:20;background:rgba(10,11,14,.9);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line-soft);padding:14px 0}
-  .filters-in{display:flex;flex-wrap:wrap;gap:8px}
-  .tab{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);
-    background:var(--panel);color:var(--txt-2);font-size:13px;cursor:pointer;user-select:none;transition:all .15s}
-  .tab:hover{border-color:var(--dim);color:var(--txt)}
-  .tab.active{background:linear-gradient(135deg,var(--gold),#d9a23a);color:#1a1505;border-color:transparent;font-weight:600}
-  .tab .ct{font-size:11px;opacity:.7;background:rgba(255,255,255,.08);border-radius:6px;padding:0 6px}
-  .tab.active .ct{background:rgba(0,0,0,.16);opacity:.85}
-
-  /* ── left category sidebar layout ── */
-  .layout{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;position:relative;z-index:2;padding-bottom:44px}
-  .side{position:sticky;top:78px;align-self:start}
-  .side-title{font-size:12px;color:var(--dim);letter-spacing:1px;margin:4px 0 10px;padding-left:5px}
-  .side-nav{display:flex;flex-direction:column;gap:3px}
-  .side-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;cursor:pointer;
-    color:var(--txt-2);font-size:14px;border:1px solid transparent;user-select:none;transition:all .14s}
-  .side-item:hover{background:var(--panel);color:var(--txt);text-decoration:none}
-  .side-item.active{background:var(--panel-2);color:var(--txt);border-color:var(--line);font-weight:600}
-  .side-item .si-ico{font-size:15px;width:18px;text-align:center}
-  .side-item .si-label{flex:1}
-  .side-item .si-ct{font-size:11px;color:var(--dim);background:rgba(255,255,255,.06);border-radius:6px;padding:1px 7px}
-  .side-item.active .si-ct{color:var(--gold-soft);background:rgba(232,184,75,.12)}
-  .side-foot{margin-top:16px;padding:13px 5px 0;border-top:1px solid var(--line-soft)}
-  .side-foot p{font-size:11px;color:var(--dim);line-height:1.55;margin:9px 0 0}
-  .content{min-width:0}
-  .content .sec:first-child{margin-top:2px}
-  @media(max-width:820px){
-    .layout{grid-template-columns:1fr;gap:6px}
-    .side{position:static;margin-top:6px}
-    .side-title,.side-foot{display:none}
-    .side-nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-    .side-item{white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:999px}
-    .side-item .si-label{flex:none}
-  }
-
-  /* ── sections + cards ── */
-  main{position:relative;z-index:2;padding-bottom:30px}
-  .sec{margin-top:40px}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 4px;flex-wrap:wrap}
-  .sec-head h2{font-size:19px;margin:0;letter-spacing:.3px}
-  .sec-head .badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;letter-spacing:.3px}
-  .badge.mit{background:rgba(95,208,138,.13);color:var(--green);border:1px solid rgba(95,208,138,.3)}
-  .sec-head .n{color:var(--dim);font-size:12px;margin-left:auto}
-  .sec-desc{color:var(--dim);font-size:13px;margin:6px 0 18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
-
-  .card{position:relative;background:linear-gradient(180deg,var(--panel),#11141a);
-    border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:9px;
-    transition:transform .14s ease,border-color .14s,box-shadow .14s;overflow:hidden}
-  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
-    background:linear-gradient(90deg,transparent,rgba(232,184,75,.0));transition:background .2s}
-  .card:hover{transform:translateY(-4px);border-color:rgba(232,184,75,.4);box-shadow:var(--glow)}
-  .card:hover::before{background:linear-gradient(90deg,var(--gold),transparent 70%)}
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .card .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:21px;
-    background:radial-gradient(circle at 30% 25%,var(--panel-2),#0e1116);border:1px solid var(--line)}
-  .card .tag{font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;letter-spacing:.4px;
-    color:var(--green);background:rgba(95,208,138,.12);border:1px solid rgba(95,208,138,.25)}
-  .card h3{margin:2px 0 0;font-size:16px;letter-spacing:.2px}
-  .card .en{color:var(--dim);font-size:12px;margin-top:-2px;font-style:italic}
-  .card p{margin:2px 0 0;color:var(--txt-2);font-size:13px;flex:1}
-  .card .feat{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gold);font-weight:600}
-  .card-actions{display:flex;gap:8px;margin-top:12px;padding-top:13px;border-top:1px solid var(--line-soft)}
-  .act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:9px;
-    font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);
-    transition:all .14s}
-  .act:hover{border-color:var(--gold);color:var(--gold)}
-  .act.copy.ok{border-color:var(--green);color:var(--green)}
-
-  /* ── modal ── */
-  .modal{position:fixed;inset:0;z-index:50;display:none;background:rgba(4,5,8,.8);backdrop-filter:blur(4px);
-    padding:34px 16px;overflow-y:auto}
-  .modal.open{display:block}
-  .sheet{max-width:920px;margin:0 auto;background:var(--bg-soft);border:1px solid var(--line);
-    border-radius:18px;overflow:hidden;box-shadow:var(--shadow);animation:rise .2s cubic-bezier(.2,.8,.2,1)}
-  @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
-  .sheet-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);
-    position:sticky;top:0;background:rgba(14,16,20,.96);backdrop-filter:blur(8px);z-index:3;flex-wrap:wrap}
-  .sheet-bar h2{font-size:16px;margin:0;flex:1;min-width:140px;letter-spacing:.2px}
-  .sbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--line);
-    background:var(--panel-2);color:var(--txt);font-size:13px;cursor:pointer;font-weight:600;transition:all .14s;white-space:nowrap}
-  .sbtn:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
-  .sbtn.primary{background:linear-gradient(135deg,var(--gold),#d9a23a);color:#1a1505;border-color:transparent}
-  .sbtn.primary:hover{color:#1a1505;filter:brightness(1.05)}
-  .sbtn.ok{border-color:var(--green);color:var(--green)}
-  .lang{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-  .lang button{padding:7px 11px;background:var(--panel-2);color:var(--dim);border:none;font-size:12px;font-weight:600;cursor:pointer}
-  .lang button.on{background:var(--gold);color:#1a1505}
-  .lang.hide{display:none}
-  .x{cursor:pointer;color:var(--dim);font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
-  .x:hover{color:var(--txt);background:var(--panel-2)}
-  .md{padding:24px 28px 44px}
-  .md>:first-child{margin-top:0}
-  .md h1,.md h2,.md h3{line-height:1.3;letter-spacing:.2px}
-  .md h1{font-size:25px;border-bottom:1px solid var(--line);padding-bottom:11px;margin-top:30px}
-  .md h2{font-size:19px;margin-top:30px;color:var(--gold-soft)}
-  .md h3{font-size:16px;margin-top:22px}
-  .md p,.md li{color:var(--txt-2)}
-  .md strong{color:var(--txt)}
-  .md code{background:var(--panel-2);padding:2px 6px;border-radius:5px;font-size:.88em;color:var(--gold-soft);
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .md blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;color:var(--dim);background:rgba(232,184,75,.04)}
-  .md table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
-  .md th,.md td{border:1px solid var(--line);padding:8px 11px;text-align:left}
-  .md th{background:var(--panel-2);color:var(--txt)}
-  .md a{color:var(--blue)}
-  .md img{max-width:100%;border-radius:8px}
-  .md hr{border:none;border-top:1px solid var(--line);margin:24px 0}
-  /* code block + per-block copy */
-  .prewrap{position:relative;margin:16px 0}
-  .prewrap pre{background:#0c0e13;border:1px solid var(--line);border-radius:11px;padding:16px 16px;overflow-x:auto;margin:0}
-  .prewrap pre code{background:none;padding:0;color:#d6dbe6;font-size:13px;line-height:1.7;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .precopy{position:absolute;top:9px;right:9px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);
-    background:rgba(20,23,29,.92);color:var(--txt-2);font-size:12px;font-weight:600;cursor:pointer;
-    opacity:0;transition:opacity .15s,border-color .14s,color .14s}
-  .prewrap:hover .precopy{opacity:1}
-  .precopy:hover{border-color:var(--gold);color:var(--gold)}
-  .precopy.ok{border-color:var(--green);color:var(--green);opacity:1}
-  .loading{padding:60px;text-align:center;color:var(--dim)}
-
-  /* ── Toast ── */
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:80;
-    background:var(--panel);border:1px solid var(--green);color:var(--txt);padding:11px 20px;border-radius:11px;
-    font-size:14px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .toast .dot{color:var(--green);margin-right:7px}
-
-  .follow{margin:0 0 22px}
-  .follow-links{font-size:14px;margin:0 0 16px}
-  .follow-links b{color:var(--txt)}
-  .follow-links .sep{color:var(--line);margin:0 7px}
-  .qr-row{display:flex;gap:22px;flex-wrap:wrap}
-  .qr-row figure{margin:0;text-align:center}
-  .qr-row img{height:150px;width:auto;border-radius:10px;border:1px solid var(--line);display:block}
-  .qr-row figcaption{margin-top:8px;font-size:12px;color:var(--dim)}
-  footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:54px;padding:34px 0 56px;color:var(--dim);font-size:13px}
-  footer .badge.mit{background:rgba(95,208,138,.13);color:var(--green);border:1px solid rgba(95,208,138,.3);
-    font-size:11px;padding:1px 8px;border-radius:999px;font-weight:600}
-  footer a{color:var(--txt-2);text-decoration:underline}
-  .empty{padding:50px 0;text-align:center;color:var(--dim)}
-</style>
+<link rel="stylesheet" href="../assets/catalogue.css">
+<link rel="stylesheet" href="../assets/social.css">
 </head>
-<body>
-
-<nav class="nav"><div class="wrap nav-in">
-  <a class="brand" href="#top">
-    <span class="mark">🎬</span>
-    <b>AI Short Film Prompts</b><span>Cinematic Prompt Library</span>
-  </a>
-  <span class="nav-eco">
+<body id="top">
+<a class="skip" href="#lib">Skip to library</a>
+<nav class="nav" aria-label="Main menu">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
+      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
+    </svg><b>AI Short Film Prompts</b></a>
+    <div class="routes"><a href="#lib">Library</a><a href="watch.html">Screenings</a><a href="build.html">Studio ↗</a></div>
+    <div class="languages"><a href="../index.html" lang="zh-CN">中文</a><a lang="ja" href="../ja/templates.html">日本語</a></div>
+    <div class="social"><a class="gh x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer" aria-label="Follow on X · @jnMetaCode">Follow on X<span class="x-preview" aria-hidden="true"><img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">@jnMetaCode</span></a>
+  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer" aria-label="GitHub · jnMetaCode/ai-shortfilm-prompts">GitHub <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="network"><div class="wrap"><span class="nav-eco">
     <span class="eco-lab">SISTER SITES</span>
-    <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" title="aiOlaOla — Learn AI Coding for free">Learn AI Coding</a>
-    <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" title="Agency Orchestrator — multi-agent orchestration">AO</a>
-    <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" title="Superpowers — Claude Code skill collection">SP</a>
+    <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="aiOlaOla — Learn AI Coding for free">Learn AI Coding</a>
+    <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Agency Orchestrator — multi-agent orchestration">AO</a>
+    <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer" title="Superpowers — Claude Code skill collection">SP</a>
   </span>
-  <span class="spacer"></span>
-  <div class="nav-search">
-    <span class="si">🔍</span>
-    <input id="q" type="search" placeholder="Search templates / cases…" autocomplete="off">
-    <kbd>/</kbd>
-  </div>
-  <a class="gh" href="build.html" title="Prompt Builder">🧩 Builder</a>
-  <a class="gh" href="../" title="中文版">中文</a>
-  <a class="gh" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank">★ GitHub</a>
-</div></nav>
-
-<header class="hero" id="top">
-  <div class="bars"></div>
-  <div class="wrap hero-in">
-    <div class="eyebrow">Battle-tested · multi-source</div>
-    <h1>Turn one line into a <span class="g">cinematic AI short</span></h1>
-    <p class="lead">A cinematic AI video prompt library — a battle-tested <b>5-stage methodology</b> + copy-paste template library + Claude Code Skill.
-      Covers transformations, multi-shot narrative, product commercials, food ASMR, pet &amp; family tearjerkers, movie teasers and more —
-      paste one prompt straight into Seedance / Kling / Jimeng / Sora / Veo and it just runs.
-      <br><span class="lead-credit">The 5-stage method was first reverse-engineered from Mx-Shell's <em>Zombie Scavenger</em>; more creators' methods are being added.</span></p>
-    <div class="cta">
-      <a class="btn primary" href="build.html">🧩 Prompt Builder</a>
-      <a class="btn" href="#lib">📚 Browse the prompt library</a>
-      <a class="btn" href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/skills/shortfilm-prompt/SKILL.md" target="_blank">⚡ Install the Claude Skill</a>
-      <a class="btn" href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/methodology.md" target="_blank">📖 Methodology</a>
-      <a class="btn" href="https://os.aiolaola.com/en/?utm_source=prompts&utm_campaign=shortfilm" target="_blank">🎬 Render it · OpenShorts</a>
+  <a href="https://os.aiolaola.com/en/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">OpenShorts ↗</a>
+  </div></div>
+</nav>
+<header class="hero wrap">
+  <div class="intro">
+    <div class="eyebrow">AI SHORT FILM PROMPTS</div>
+    <h1>Turn one line into<br><em>a cinematic short</em></h1>
+    <p>Start with an idea, a script or a template. Plan each shot, keep characters consistent and take your prompts to a video model.</p>
+    <div class="start-links">
+      <a class="primary" href="build.html?start=idea#screenplay">Start with an idea <span>→</span></a>
+      <a href="build.html#screenplay">Use my script</a>
+      <a id="browse" href="#lib">Browse templates ↓</a>
     </div>
-    <div class="models">
-      <span class="lab">Works with</span>
-      <span class="chip"><b>Seedance 2.0</b></span><span class="chip"><b>Xiaoyunque</b></span>
-      <span class="chip"><b>Sora</b></span><span class="chip"><b>Kling</b></span>
-      <span class="chip"><b>Jimeng</b></span><span class="chip"><b>Veo</b></span>
-      <span class="chip">Hailuo</span><span class="chip">Wan</span><span class="chip">Runway</span><span class="chip">Pika</span>
+    <div class="more-links">
+      <a href="build.html?g=micro-drama&amp;demo=script#screenplay">Try The Old Ticket</a>
+      <a href="build.html#storyboard">Storyboard</a>
+      <a href="../p/methodology.html">Five-stage guide</a>
     </div>
   </div>
+  <section class="cinema" aria-label="Featured clips">
+    <div class="screen">
+      <video playsinline muted preload="none" aria-label="A Lifetime Together" src="../assets/demo/pet-lifetime-narrative.webm" poster="../assets/demo/pet-lifetime-narrative-250.jpg"></video>
+      <button id="play" aria-label="Play · A Lifetime Together"><span aria-hidden="true"></span></button>
+      <span class="film-label">FEATURED　/　<span id="film-number">01</span></span>
+      <span class="duration">4.46 s　·　Muted</span>
+    </div>
+    <div class="film-switch"><button data-film="pet-lifetime-narrative" aria-pressed="true" aria-label="A Lifetime Together">
+        <img src="../assets/demo/pet-lifetime-narrative-250.jpg" alt="A boy meets a puppy in a cardboard box" width="60" height="34"><span>A Lifetime Together</span></button><button data-film="product-commercial" aria-pressed="false" aria-label="Watch in Detail">
+        <img src="../assets/demo/product-commercial-4100.jpg" alt="A mechanical watch in warm side light" width="60" height="34"><span>Watch in Detail</span></button><button data-film="drone-fpv" aria-pressed="false" aria-label="Canyon Flight">
+        <img src="../assets/demo/drone-fpv-4100.jpg" alt="Canyon walls and a winding river at sunset" width="60" height="34"><span>Canyon Flight</span></button></div>
+    <div class="film-detail"><span id="film-name" aria-live="polite">A Lifetime Together</span>
+    <a id="study" href="watch.html#pet-lifetime-narrative">Shot breakdown ↗</a>
+    <a id="use-film" href="build.html?g=pet-lifetime-narrative#prompt">Use template →</a></div>
+    <p id="media-error" role="status" hidden>Playback unavailable. Open the shot breakdown to see stills.</p>
+  </section>
 </header>
-
-<main class="layout wrap" id="lib">
-  <aside class="side">
-    <div class="side-title">BROWSE BY CATEGORY</div>
-    <nav class="side-nav" id="side-nav"></nav>
-    <div class="side-foot">
-      <span class="badge mit">MIT · free to use</span>
-      <p>Templates / methodology / Skill are jnMetaCode originals; the Archive section is Mx-Shell's original material, kept for educational reference only.</p>
-    </div>
-  </aside>
-  <div class="content"><div id="board"></div></div>
+<main class="wrap" id="lib">
+  <div class="library-head">
+    <h2>Prompt library <span id="count" aria-live="polite">37</span></h2>
+    <label class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="q" aria-label="Search the library" placeholder="Search genres, techniques, cases…" autocomplete="off"><kbd>/</kbd>
+    </label>
+  </div>
+  <nav id="side-nav" aria-label="Filter by category"></nav>
+  <div id="board"></div>
+  <div class="return"><a href="#lib">↑ Back to filters</a><a href="#top">↑ Back to top</a></div>
+  <noscript><a href="../p/index.html">Open the full static index</a></noscript>
+  <div class="resources"><h2>Resources</h2>
+    <div><a href="build.html#prompt">Prompt builder</a>
+    <a href="../p/cheatsheet.html">Cheat sheet</a>
+    <a href="../p/faq.html">FAQ</a>
+    <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/README.md#install-claude-code" target="_blank" rel="noopener noreferrer">Install Claude Skill ↗</a></div>
+    <p>Model references　 Seedance 2.0 · Xiaoyunque · Sora · Kling · Jimeng · Veo · Hailuo · Wan · Runway · Pika</p>
+  </div>
 </main>
-
-<div class="modal" id="modal"><div class="sheet">
+<dialog class="modal" id="modal" aria-labelledby="m-title"><div class="sheet">
   <div class="sheet-bar">
     <h2 id="m-title">…</h2>
     <div class="lang" id="m-lang">
-      <button data-l="zh">中文</button><button data-l="en" class="on">EN</button>
+      <button data-l="zh">中文</button><button data-l="en" aria-pressed="true">EN</button><button data-l="ja">日本語</button>
     </div>
     <button class="sbtn primary" id="m-copy-prompt">⧉ Copy prompt</button>
+    <button hidden class="sbtn" id="m-negative">Copy negative</button>
     <button class="sbtn" id="m-copy-all">Copy all</button>
-    <a class="sbtn" id="m-raw" target="_blank">GitHub ↗</a>
-    <span class="x" id="m-close">✕</span>
+    <a class="sbtn" id="m-raw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button class="x" id="m-close" aria-label="Close">×</button>
   </div>
+  <div id="example" hidden>
+    <div class="sample-tools"><label><input type="checkbox" id="filled" checked> Fill in example values</label>
+    <a id="use-current">Edit this template ↗</a></div>
+    <pre id="sample-text"></pre></div>
   <div class="md" id="m-body"><div class="loading">Loading…</div></div>
-</div></div>
+</div></dialog>
 
-<div class="toast" id="toast"><span class="dot">✓</span><span id="toast-t">Copied</span></div>
+<div class="toast" role="status" id="toast"><span class="dot">✓</span><span id="toast-t">Copied</span></div>
 
-<footer><div class="wrap">
-  <div class="follow">
-    <p class="follow-links"><b>Author · Follow</b>
-      <span class="sep">|</span>
-      <a href="https://aiolaola.com/course/ai-comic-drama?utm_source=prompts_site&utm_campaign=shortfilm" target="_blank"><b style="color:var(--gold-soft)">AI Short-Drama Course</b> · the judgment layer under these templates (free, zh)</a>
-      <span class="sep">·</span>
-      <a href="https://aiolaola.com/" target="_blank"><b style="color:var(--gold-soft)">aiOlaOla</b> · Learn AI coding for free</a>
-      <span class="sep">·</span>
-      <a href="https://x.com/jnMetaCode" target="_blank">X @jnMetaCode</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/jnMetaCode" target="_blank">GitHub @jnMetaCode</a>
-    </p>
-    <p class="follow-links" style="margin-top:-6px">
-      <b>Sister sites</b> <span style="color:var(--dim)">· by aiOlaOla</span>
-      <span class="sep">|</span>
-      <a href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank"><b style="color:var(--gold-soft)">Learn AI Coding</b> · 180 free hands-on lessons</a>
-      <span class="sep">·</span>
-      <a href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank"><b>AO</b> · multi-agent orchestration</a>
-      <span class="sep">·</span>
-      <a href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank"><b>SP</b> · Claude Code skill collection</a>
-    </p>
-    <div class="qr-row">
-      <figure><img src="../assets/qr-wechat.jpg" alt="WeChat official account AI不止语" loading="lazy"><figcaption>WeChat official account "AI不止语"</figcaption></figure>
-      <figure><img src="../assets/qr-douyin.jpg" alt="Douyin AI不止语" loading="lazy"><figcaption>Douyin @AI不止语 · AIBZY</figcaption></figure>
+
+<footer class="site-footer" id="follow">
+  <div class="wrap">
+    <div class="footer-directory">
+      <div class="author">
+        <strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="currentColor"/><path fill="#211a11" d="M5 13 25 7l1 4-20 6zm1 5h20v7H6z"/>
+      <path stroke="currentColor" stroke-width="2" d="m10 10 4 4m3-6 4 4M10 17l-3 5m10-5-3 5m10-5-3 5"/>
+    </svg>jnMetaCode</strong>
+        <a class="x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer">Follow on X<span class="sr-only"> @jnMetaCode</span><span aria-hidden="true"> ↗</span></a>
+        <a class="profile-link" href="https://github.com/jnMetaCode" target="_blank" rel="noopener noreferrer">GitHub profile<span aria-hidden="true"> ↗</span></a>
+      </div>
+      <section>
+        <h2>Resources</h2>
+        <a href="../p/index.html">All prompt pages</a>
+        <a class="course" href="https://aiolaola.com/course/ai-comic-drama?utm_source=prompts_site&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer">AI short drama · Free, in Chinese<span aria-hidden="true"> ↗</span></a>
+        <a class="course" href="https://www.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer">Learn AI coding for free<span aria-hidden="true"> ↗</span></a>
+      </section>
+      <section>
+        <h2>More projects <a class="publisher" href="https://aiolaola.com/" target="_blank" rel="noopener noreferrer">aiOlaOla<span aria-hidden="true"> ↗</span></a></h2>
+        <a class="project" href="https://ao.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer"><b>AO</b> · Agent orchestration<span aria-hidden="true"> ↗</span></a>
+        <a class="project" href="https://sp.aiolaola.com/?utm_source=prompts.aiolaola.com&amp;utm_medium=referral&amp;utm_campaign=ecosystem" target="_blank" rel="noopener noreferrer"><b>SP</b> · Claude Code skills<span aria-hidden="true"> ↗</span></a>
+        <a class="project" href="https://os.aiolaola.com/en/?utm_source=prompts&amp;utm_campaign=shortfilm" target="_blank" rel="noopener noreferrer"><b>OpenShorts</b> · Film production<span aria-hidden="true"> ↗</span></a>
+      </section>
+    </div>
+    <section class="channels">
+      <div class="channels-heading"><h2>Scan to follow</h2><span>Tap WeChat or Douyin to enlarge</span></div>
+      <div class="qr-row">
+        <a class="x-code" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/qr-x.png" width="148" height="148" alt="" loading="lazy">
+          <b>X <span aria-hidden="true">↗</span></b><span>@jnMetaCode</span>
+        </a>
+        <figure>
+          <a class="qr-zoom" href="../assets/qr-wechat.jpg" aria-label="Enlarge WeChat QR code" aria-describedby="wechat-name">
+            <img src="../assets/qr-wechat.jpg" width="440" height="440" loading="lazy" alt="">
+          </a>
+          <figcaption id="wechat-name"><b>WeChat</b><span>AI 不止语</span></figcaption>
+        </figure>
+        <figure>
+          <a class="qr-zoom" href="../assets/qr-douyin.jpg" aria-label="Enlarge Douyin QR code" aria-describedby="douyin-name">
+            <img src="../assets/qr-douyin.jpg" width="440" height="657" loading="lazy" alt="">
+          </a>
+          <figcaption id="douyin-name"><b>Douyin</b><span>AI不止语 · AIBZY</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="legal">
+      <div><p>Methodology, templates and Skill by jnMetaCode, licensed under <span class="mit">MIT</span>.</p>
+      <p>The five-stage method draws on Mx-Shell’s Zombie Scavenger. Original archives are for study only.</p></div>
+      <a class="repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer">GitHub repository<span aria-hidden="true"> ↗</span></a>
     </div>
   </div>
-  <p style="margin:0 0 6px"><b style="color:var(--txt-2)">License</b> · the methodology / templates / Skill are jnMetaCode originals
-    <span class="badge mit">MIT</span> free to use.</p>
-  <p style="margin:0 0 6px"><a href="../p/">📑 Full prompt index (standalone pages · bookmark &amp; share)</a></p>
-  <p style="margin:0">This page updates automatically from the repository's <code>main</code> branch.</p>
-</div></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</footer>
+<dialog class="qr-lightbox" aria-labelledby="qr-title">
+  <div class="qr-panel">
+    <div><h2 id="qr-title"></h2><form method="dialog"><button aria-label="Close" autofocus>×</button></form></div>
+    <img alt="">
+    <div><span id="qr-account"></span><a target="_blank" rel="noopener noreferrer">Open full image ↗</a></div>
+  </div>
+</dialog>
+<script src="../assets/builder-data.js"></script>
+<script src="../ja/genres.js"></script>
+<script src="../ja/catalogue.js"></script>
+<script src="../assets/library-copy.js"></script>
 <script>
-// Data source: local http preview (localhost) uses relative paths so unpushed content is visible; production uses jsDelivr.
-const LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
-const GH = LOCAL ? "../../" : "https://cdn.jsdelivr.net/gh/jnMetaCode/ai-shortfilm-prompts@main/";
-const REPO = "https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/";
-
 const ITEMS = [
   // Emotional narrative (also under templates, pinned featured)
   {cat:["template","emotion"], ico:"🐕", title:"Pet × Family, A Lifetime", feat:1,
-   desc:"A dog grows up alongside a child and grows old. Time is told through seasons + light, color locked to one grade, ending restrained, never saccharine.", path:"templates/pet-lifetime-narrative.md"},
+   desc:"Follow a boy and his dog through the seasons. Let the light show how much time has passed.", path:"templates/pet-lifetime-narrative.md"},
   {cat:["template","emotion"], ico:"🍲", title:"A Mother's Recipe", feat:1,
-   desc:"A handwritten recipe passed down a lifetime: a mother teaches, a child learns, then passes it on. The empty chair lands the tears.", path:"templates/family-recipe-farewell.md"},
+   desc:"Follow a handwritten recipe from one generation to the next. Return to the same table and an empty chair.", path:"templates/family-recipe-farewell.md"},
   {cat:["template","emotion"], ico:"🐈", title:"Grandmother & Cat", feat:1,
-   desc:"Quiet years of an elderly woman living alone with a stray cat; a silent phone carries the ache of the empty nest.", path:"templates/elderly-cat-companion.md"},
+   desc:"Build a quiet routine around a grandmother, a stray cat and a phone that never rings.", path:"templates/elderly-cat-companion.md"},
   // New genres · viral / commerce
   {cat:["template","viral"], ico:"📦", title:"Product Commercial", feat:1,
-   desc:"A beat-by-beat hard-sell product spot: macro texture + real imperfections, killing the plastic CG look.", path:"templates/product-commercial.md"},
+   desc:"Plan the reveal, macro detail and closing shot. Use fine scratches and reflections to show real materials.", path:"templates/product-commercial.md"},
   {cat:["template","viral"], ico:"🍳", title:"Food ASMR", feat:1,
-   desc:"Extreme macro + native synced sound, fixing the audio-video sync gap — a viral mukbang genre.", path:"templates/food-asmr.md"},
+   desc:"Match each cut with its sound. Move close enough to see the food change texture as it breaks apart.", path:"templates/food-asmr.md"},
   {cat:["template","viral"], ico:"🐶", title:"Talking Animal VLog", feat:1,
-   desc:"A selfie talking-head pet VLog — a viral format that pairs naturally with the emotional line.", path:"templates/animal-vlog.md"},
+   desc:"Write a pet’s selfie monologue. Match its expression and movement to each line in one take.", path:"templates/animal-vlog.md"},
   // Template library
   {cat:["template"], ico:"🦾", title:"15s Transformation",
-   desc:"An IP-free, general single-shot transformation template — fill in the blanks and go.", path:"templates/15s-transformation.md"},
+   desc:"Show the starting pose, the transformation and the final silhouette in a single shot.", path:"templates/15s-transformation.md"},
   {cat:["template"], ico:"🎬", title:"Multi-Shot Narrative",
-   desc:"Break one event into N shots of 5–8 seconds, then edit into a film.", path:"templates/multi-shot-narrative.md"},
+   desc:"Split one event into shots of five to eight seconds and plan how each action carries into the next.", path:"templates/multi-shot-narrative.md"},
   {cat:["template"], ico:"🎥", title:"Genre Camera SOP",
-   desc:"Horror / action / romance / mystery / epic — deciding how the camera moves.", path:"templates/genre-camera-sop.md"},
+   desc:"Choose camera angles and moves for horror, action, romance, mystery or an epic.", path:"templates/genre-camera-sop.md"},
   {cat:["template"], ico:"🎞️", title:"Camera-Move Library",
-   desc:"Five technique modules, 50 camera-move phrasings, searchable by technique.", path:"templates/camera-move-library.md"},
+   desc:"Browse 50 camera moves grouped by technique, from simple pans to combined movements.", path:"templates/camera-move-library.md"},
   {cat:["template"], ico:"🌫️", title:"Atmosphere Prefabs",
-   desc:"Copy-paste \"atmosphere & image quality\" paragraph templates by genre.", path:"templates/atmosphere-prefabs.md"},
+   desc:"Choose lighting, color and texture descriptions for your genre and add them to a prompt.", path:"templates/atmosphere-prefabs.md"},
   {cat:["template"], ico:"🚫", title:"Negative Prompts",
-   desc:"Suppress melted hands / plastic skin / frame jitter / game-engine look, routed by model.", path:"templates/negative-prompts.md"},
+   desc:"Pick negative prompts for distorted hands, plastic skin or jitter by model.", path:"templates/negative-prompts.md"},
   {cat:["template"], ico:"🎟️", title:"Cinematic Teaser Trailer",
-   desc:"An escalating multi-shot teaser: lock one color grade, let sound design carry the pace, end with restraint on a cut-to-black + title.", path:"templates/movie-trailer.md"},
+   desc:"Build tension through sound, keep a consistent grade and cut to black before the title.", path:"templates/movie-trailer.md"},
   {cat:["template"], ico:"🌃", title:"Cyberpunk City Roam",
-   desc:"Mood-driven empty shots with the city as protagonist: rainy-night neon, a living environment = atmosphere, gritty-cyber camera combo.", path:"templates/cyberpunk-city.md"},
+   desc:"Build a city scene from neon light, rain on pavement and small movements in the street.", path:"templates/cyberpunk-city.md"},
   {cat:["template"], ico:"🧱", title:"Stop-Motion / Claymation",
-   desc:"12fps stepped handmade look: imperfection is the style, deliberately breaking the breathing rule with a fixed camera.", path:"templates/claymation.md"},
+   desc:"Lock the camera and move the figures in 12 fps steps. Keep the marks left by hand.", path:"templates/claymation.md"},
   {cat:["template"], ico:"🌄", title:"Nature Timelapse",
-   desc:"Time marked by light, one color grade locked throughout; tripod camera, suppressing exposure flicker.", path:"templates/nature-timelapse.md"},
+   desc:"Keep the camera still and exposure steady as changing light marks the passage of time.", path:"templates/nature-timelapse.md"},
   {cat:["template","viral"], ico:"📹", title:"Found-Footage Horror",
-   desc:"Low-grade surveillance quality as aesthetic (IR / noise / timestamp); fixed camera, restrained horror.", path:"templates/found-footage-horror.md"},
+   desc:"Create tension with a fixed surveillance angle, infrared noise and a running timestamp.", path:"templates/found-footage-horror.md"},
   {cat:["template","viral"], ico:"🎴", title:"Anime → Live-Action",
-   desc:"Convert a 2D medium to real materials while keeping the silhouette; focus on avoiding IP triggers.", path:"templates/anime-to-real.md"},
+   desc:"Preserve an original character’s silhouette while translating flat colors into fabric, skin and light.", path:"templates/anime-to-real.md"},
   {cat:["template","viral"], ico:"🎵", title:"Music Video",
-   desc:"The one genre where you \"should use music\"; beat-synced editing, picking up the pace into the hook.", path:"templates/music-video.md"},
+   desc:"Time performance and edits to the beat, then shorten the shots as the chorus arrives.", path:"templates/music-video.md"},
+  {cat:["template","viral"], ico:"🏃", title:"Sports Slow Motion", desc:"Hold on the instant of impact in high-speed footage.", path:"templates/sports-slowmo.md"},
+  {cat:["template"], ico:"👗", title:"Fashion Film", desc:"Frame fabric in motion with directional light.", path:"templates/fashion-film.md"},
+  {cat:["template","viral"], ico:"🧳", title:"Travel Vlog", desc:"Connect a sense of place with handheld details.", path:"templates/travel-vlog.md"},
+  {cat:["template","viral"], ico:"🚁", title:"Drone / FPV", desc:"Fly through a gap and time the final reveal.", path:"templates/drone-fpv.md"},
+  {cat:["template","viral"], ico:"🎭", title:"Vertical Micro-Drama", desc:"Open on a hook and cut between reactions in 9:16.", path:"templates/micro-drama.md"},
+  {cat:["template","viral"], ico:"🚀", title:"Sci-Fi Space / Zero-G", desc:"Plan weightless motion, light and silence.", path:"templates/sci-fi-space.md"},
+  {cat:["template"], ico:"🚗", title:"Car Commercial", desc:"Trace the car body with moving reflections.", path:"templates/car-commercial.md"},
+  {cat:["template","viral"], ico:"💃", title:"Dance Film", desc:"Follow the dancer in one continuous full-body take.", path:"templates/dance.md"},
   // Method / cases / Skill
   {cat:["method"], ico:"📐", title:"Methodology",
    desc:"Core theme / character / atmosphere / camera / shot breakdown — the full writing method.", path:"methodology.md"},
   {cat:["method"], ico:"🧩", title:"Case Studies",
-   desc:"Real works broken down stage by stage — see how the 5-stage structure plays out.", path:"cases.md"},
+   desc:"Diagnose and fix 14 common problems, from shifting faces to mismatched cuts.", path:"cases.md"},
   {cat:["method"], ico:"⚡", title:"shortfilm-prompt skill",
-   desc:"Install it into Claude Code and generate compliant prompts from one line.", path:"skills/shortfilm-prompt/SKILL.md"},
+   desc:"Read the five-stage writing instructions and self-checks for Claude Code.", path:"skills/shortfilm-prompt/SKILL.md"},
   {cat:["method"], ico:"📋", title:"Project Planner", feat:1,
    desc:"Fill this out before shot 1 of any 3+ shot piece: subject registry + atmosphere lock + shot-list entry/exit check.", path:"templates/project-planner.md"},
   // Mx-Shell original prompts (archive)
@@ -469,180 +298,9 @@ const ITEMS = [
   {cat:["archive"], ico:"🤖", title:"Pacific Rim / Gundam",
    desc:"Big-spectacle mecha epic segment prompts.", path:"prompts/pacific-rim-gundam.md"},
   {cat:["archive"], ico:"🗡️", title:"Cyber Wuxia",
-   desc:"A blend of Hong Kong wuxia + cyberpunk style.", path:"prompts/cyber-wuxia.md"},
+   desc:"A look and character study. Supply your own story and shots.", path:"prompts/cyber-wuxia.md"},
 ];
-
-const SECTIONS = [
-  {cat:"template", title:"Template Library", badge:'<span class="badge mit">MIT · free to use</span>',
-   desc:"jnMetaCode's original IP-free general skeletons — copy, paste and adapt to your own setting."},
-  {cat:"method", title:"Methodology · Cases · Skill", badge:'<span class="badge mit">MIT</span>',
-   desc:"Start here if you want to understand \"why it's written this way\"."},
-  {cat:"archive", title:"Mx-Shell Original Prompts", badge:'',
-   desc:"From Mx-Shell's Zombie Scavenger series, organized and archived for reference."},
-];
-const TABS = [
-  {cat:"all", label:"All"}, {cat:"emotion", label:"💛 Emotional"}, {cat:"viral", label:"🔥 Viral · Commercial"},
-  {cat:"template", label:"Templates"}, {cat:"method", label:"Method · Cases"}, {cat:"archive", label:"Archive"},
-];
-
-let curCat="all", curQ="";
-const board=document.getElementById('board'), sideNav=document.getElementById('side-nav');
-
-function countOf(cat){return ITEMS.filter(it=>cat==="all"?1:it.cat.includes(cat)).length;}
-function slugOf(p){return p.split('/').pop().replace(/\.md$/,'').toLowerCase();}
-function matches(it){
-  const inCat = curCat==="all" || it.cat.includes(curCat);
-  const q=curQ.trim().toLowerCase();
-  return inCat && (!q || (it.title+it.desc).toLowerCase().includes(q));
-}
-function cardHTML(it){
-  const i=ITEMS.indexOf(it);
-  return `<div class="card">
-    <div class="card-top">
-      <div class="ico">${it.ico}</div>
-      ${it.cat.includes("archive")?'':'<span class="tag">MIT</span>'}
-    </div>
-    <h3>${it.title}</h3>
-    <p>${it.desc}</p>
-    ${it.feat?'<div class="feat">⭐ Featured</div>':''}
-    <div class="card-actions">
-      <a class="act" href="../p/${slugOf(it.path)}.html" title="Standalone page (bookmark / share)">🔗 Page</a>
-      <button class="act view" data-i="${i}">👁 View</button>
-      <button class="act copy" data-i="${i}">⧉ Copy prompt</button>
-    </div>
-  </div>`;
-}
-const CATS=[
-  {cat:"all",ico:"🗂️",label:"All"},
-  {cat:"emotion",ico:"💛",label:"Emotional"},
-  {cat:"viral",ico:"🔥",label:"Viral · Commercial"},
-  {cat:"template",ico:"🧩",label:"Templates"},
-  {cat:"method",ico:"📐",label:"Method · Cases"},
-  {cat:"archive",ico:"🗃️",label:"Archive"},
-];
-function renderSide(){
-  sideNav.innerHTML=CATS.map(t=>
-    `<a class="side-item ${t.cat===curCat?'active':''}" data-cat="${t.cat}">`
-    +`<span class="si-ico">${t.ico}</span><span class="si-label">${t.label}</span>`
-    +`<span class="si-ct">${countOf(t.cat)}</span></a>`
-  ).join("");
-  sideNav.querySelectorAll('.side-item').forEach(t=>t.onclick=()=>{
-    curCat=t.dataset.cat;renderSide();render();
-    if(window.matchMedia('(max-width:820px)').matches)
-      document.getElementById('lib').scrollIntoView({behavior:'smooth',block:'start'});
-  });
-}
-function render(){
-  const flat = (curCat!=="all" && !SECTIONS.some(s=>s.cat===curCat)) || (curCat==="all" && curQ.trim());
-  if(flat){
-    const list=ITEMS.filter(matches);
-    board.innerHTML = list.length?`<div class="sec"><div class="grid">${list.map(cardHTML).join("")}</div></div>`
-      :`<div class="empty">No matching results.</div>`;
-    return bind();
-  }
-  const cats = curCat==="all"?SECTIONS.map(s=>s.cat):[curCat];
-  let html="",any=false;
-  cats.forEach(c=>{
-    const s=SECTIONS.find(x=>x.cat===c); const list=ITEMS.filter(it=>it.cat.includes(c)&&matches(it));
-    if(!list.length)return; any=true;
-    html+=`<section class="sec">
-      <div class="sec-head"><h2>${s.title}</h2>${s.badge||''}<span class="n">${list.length} items</span></div>
-      <div class="sec-desc">${s.desc}</div>
-      <div class="grid">${list.map(cardHTML).join("")}</div></section>`;
-  });
-  board.innerHTML = any?html:`<div class="empty">No matching results.</div>`;
-  bind();
-}
-function bind(){
-  board.querySelectorAll('.view').forEach(b=>b.onclick=()=>openDoc(ITEMS[+b.dataset.i]));
-  board.querySelectorAll('.copy').forEach(b=>b.onclick=()=>quickCopy(ITEMS[+b.dataset.i],b));
-}
-
-// ── copy helpers ──
-function extractPrompt(md){
-  // 1) prefer the full "complete prompt" region (worked example: prose + fenced block)
-  const lines=md.split("\n");
-  const re=/^#{1,4}\s.*(完整提示词|complete prompt|copy-paste|可直接复制)/i;
-  let start=-1;
-  for(let i=0;i<lines.length;i++){if(re.test(lines[i])){start=i+1;break;}}
-  if(start>=0){
-    let end=lines.length;
-    for(let i=start;i<lines.length;i++){if(/^##\s/.test(lines[i])){end=i;break;}}
-    const region=lines.slice(start,end).join("\n").replace(/^\s*-{3,}\s*$/gm,"").trim();
-    if(region)return region;
-  }
-  // 2) fallback: all fenced code blocks
-  const blocks=[...md.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m=>m[1].trim());
-  if(blocks.length)return blocks.join("\n\n");
-  // 3) full text
-  return md.trim();
-}
-async function copy(text){await navigator.clipboard.writeText(text);}
-function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-t').textContent=msg;
-  t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
-async function quickCopy(it,btn){
-  const old=btn.innerHTML;btn.innerHTML="Copying…";
-  try{const r=await fetch(GH+it.path);const md=await r.text();await copy(extractPrompt(md));
-    btn.innerHTML="✓ Copied";btn.classList.add('ok');toast("Prompt copied · paste straight into your video model");
-    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1600);}
-  catch(e){btn.innerHTML="Copy failed";setTimeout(()=>btn.innerHTML=old,1600);}
-}
-
-// ── modal ──
-const modal=document.getElementById('modal'),mBody=document.getElementById('m-body'),mTitle=document.getElementById('m-title'),
-  mRaw=document.getElementById('m-raw'),mLang=document.getElementById('m-lang');
-let curItem=null,curLang="en",curMd="";
-function pathFor(it,lang){return lang==="zh"&&it.path.endsWith(".md")&&!it.path.includes(".zh.md")&&hasZH(it)?it.path.replace(/\.md$/,".zh.md"):it.path;}
-function hasZH(it){return !it.path.startsWith("prompts/");}
-
-async function openDoc(it){
-  curItem=it;curLang="en";mTitle.textContent=it.title;
-  mLang.classList.toggle('hide',!hasZH(it));
-  mLang.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l==="en"));
-  modal.classList.add('open');document.body.style.overflow='hidden';
-  await loadDoc();
-}
-async function loadDoc(){
-  const p=pathFor(curItem,curLang);mRaw.href=REPO+p;
-  mBody.innerHTML='<div class="loading">Loading…</div>';
-  try{
-    const r=await fetch(GH+p);if(!r.ok)throw new Error(r.status);
-    curMd=await r.text();
-    mBody.innerHTML=marked.parse(curMd);
-    decoratePres();
-  }catch(e){mBody.innerHTML=`<div class="loading">Failed to load (${e.message}). <a href="${REPO+p}" target="_blank">View on GitHub ↗</a></div>`;curMd="";}
-}
-function decoratePres(){
-  mBody.querySelectorAll('pre').forEach(pre=>{
-    const wrap=document.createElement('div');wrap.className='prewrap';
-    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
-    const b=document.createElement('button');b.className='precopy';b.textContent='Copy';
-    b.onclick=async()=>{await copy(pre.innerText);b.textContent='✓ Copied';b.classList.add('ok');
-      toast("Block copied");setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok');},1500);};
-    wrap.appendChild(b);
-  });
-}
-function closeDoc(){modal.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('m-close').onclick=closeDoc;
-modal.onclick=e=>{if(e.target===modal)closeDoc();};
-document.addEventListener('keydown',e=>{
-  if(e.key==="Escape")closeDoc();
-  if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.getElementById('q').focus();}
-});
-mLang.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  curLang=b.dataset.l;mLang.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));loadDoc();});
-document.getElementById('m-copy-prompt').onclick=async e=>{
-  if(!curMd)return;await copy(extractPrompt(curMd));const b=e.target;const o=b.textContent;
-  b.textContent='✓ Prompt copied';b.classList.add('ok');toast("Prompt copied · paste straight into your video model");
-  setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1600);};
-document.getElementById('m-copy-all').onclick=async e=>{
-  if(!curMd)return;await copy(curMd);const b=e.target;const o=b.textContent;
-  b.textContent='✓ Copied';b.classList.add('ok');toast("Full text copied");
-  setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1600);};
-
-document.getElementById('q').oninput=e=>{curQ=e.target.value;if(curCat!=="emotion")render();else render();};
-
-renderSide();render();
 </script>
+<script src="../assets/catalogue.js"></script>
 </body>
 </html>

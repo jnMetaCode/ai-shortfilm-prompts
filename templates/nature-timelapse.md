@@ -40,53 +40,31 @@
 
 ### 2 · Character & scene
 
-**Subject (light + time over {{place}}):** the landscape is the frame;
-*time* is the subject. {{motion}} compressed — clouds and shadows move
-fast while the land stays solid. A {{foreground}} anchors scale and gives
-the eye a fixed point as the light changes around it.
+**Location and time:** {{place}}. Compress this progression into 12 seconds: {{time_arc}}. Keep {{foreground}} in the lower frame, its outline and position unchanged. The main movement is {{motion}}.
 
-**Imperfections (keep it real, not a stock postcard):** a faint lens
-flare and dust as the sun crests, one bird crossing the frame, haze in
-the far valley, uneven cloud — nature is never perfectly clean.
+**Imperfections:** a thin haze softens distant edges. A few dust specks sit at the edge of the lens. Let changes at different depths travel at different speeds.
 
 ### 3 · Atmosphere & quality
-Shot on a RED / ARRI with a wide anamorphic lens on a motion-control
-timelapse rig. **Lock ONE grade across the whole arc: {{grade}}** — mark
-the passage of time *only* through the changing sun angle, shadow length,
-and sky colour, never by switching filters. Photoreal, fine natural grain,
-true dynamic range (no crunchy HDR halos).
+ARRI ALEXA with a Panavision C-series 35mm lens. Hold one grade ({{grade}}) throughout. Use the direction and intensity of the available light and the shifting shadows to show time passing. Gentle grain, soft highlight roll-off, smooth exposure changes.
 
 ### 4 · Camera rules
-Locked-off, or an extremely slow motion-control push/parallax — a
-timelapse rides a rig, not a hand.
-- *Breathing:* keep it **minimal here** — a tripod-locked timelapse should
-  be rock-steady; at most an imperceptible drift. (This is the rare
-  template where the full breath-float line is dialled almost to zero.)
-- *Sound:* No score. Production / ambient audio only — wind over the
-  ridge, distant water, birdsong at dawn, the deep quiet of night.
+Lock framing, focus and focal length on a tripod. Let light move within the fixed wide shot.
+- *Sound:* Location ambience only, at natural speed, tapering off at the end.
 
-### 5 · Storyboard (4 beats = one day, ~12s)
+### 5 · Storyboard (4 beats, ~12s)
 
 ```
-0–3s · Pre-dawn ({{grade}} at its coolest)
-Action: {{place}} under blue pre-dawn light, {{foreground}} a silhouette.
-        {{motion}} just beginning, slow.
-Camera: Locked wide. The sky lightens at the edge.
+0–3s · Opening
+Begin in the first lighting state of the specified progression. Hold {{foreground}} in clear silhouette as distant details begin to change.
 
-3–6s · Sunrise → midday
-Action: Sun crests — a flare and dust catch the lens; shadows shorten and
-        sweep across the land as {{motion}} accelerates.
-Camera: Imperceptible slow push.
+3–6s · Acceleration
+The motion picks up: {{motion}}. Light and shadow move past the foreground edge while stationary objects hold their shape.
 
-6–9s · Afternoon → dusk
-Action: Light warms through the locked grade, shadows lengthen the other
-        way, clouds streaming gold. A bird crosses once.
+6–9s · Turning point
+The light changes most visibly here. A brightness shift passes from the foreground into the distance. Hold {{grade}}.
 
-9–12s · Dusk → night (restrained close)
-Action: Colour drains to deep blue, first stars. {{motion}} slows and
-        settles.
-Close:  No dramatic sun-ray finale, no music swell. Just the valley going
-        quiet under the first stars, {{foreground}} still where it began.
+9–12s · Closing
+Reach the last specified lighting state. Let movement slow. Hold the opening composition for the last second.
 ```
 
 ### Negative prompt (Seedance / Kling — paste into the dedicated field)
@@ -106,13 +84,11 @@ blurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated 
   timelapse is shot locked-off on a rig. The breath-float that anchors
   most templates here is dialled almost to zero — match the camera anchor
   to how the genre is *actually* shot.
-- **Imperfections keep it real (Rule 5).** Lens flare, dust, a crossing
-  bird, haze. The postcard-perfect version reads as a stock render; the
+- **Imperfections keep it real (Rule 5).** Dust at the edge of the lens and haze in the distance. The postcard-perfect version reads as a stock render; the
   small flaws read as a real lens pointed at a real place.
-- **Restrained close (Rule 6).** Quiet under the first stars, not a
-  god-ray finale. Stops the model piling on a fake dramatic sunburst.
+- **Restrained close (Rule 6).** Hold the last light for a second so the viewer can compare it with the opening.
 
-**Usage:** generate the *sunrise → midday* beat first — if the light
+**Usage:** start with the third beat, where the light shifts most — if the light
 transition stays on one grade and doesn't flicker, the full arc will hold.
 Watch for "timelapse flicker" (exposure jumping frame to frame) — negate it
 explicitly. Keep the camera locked.

@@ -46,5 +46,21 @@
   {
     "id": "cyberpunk-city-roam",
     "input": "Write an atmospheric cyberpunk city prompt — a rain-soaked neon metropolis at night, no clear protagonist, the city itself is the subject. Volumetric haze, teal-and-orange grade."
+  },
+  {
+    "id": "ja-bakery",
+    "input": "Kling 向けに、閉店後のパン屋で店主が最後の照明を消す場面を、8秒のワンカットで。雨の夜、実写風。",
+    "required_text": ["テーマ", "被写体と場面", "光と質感", "カメラと音", "呼吸に合わせたごくわずかな揺れ", "現場音のみ", "カット割りと時間配分"]
+  },
+  {
+    "id": "ja-fixed-camera",
+    "input": "三脚で固定した監視カメラの画角で、廊下の清掃カートだけが動く5秒のワンカット。深夜の緑がかった蛍光灯、実写。Kling向けに日本語で、時間は0〜5秒の範囲で書いてください。",
+    "required_text": ["固定", "現場音のみ", "5秒"],
+    "forbidden_text": ["呼吸に合わせたごくわずかな揺れを残す", "8秒", "breath-like camera float"]
+  },
+  {
+    "id": "ja-english-prompt",
+    "input": "夜明けの港で、赤い傘の旅人が船を見て「間に合った」とつぶやく。Veo 向けの8秒の実写風ワンカット。プロンプトは英語、セリフと解説は日本語で。",
+    "required_text": ["間に合った", "breath-like camera float", "Production audio only"]
   }
 ]

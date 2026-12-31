@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "机器可读索引，由 scripts/gen_index.py 生成，勿手改。kind=genre 是题材模板，kind=module 是可复用构件（运镜/氛围/负面词/多镜规划）。",
-  "count": 56,
+  "count": 78,
   "templates": [
     {
       "id": "15s-transformation",
@@ -279,7 +279,7 @@
       "lang": "en",
       "title": "Camera-Move Library — 50 Moves in 5 Technique Modules",
       "category": "构件",
-      "description": "Original camera-move library by jnMetaCode (MIT). Camera moves are universal film craft — the naming, phrasing, examples, and 5-stage integration here are our own original work, a from-scratch referen",
+      "description": "Original library of 50 camera moves by jnMetaCode (MIT). Try the doorway exercise from @yygmind at the end to practise timing a push-in and a tilt.",
       "variables": [],
       "prompt": "",
       "hasPrompt": false,
@@ -294,7 +294,7 @@
       "lang": "zh",
       "title": "运镜技法库 — 五大模块 50 式",
       "category": "构件",
-      "description": "jnMetaCode 原创运镜技法库（MIT）。运镜手法是公共影视常识——本文的 命名、措辞、示例与 5 段式整合都是我们的原创，是从零写的、覆盖每 个导演工具箱都该有的标准技法的一份参考库。  与 genre-camera-sop.zh.md 互补：那份按 类型片查（恐怖/动作/爱情/悬疑/史诗），这份按技法查（运动/构 图/剪辑/氛围/人像光）。同一门手艺的两条轴。  English →",
+      "description": "jnMetaCode 原创运镜技法库（MIT），按运动、构图、剪辑、氛围和人像光整理了 50 式。文末的穿门练习来自 @yygmind 的投稿，教你把推进和上摇接成一个镜头。",
       "variables": [],
       "prompt": "",
       "hasPrompt": false,
@@ -1244,7 +1244,7 @@
           "example": "a lone wind-bent pine"
         }
       ],
-      "prompt": "### 1 · Core theme\n`landscape timelapse | natural light cycle | one locked grade across time | grand stillness | photoreal, no HDR oversharpening, no oversaturated postcard look`\n\n### 2 · Character & scene\n\n**Subject (light + time over {{place}}):** the landscape is the frame;\n*time* is the subject. {{motion}} compressed — clouds and shadows move\nfast while the land stays solid. A {{foreground}} anchors scale and gives\nthe eye a fixed point as the light changes around it.\n\n**Imperfections (keep it real, not a stock postcard):** a faint lens\nflare and dust as the sun crests, one bird crossing the frame, haze in\nthe far valley, uneven cloud — nature is never perfectly clean.\n\n### 3 · Atmosphere & quality\nShot on a RED / ARRI with a wide anamorphic lens on a motion-control\ntimelapse rig. **Lock ONE grade across the whole arc: {{grade}}** — mark\nthe passage of time *only* through the changing sun angle, shadow length,\nand sky colour, never by switching filters. Photoreal, fine natural grain,\ntrue dynamic range (no crunchy HDR halos).\n\n### 4 · Camera rules\nLocked-off, or an extremely slow motion-control push/parallax — a\ntimelapse rides a rig, not a hand.\n- *Breathing:* keep it **minimal here** — a tripod-locked timelapse should\n  be rock-steady; at most an imperceptible drift. (This is the rare\n  template where the full breath-float line is dialled almost to zero.)\n- *Sound:* No score. Production / ambient audio only — wind over the\n  ridge, distant water, birdsong at dawn, the deep quiet of night.\n\n### 5 · Storyboard (4 beats = one day, ~12s)\n\n```\n0–3s · Pre-dawn ({{grade}} at its coolest)\nAction: {{place}} under blue pre-dawn light, {{foreground}} a silhouette.\n        {{motion}} just beginning, slow.\nCamera: Locked wide. The sky lightens at the edge.\n\n3–6s · Sunrise → midday\nAction: Sun crests — a flare and dust catch the lens; shadows shorten and\n        sweep across the land as {{motion}} accelerates.\nCamera: Imperceptible slow push.\n\n6–9s · Afternoon → dusk\nAction: Light warms through the locked grade, shadows lengthen the other\n        way, clouds streaming gold. A bird crosses once.\n\n9–12s · Dusk → night (restrained close)\nAction: Colour drains to deep blue, first stars. {{motion}} slows and\n        settles.\nClose:  No dramatic sun-ray finale, no music swell. Just the valley going\n        quiet under the first stars, {{foreground}} still where it began.\n```\n\n### Negative prompt (Seedance / Kling — paste into the dedicated field)\n```\nblurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated colors, HDR halos, crunchy oversharpening, postcard look, fake painted sky, plastic CG terrain, video-game look, 3D render, grade shifting between shots, flickering exposure (timelapse flicker), warping geometry, melting clouds, jarring hard cuts, shaky handheld camera\n```\n\n---",
+      "prompt": "### 1 · Core theme\n`landscape timelapse | natural light cycle | one locked grade across time | grand stillness | photoreal, no HDR oversharpening, no oversaturated postcard look`\n\n### 2 · Character & scene\n\n**Location and time:** {{place}}. Compress this progression into 12 seconds: {{time_arc}}. Keep {{foreground}} in the lower frame, its outline and position unchanged. The main movement is {{motion}}.\n\n**Imperfections:** a thin haze softens distant edges. A few dust specks sit at the edge of the lens. Let changes at different depths travel at different speeds.\n\n### 3 · Atmosphere & quality\nARRI ALEXA with a Panavision C-series 35mm lens. Hold one grade ({{grade}}) throughout. Use the direction and intensity of the available light and the shifting shadows to show time passing. Gentle grain, soft highlight roll-off, smooth exposure changes.\n\n### 4 · Camera rules\nLock framing, focus and focal length on a tripod. Let light move within the fixed wide shot.\n- *Sound:* Location ambience only, at natural speed, tapering off at the end.\n\n### 5 · Storyboard (4 beats, ~12s)\n\n```\n0–3s · Opening\nBegin in the first lighting state of the specified progression. Hold {{foreground}} in clear silhouette as distant details begin to change.\n\n3–6s · Acceleration\nThe motion picks up: {{motion}}. Light and shadow move past the foreground edge while stationary objects hold their shape.\n\n6–9s · Turning point\nThe light changes most visibly here. A brightness shift passes from the foreground into the distance. Hold {{grade}}.\n\n9–12s · Closing\nReach the last specified lighting state. Let movement slow. Hold the opening composition for the last second.\n```\n\n### Negative prompt (Seedance / Kling — paste into the dedicated field)\n```\nblurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated colors, HDR halos, crunchy oversharpening, postcard look, fake painted sky, plastic CG terrain, video-game look, 3D render, grade shifting between shots, flickering exposure (timelapse flicker), warping geometry, melting clouds, jarring hard cuts, shaky handheld camera\n```\n\n---",
       "hasPrompt": true,
       "source": "https://prompts.aiolaola.com/p/nature-timelapse.html",
       "file": "templates/nature-timelapse.md",
@@ -1280,7 +1280,7 @@
           "example": "一棵被风吹弯的孤松"
         }
       ],
-      "prompt": "### 1 · 核心主题\n`风光延时 | 自然光循环 | 全程锁定一档调色 | 宏大的静默 | 写实，无 HDR 过锐、无过饱和明信片感`\n\n### 2 · 人物与场景\n\n**主体（{{place}} 之上的光 + 时间）：** 风景就是画框；*时间*才是主体。\n{{motion}} 被压缩——云和影飞快移动，而大地稳稳不动。一处 {{foreground}}\n锚定尺度，在四周光线变化时给眼睛一个固定的落点。\n\n**瑕疵（保持真实，别像图库明信片）：** 太阳冲出时一缕淡淡的镜头眩光和\n灰尘、一只鸟横过画面、远处山谷的薄霭、不均匀的云——自然从不会干净得\n完美。\n\n### 3 · 氛围与画质\n用 RED / ARRI 加一支宽幅 anamorphic 镜头，架在 motion-control 延时装置\n上拍摄。**全程锁定一档调色：{{grade}}**——时间的流逝*只*靠变化的太阳\n角度、影子长度和天空颜色来标记，绝不靠切换滤镜。写实，细腻的自然颗粒，\n真实的动态范围（不要嘎吱作响的 HDR 光晕）。\n\n### 4 · 运镜规则\n锁死机位，或者极慢的 motion-control 推进 / 视差——延时是架在装置上的，\n不是端在手里的。\n- *呼吸感：* 这里**保持最小**——三脚架锁死的延时应当稳如磐石；至多一\n  点点察觉不到的漂移。（这是本系列里罕见的一例:完整的呼吸浮动那句被\n  几乎调到零。）\n- *声音：* No score. 只有现场 / 环境声——山脊上的风、远处的水声、黎明\n  的鸟鸣、夜的深沉寂静。\n\n### 5 · 分镜（4 拍 = 一天，约 12s）\n\n```\n0–3s · 黎明前（{{grade}} 最冷的时刻）\n动作：{{place}} 笼在黎明前的蓝光里，{{foreground}} 是一个剪影。\n      {{motion}} 刚刚开始，缓慢。\n运镜：锁死广角。天空在边缘处泛白。\n\n3–6s · 日出 → 正午\n动作：太阳冲出——一缕眩光和灰尘落入镜头；影子缩短、横扫过大地，\n      {{motion}} 加速。\n运镜：察觉不到的缓慢推进。\n\n6–9s · 下午 → 黄昏\n动作：光透过锁定的调色转暖，影子朝另一侧拉长,云流成金色。一只鸟横过\n      画面一次。\n\n9–12s · 黄昏 → 夜晚（克制收尾）\n动作：颜色褪成深蓝，初星浮现。{{motion}} 慢下来、安定下来。\n收尾：没有戏剧化的霞光大结局，没有音乐高潮。只是山谷在初星下归于\n      安静，{{foreground}} 仍在它最初的地方。\n```\n\n### 负面提示词（Seedance / Kling——粘进独立负面框）\n```\nblurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated colors, HDR halos, crunchy oversharpening, postcard look, fake painted sky, plastic CG terrain, video-game look, 3D render, grade shifting between shots, flickering exposure (timelapse flicker), warping geometry, melting clouds, jarring hard cuts, shaky handheld camera\n```\n\n---",
+      "prompt": "### 1 · 核心主题\n`风光延时 | 自然光循环 | 全程锁定一档调色 | 宏大的静默 | 写实，无 HDR 过锐、无过饱和明信片感`\n\n### 2 · 人物与场景\n\n**地点与时间：** {{place}}。把 {{time_arc}} 压缩到 12 秒。{{foreground}} 位于画面下方，轮廓和位置贯穿始终。画面的主要变化是 {{motion}}。\n\n**真实细节：** 远景的薄霭让轮廓变软，画面边缘留几粒镜头灰尘。让不同距离的景物以各自的速度变化。\n\n### 3 · 氛围与画质\nARRI ALEXA 配 Panavision C 系列 35mm 镜头。全程保持同一种调色方案（{{grade}}），让现场光的方向、亮度与阴影呈现时间推移。柔和颗粒，保留亮部层次，曝光平滑过渡。\n\n### 4 · 运镜规则\n三脚架锁定广角构图、焦点与焦距。让光影在静止的画框内移动。\n- *声音：* 仅保留当地环境声，按正常速度铺底，结尾自然减弱。\n\n### 5 · 分镜（4 拍，约 12 秒）\n\n```\n0–3s · 起点\n按指定的时间变化从初始光线开始。{{foreground}} 清晰可辨，远处细节刚开始变化。\n\n3–6s · 加速\n{{motion}} 的速度逐渐加快。光影越过前景边缘，固定物体的轮廓不变。\n\n6–9s · 转折\n光线变化最明显。让近处先出现亮度差，随后变化扩展到远处。保持 {{grade}}。\n\n9–12s · 终点\n抵达指定的最后时刻。变化逐渐放慢，最后一秒停留在与开场相同的构图上。\n```\n\n### 负面提示词（Seedance / Kling——粘进独立负面框）\n```\nblurry, low resolution, watermark, text overlay, subtitles, logo, oversaturated colors, HDR halos, crunchy oversharpening, postcard look, fake painted sky, plastic CG terrain, video-game look, 3D render, grade shifting between shots, flickering exposure (timelapse flicker), warping geometry, melting clouds, jarring hard cuts, shaky handheld camera\n```\n\n---",
       "hasPrompt": true,
       "source": "https://prompts.aiolaola.com/p/nature-timelapse.zh.html",
       "file": "templates/nature-timelapse.zh.md",
@@ -1416,6 +1416,21 @@
       "hasPrompt": true,
       "source": "https://prompts.aiolaola.com/p/product-commercial.zh.html",
       "file": "templates/product-commercial.zh.md",
+      "license": "MIT",
+      "author": "jnMetaCode"
+    },
+    {
+      "id": "project-planner",
+      "kind": "module",
+      "lang": "ja",
+      "title": "複数カットの撮影計画表",
+      "category": "构件",
+      "description": "3カット以上の短編で、人物の外見、光の向き、カットのつながりをそろえるための記入用シートです。",
+      "variables": [],
+      "prompt": "",
+      "hasPrompt": false,
+      "source": "https://prompts.aiolaola.com/ja/guide.html#planner",
+      "file": "templates/project-planner.ja.md",
       "license": "MIT",
       "author": "jnMetaCode"
     },
@@ -1664,6 +1679,531 @@
       "file": "templates/travel-vlog.zh.md",
       "license": "MIT",
       "author": "jnMetaCode"
+    },
+    {
+      "id": "animal-vlog",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "動物の自撮り",
+      "category": "萌宠",
+      "description": "動物の自撮り | 広角 | 短いセリフ | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "青いスカーフの柴犬"
+        },
+        {
+          "name": "place",
+          "example": "開店前のパン屋"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n動物の自撮り | 広角 | 短いセリフ | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 18mm、絞り F4。鼻先の細い毛と折り目のついた紙袋。窓から白い朝日。\n\n### 4 · カメラと音\n自撮り風の広角。目と鼻を画面内に保ち、口の動きを声に合わせる。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。紙袋の音と一言だけの声。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　鼻先がレンズに近づき、少し首をかしげる。\n2〜6秒　後ろを振り返ってから「見つけたよ」と小声で言う。\n6〜8秒　前足で袋を寄せて、もう一度カメラを見る。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#animal-vlog",
+      "file": "templates/ja/animal-vlog.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "口と声のずれ、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "anime-to-real",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "イラストの実写化",
+      "category": "科幻 / 动作",
+      "description": "イラストの実写化 | 実写表現 | 衣装の再現 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "手紙を届ける郵便配達員"
+        },
+        {
+          "name": "place",
+          "example": "始発前のバス停"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nイラストの実写化 | 実写表現 | 衣装の再現 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。かばんの擦り傷とほつれた袖口。朝の白い光で肌のきめを残す。\n\n### 4 · カメラと音\n参考イラストから服の配色と輪郭を引き継ぎ、最初から最後まで実写の質感で撮る。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。紙が擦れる音と遠くのエンジン音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　肩越しに、かばんから封筒を取り出す手を映す。\n2〜6秒　横顔にピントを移し、前髪が風で動く。\n6〜8秒　遠くのヘッドライトを見て、かばんを掛け直す。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#anime-to-real",
+      "file": "templates/ja/anime-to-real.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "輪郭線の出現、顔の変化、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "car-commercial",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "自動車CM",
+      "category": "广告 / 产品",
+      "description": "自動車CM | 追走 | 反射 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "深緑のクーペ"
+        },
+        {
+          "name": "place",
+          "example": "雨上がりの海岸道路"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n自動車CM | 追走 | 反射 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。タイヤの泥とドアに残る雨粒。曇り空が車体に映る。\n\n### 4 · カメラと音\n低い位置から一定の距離で並走し、進行方向を画面右にそろえる。\n音楽は入れず、現場音のみ。濡れた路面をタイヤが転がる音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　前輪が水たまりを通過し、細いしぶきが後方へ散る。\n2〜6秒　横から追い、ガードレールの反射がドアを流れる。\n6〜8秒　道がゆるく曲がり、車の後ろに海が広がる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#car-commercial",
+      "file": "templates/ja/car-commercial.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "タイヤの逆回転、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "claymation",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "クレイアニメ",
+      "category": "风格化",
+      "description": "クレイアニメ | コマ撮り | 手作りの質感 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "粘土で作った小さなキツネ"
+        },
+        {
+          "name": "place",
+          "example": "厚紙の木が並ぶ森の模型"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nクレイアニメ | コマ撮り | 手作りの質感 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。指紋の跡と粘土の継ぎ目。小さな電球から暖色の光。\n\n### 4 · カメラと音\n三脚固定。毎秒12コマで少しずつポーズを変え、動きの段差を残す。\n音楽は入れず、現場音のみ。柔らかな足音と紙の葉が擦れる音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　片耳が一コマずつ持ち上がる。\n2〜6秒　前足を交互に動かし、落ち葉の山へ進む。\n6〜8秒　鼻先に紙の葉が一枚乗り、動きが止まる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#claymation",
+      "file": "templates/ja/claymation.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "過剰なフレーム補間、プラスチックの光沢、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "cyberpunk-city",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "近未来都市",
+      "category": "科幻 / 动作",
+      "description": "近未来都市 | 夜景 | 街の奥行き | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "無人の高架鉄道"
+        },
+        {
+          "name": "place",
+          "example": "小雨の降る夜の商店街"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n近未来都市 | 夜景 | 街の奥行き | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。塗装のはがれた柱、水たまりの油膜。青緑の光に窓の橙色が混じる。\n\n### 4 · カメラと音\n水面すれすれからゆっくりチルトアップ。左右には傾けず、列車を画面の中央に捉える。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。雨だれと高架を渡る車輪の音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　水面に列車の窓が映る。\n2〜6秒　視線を路面から高架へ上げ、光の反射を追う。\n6〜8秒　最後尾の明かりがビルの隙間に消え、雨だけが残る。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#cyberpunk-city",
+      "file": "templates/ja/cyberpunk-city.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "建物の変形、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "dance",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "ダンス",
+      "category": "音乐 / 舞蹈",
+      "description": "ダンス | 全身 | 重心移動 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "白いシャツのダンサー"
+        },
+        {
+          "name": "place",
+          "example": "木の床の古い稽古場"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nダンス | 全身 | 重心移動 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。床のかすれと袖のしわ。高窓からの柔らかな光。\n\n### 4 · カメラと音\n足先から指先まで収めたまま、横移動に合わせて並走する。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。靴底の摩擦音と息づかい。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　右足を軸に、左腕をゆっくり開く。\n2〜6秒　体重を左足に移し、両腕を引き寄せながら半回転する。\n6〜8秒　両足で床を捉え、遅れて袖の揺れが収まる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#dance",
+      "file": "templates/ja/dance.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "足滑り、余分な手足、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "drone-fpv",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "ドローン飛行",
+      "category": "旅行 / 风光",
+      "description": "ドローン飛行 | ワンカット | 高度変化 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "海へ続く渓流"
+        },
+        {
+          "name": "place",
+          "example": "霧の残る峡谷"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nドローン飛行 | ワンカット | 高度変化 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nDJI O3 Air Unit の広角カメラ。苔のまだらな岩と水面の細かな泡。曇天の拡散光。\n\n### 4 · カメラと音\n広角のFPVカメラで前進し続ける。岸の岩との間隔を保ち、旋回時だけ緩く傾く。\n音楽は入れず、現場音のみ。水音と谷を抜ける風。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　水面に沿って一定の高さで飛ぶ。\n2〜6秒　川のカーブに沿って左へ旋回し、前方の岩を越える。\n6〜8秒　緩やかに上昇し、川が海に合流する地点を見せる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#drone-fpv",
+      "file": "templates/ja/drone-fpv.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "岩のすり抜け、突然のカット、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "elderly-cat-companion",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "祖母と猫",
+      "category": "萌宠",
+      "description": "祖母と猫 | 日常 | 小さな仕草 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "白髪の祖母と茶トラの猫"
+        },
+        {
+          "name": "place",
+          "example": "冬の午後の縁側"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n祖母と猫 | 日常 | 小さな仕草 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。色あせた座布団と小さな毛玉。低い日差しで毛並みが光る。\n\n### 4 · カメラと音\n座面の高さから横顔と前足を同じ画面に収める。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。湯のみを置く音と猫が喉を鳴らす音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　しわのある手が座布団の端を二度たたく。\n2〜6秒　猫が隣に上がり、前足で布をそっと踏む。\n6〜8秒　膝の上で猫が丸くなり、ふたりの影が重なる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#elderly-cat-companion",
+      "file": "templates/ja/elderly-cat-companion.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "毛色や模様の変化、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "family-recipe-farewell",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "家族の味",
+      "category": "剧情 / 短剧",
+      "description": "家族の味 | 記憶 | 手元の芝居 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "母から受け継いだ木べら"
+        },
+        {
+          "name": "place",
+          "example": "夕方の小さな台所"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n家族の味 | 記憶 | 手元の芝居 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。使い込まれた持ち手と鍋の焦げ跡。窓からの斜光が湯気の輪郭を浮かび上がらせる。\n\n### 4 · カメラと音\n鍋の縁と同じ高さから手元に寄り、最後に食卓へ視線を移す。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。煮立つ音と器を置く音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　古いレシピの折り目を指でなぞる。\n2〜6秒　受け継いだ道具で鍋の中をひと混ぜし、一人分をよそう。\n6〜8秒　向かいの空いた椅子にピントを移し、そのまま静止する。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#family-recipe-farewell",
+      "file": "templates/ja/family-recipe-farewell.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "指の変形、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "fashion-film",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "ファッション",
+      "category": "时尚 / 美妆",
+      "description": "ファッション | 生地の動き | 横移動 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "麻のロングコートを着たモデル"
+        },
+        {
+          "name": "place",
+          "example": "石造りの回廊"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nファッション | 生地の動き | 横移動 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。繊維の節と裾のしわ。柱の影と柔らかな日なたが交互に現れる。\n\n### 4 · カメラと音\n腰の高さで並走し、裾の動きに合わせて少し遅れて止まる。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。布の擦れる音と靴音の反響。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　モデルが影から明るい床へ踏み出す。\n2〜6秒　横風で裾が広がり、縫い目が光を拾う。\n6〜8秒　足を止めた後、裾だけが揺れて元に戻る。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#fashion-film",
+      "file": "templates/ja/fashion-film.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "生地の貫通、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "food-asmr",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "料理のASMR",
+      "category": "美食",
+      "description": "料理のASMR | 接写 | 食感 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "焼きたてのクロワッサン"
+        },
+        {
+          "name": "place",
+          "example": "朝日が差す木のテーブル"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n料理のASMR | 接写 | 食感 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、FE 90mm F2.8 Macro G OSS、絞り F4。表面の小さなひびと皿に散ったかけら。横からの光で凹凸を見せる。\n\n### 4 · カメラと音\n断面へゆっくり寄る。指が触れる前から音を拾う。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。表面が割れる音と小さなかけらが皿に落ちる音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　表面の細かい凹凸にピントを合わせる。\n2〜6秒　両手でゆっくり割る。割れ目が指先から中央に向かって広がる。\n6〜8秒　断面にピントを移すと、最後のひとかけらが落ちる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#food-asmr",
+      "file": "templates/ja/food-asmr.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "不自然な指、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "found-footage-horror",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "監視カメラの怪談",
+      "category": "剧情 / 短剧",
+      "description": "監視カメラの怪談 | 固定画角 | 画面の端 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "ひとりでに動く清掃カート"
+        },
+        {
+          "name": "place",
+          "example": "深夜の無人の廊下"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n監視カメラの怪談 | 固定画角 | 画面の端 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 18mm、絞り F4。床の黒ずみとレンズの汚れ。緑がかった蛍光灯が奥まで続く。\n\n### 4 · カメラと音\n天井の隅に固定した広角カメラ。画角とピントは変えず、低照度の粒子を残す。\n音楽は入れず、現場音のみ。換気扇の低い音と車輪のきしみ。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　奥の非常扉の横で静止している。\n2〜6秒　車輪がゆっくり回り、画面の端へ移動する。\n6〜8秒　死角に消えた後、車輪の音が一度だけ戻ってくる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#found-footage-horror",
+      "file": "templates/ja/found-footage-horror.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "カメラの揺れ、突然のズーム、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "micro-drama",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "縦型ドラマ",
+      "category": "剧情 / 短剧",
+      "description": "縦型ドラマ | 縦長9:16 | 視線の切り返し | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "向かい合う二人の姉妹"
+        },
+        {
+          "name": "place",
+          "example": "閉店間際の喫茶店"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n縦型ドラマ | 縦長9:16 | 視線の切り返し | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。くもった窓と欠けたカップ。窓側の青い光を二人の頬に残す。\n\n### 4 · カメラと音\n二人を結ぶ線をカメラが越えないようにし、左右の位置関係を保つ。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。封筒が擦れる音と短い一言。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　画面右の人物が封筒を押し返し「もう読んだよ」と言う。\n2〜6秒　左の人物の顔に切り替える。視線だけがゆっくり下がる。\n6〜8秒　封筒に伸びた指が、触れる直前で止まる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#micro-drama",
+      "file": "templates/ja/micro-drama.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "人物の入れ替わり、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "movie-trailer",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "映画予告編",
+      "category": "剧情 / 短剧",
+      "description": "映画予告編 | 静かな緊張 | 余韻 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "鍵を握った駅員"
+        },
+        {
+          "name": "place",
+          "example": "最終列車が去った駅のホーム"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n映画予告編 | 静かな緊張 | 余韻 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。曇ったガラスと傷のある鍵。冷たい蛍光灯を一灯だけ残す。\n\n### 4 · カメラと音\n広い構図から手元の接写へ切り替え、最後は手元で暗転する。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。遠くの警報音と鍵の触れ合う音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　背後に広い空間を残して足を止める。\n2〜6秒　手の中で鍵が震え、背後から一度だけノックが響く。\n6〜8秒　振り向く直前に暗転し、警報音だけが残る。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#movie-trailer",
+      "file": "templates/ja/movie-trailer.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "過剰な閃光、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "music-video",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "ミュージックビデオ",
+      "category": "音乐 / 舞蹈",
+      "description": "ミュージックビデオ | リズム編集 | 逆光 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "銀色のジャケットを着た歌手"
+        },
+        {
+          "name": "place",
+          "example": "夕暮れの屋上"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nミュージックビデオ | リズム編集 | 逆光 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。錆びた柵と衣装の折りじわ。低い逆光に輪郭が浮かぶ。\n\n### 4 · カメラと音\n同じ方向への動きをつなぎ、拍の頭で画角を変える。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n靴音と風の音を収録し、楽曲は編集時に合わせる。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　靴先が地面を二度たたく。\n2〜6秒　拍に合わせて肩が動き、カメラが半周する。\n6〜8秒　顔のアップに切り替え、目を閉じたところで止める。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#music-video",
+      "file": "templates/ja/music-video.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "拍と動きのずれ、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "nature-timelapse",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "自然の移ろい",
+      "category": "旅行 / 风光",
+      "description": "自然の移ろい | 時間圧縮 | 固定撮影 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "山頂を覆う雲海"
+        },
+        {
+          "name": "place",
+          "example": "夜明けの山岳地帯"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n自然の移ろい | 時間圧縮 | 固定撮影 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。風化した岩と朝露の残る草。空は紺から薄い桃色へ変わる。\n\n### 4 · カメラと音\n三脚で画角と焦点を固定する。露出は段階を感じさせず滑らかに変える。\n音楽は入れず、現場音のみ。一定の風の音を等速で重ねる。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　尾根だけが暗い影で見える。\n2〜6秒　雲が谷へ流れ込み、朝日が山頂をかすめる。\n6〜8秒　手前の草まで光が届き、露が輝く。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#nature-timelapse",
+      "file": "templates/ja/nature-timelapse.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "露出のちらつき、地平線のずれ、意図しない字幕、透かし"
+    },
+    {
+      "id": "pet-lifetime-narrative",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "ペットの一生",
+      "category": "萌宠",
+      "description": "ペットの一生 | 年月の経過 | 同じ構図 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "赤い首輪の犬"
+        },
+        {
+          "name": "place",
+          "example": "朝日が差す家の玄関"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nペットの一生 | 年月の経過 | 同じ構図 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。擦れた床板、ほつれた靴ひも。淡い琥珀色の逆光。\n\n### 4 · カメラと音\nペットの目の高さに合わせ、同じ床板の継ぎ目を画面中央に置く。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。軽い足音と玄関の扉が開く音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　まだ小さな体を片方の靴にすっぽり収めて眠っている。\n2〜6秒　同じ構図で数年後へ。すっかり大きくなり、靴の横で飼い主の帰りを待つ。\n6〜8秒　口元が白くなり、差し出された手にそっとあごを乗せる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#pet-lifetime-narrative",
+      "file": "templates/ja/pet-lifetime-narrative.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "途中で別の動物に変わる現象、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "product-commercial",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "商品CM",
+      "category": "广告 / 产品",
+      "description": "商品CM | 質感 | 全体像の提示 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "真鍮の腕時計"
+        },
+        {
+          "name": "place",
+          "example": "黒い布を敷いた作業台"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n商品CM | 質感 | 全体像の提示 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。表面に残る細かな擦り傷と、台の上の小さなほこり。細長い光源で輪郭を浮かび上がらせる。\n\n### 4 · カメラと音\n接写から始め、最後に商品の全体像を見せる。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。商品を台に置く小さな音と指先が表面をなぞる音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　商品を置いた指先から、縁の質感へピントを移す。\n2〜6秒　横にゆっくり移動し、光と影の境目を追う。\n6〜8秒　引きの構図で商品全体を中央に収め、止める。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#product-commercial",
+      "file": "templates/ja/product-commercial.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "商品の輪郭のゆがみ、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "sci-fi-space",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "宇宙SF",
+      "category": "科幻 / 动作",
+      "description": "宇宙SF | 無重力 | 慣性 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "白い宇宙服の整備士"
+        },
+        {
+          "name": "place",
+          "example": "地球の影に入る宇宙ステーションの外壁"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n宇宙SF | 無重力 | 慣性 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。細かい傷のあるバイザーと擦れた手袋。地球の青い反射光。\n\n### 4 · カメラと音\n同じ速度で漂うカメラから、手すりと体の距離を見せる。\n音楽は入れず、ヘルメット内の呼吸音だけを残す。船外は無音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　手袋が手すりを軽く押す。\n2〜6秒　手を離しても体は同じ方向へゆっくり漂い続ける。\n6〜8秒　安全索が張り、体の回転が少しだけ変わる。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#sci-fi-space",
+      "file": "templates/ja/sci-fi-space.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "重力による落下、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "sports-slowmo",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "スポーツ",
+      "category": "科幻 / 动作",
+      "description": "スポーツ | スローモーション | 決定的瞬間 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "スタートを切る短距離走者"
+        },
+        {
+          "name": "place",
+          "example": "夕方の陸上競技場"
+        }
+      ],
+      "prompt": "### 1 · テーマ\nスポーツ | スローモーション | 決定的瞬間 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nスパイクの土と擦れた白線。斜めの光が細かな砂を照らす。\n\n### 4 · カメラと音\nPhantom Flex4K と Zeiss Master Prime 50mm。横から足の動きを高速撮影し、滑らかにスロー再生する。\n音楽は入れず、現場音のみ。息を吸う音とスパイクが地面を蹴る音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　指先に力が入り、後ろ足のかかとがわずかに浮く。\n2〜6秒　スターティングブロックを蹴る瞬間に寄り、砂粒が弧を描く。\n6〜8秒　一歩目が着地し、身体が画面右へ抜ける。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#sports-slowmo",
+      "file": "templates/ja/sports-slowmo.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "関節の逆曲がり、ちらつき、意図しない字幕、透かし"
+    },
+    {
+      "id": "travel-vlog",
+      "kind": "genre",
+      "lang": "ja",
+      "title": "旅の記録",
+      "category": "旅行 / 风光",
+      "description": "旅の記録 | 街歩き | 発見 | 8秒",
+      "variables": [
+        {
+          "name": "subject",
+          "example": "赤い傘を差した旅人"
+        },
+        {
+          "name": "place",
+          "example": "雨上がりの港町の路地"
+        }
+      ],
+      "prompt": "### 1 · テーマ\n旅の記録 | 街歩き | 発見 | 8秒\n\n### 2 · 被写体と場面\n{{place}}。主役は{{subject}}。\n\n### 3 · 光と質感\nSony VENICE、Canon K-35 35mm、絞り F4。道の小さなひびと壁の雨染み。雲の切れ目から淡い光が差す。\n\n### 4 · カメラと音\n肩越しに歩幅を合わせて追い、曲がり角で一拍待つ。手持ちで、呼吸に合わせたごくわずかな揺れを残す。\n音楽は入れず、現場音のみ。靴音と遠くを吹き抜ける風の音。\n\n### 5 · カット割りと時間配分\n```\n0〜2秒　足元に落ちる影を一歩ずつ追う。\n2〜6秒　肩越しに角を曲がると、奥に広がる景色が見えてくる。\n6〜8秒　旅人が立ち止まり、視線の先へゆっくりピントを送る。\n```",
+      "hasPrompt": true,
+      "source": "https://prompts.aiolaola.com/ja/library.html#travel-vlog",
+      "file": "templates/ja/travel-vlog.md",
+      "license": "MIT",
+      "author": "jnMetaCode",
+      "negative": "背景の飛び、ちらつき、意図しない字幕、透かし"
     }
   ]
 }

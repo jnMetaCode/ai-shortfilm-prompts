@@ -1,0 +1,61 @@
+#projects{margin:18px 0;background:#13161d;border:1px solid #393f49;padding:16px;border-radius:14px;color:#eef1f7}
+#projects div{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+#projects input[type=text],#projects select{flex:1 1 12em;min-width:0;max-width:100%;font-size:16px;background:#101117;color:inherit;border:1px solid #464c59;border-radius:8px;padding:8px 12px}
+#projects button,#restore-template{background:#222733;border:1px solid #454c59;color:#f4f4f4;border-radius:8px;padding:9px 12px;cursor:pointer;font:600 .86rem/1.5 system-ui}
+#projects #save-project{color:#17130c;background:#f1c66c}
+#projects button:disabled{cursor:default;opacity:.5}
+#projects button:enabled:hover,#restore-template:hover{border-color:#f1c66c}
+#projects p{margin:0;color:#bbc2cf;font-size:.86rem;overflow-wrap:anywhere}
+#projects #project-status{color:#f1c66c}
+#projects [hidden],#restore-template[hidden]{display:none}
+#restore-template{margin-top:10px}
+@media(max-width:600px){#projects input[type=text]{flex-basis:100%}#projects button{padding:8px}}
+#projects #project-pending,#prompt-check{color:#f3c679}
+#prompt-check{overflow-wrap:anywhere;margin-bottom:10px}
+#prompt-check:empty,#fill-examples[hidden],#review[hidden],#review [hidden]{display:none}
+#fill-examples{margin-top:12px}
+#fill-examples:disabled,#copy-btn:disabled{opacity:.55;cursor:default}
+#review{margin:18px 0 24px;padding:16px;background:#14171e;border:1px solid #383e49;border-radius:14px;color:#eef1f7;font-size:.93rem}
+#review summary{cursor:pointer;color:#f1c66c;font-weight:600}
+#review p{margin:10px 0;color:#bcc6d7;font-size:.9rem}
+#review-columns{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+#review-columns>div{min-width:0}
+#review video{width:100%;max-height:46vh;display:block;background:#08090b;border-radius:8px}
+#review input,#review textarea{display:block;font-size:16px;width:100%;padding:8px;border-radius:8px;border:1px solid #424b5b;background:#0c1017;color:inherit;margin:6px 0}
+#review label{display:block;color:#e2e6ee;margin-top:10px;font-size:.88rem}
+#review button{padding:8px 12px;background:#212937;border:1px solid #465268;border-radius:8px;cursor:pointer;font:inherit;color:inherit;margin:6px 6px 0 0}
+#review button:enabled:hover{border-color:#f1c66c}
+#review button:disabled{opacity:.55;cursor:default}
+#review #review-add{background:#f1c66c;color:#13161d}
+#review-markers{max-height:72vh;overflow:auto}
+#review-markers>div{border-top:1px solid #424b5b;margin-top:14px;padding:8px 10px 0 2px}
+#review-markers>div>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#review-markers input{width:8em;display:inline-block;margin-left:8px}
+@media(max-width:780px){#review-columns{grid-template-columns:1fr}#review-markers{max-height:none}}
+#review-close{font-size:.83rem}
+#projects #export-zip{color:#f3d291;border-color:#9c7842}
+#projects #archive-help{margin:6px 0}
+#review,#review button{overflow-wrap:anywhere}
+#review #review-inspection{padding:14px;background:#0e131c;border:1px solid #353f50;border-radius:12px}
+#review-inspection h3{margin:0;color:#f1c66c;font-size:1rem}
+.inspection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+#review-inspection select{display:block;width:100%;min-height:42px;margin-top:5px;padding:6px;color:inherit;background:#1c2330;border:1px solid #424b5b;border-radius:7px;font:inherit;font-size:16px}
+#review #inspect-summary{color:#f1c66c}
+#review #inspect-summary[data-verdict=pass]{color:#91e4c6}
+#review #inspect-summary[data-verdict=fix],#review #inspect-warnings{color:#ffb39a}
+#review #inspect-warnings:empty{display:none}
+#review-transport{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#review-transport button{padding:8px;margin:0;font-size:.86rem;min-height:44px;flex:auto}
+#review-transport #review-mark,#review-transport [aria-pressed=true]{background:#f1c66c;color:#17130c}
+#review-clock{font-variant-numeric:tabular-nums;color:#bec9d8}
+@media(max-width:780px){
+  #review-columns{grid-template-columns:minmax(0,1fr)}
+  #review button,#projects button,#review input{max-width:100%;min-height:44px}
+  #review button{margin-right:0}
+  #review input,#review textarea,#review-inspection select{scroll-margin-top:126px}
+  .inspection-grid label{display:flex;flex-direction:column;justify-content:space-between}
+}
+#review-relink{margin-top:12px;padding:12px;background:#29221b;border-left:3px solid #f1c66c;border-radius:6px}
+#review-relink p{margin:0 0 6px;color:#ffdb9f}
+#review-relink button{min-height:44px}
+#review-markers[inert]{opacity:.64}

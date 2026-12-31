@@ -1,5 +1,5 @@
 # Skill evals — generate prompts from SKILL.md and score them with an LLM judge
-# against the 10-item self-check. Keeps the skill honest: if an edit to SKILL.md
+# against the 11-item self-check. Keeps the skill honest: if an edit to SKILL.md
 # regresses prompt quality, this goes red. See evals/README.md.
 #
 # Requires the ANTHROPIC_API_KEY repo secret. On fork PRs (no secret) the runner

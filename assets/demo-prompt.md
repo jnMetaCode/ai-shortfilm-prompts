@@ -1,6 +1,6 @@
 # README demo prompt — "Scavenger Awakening"
 
-> The hero clip at the top of the README was generated from this prompt.
+> The [silent preview](../docs/assets/demo/awakening.webm) corresponds to this prompt.
 > It was written by this repo's own `/shortfilm-prompt` Skill — dogfooding
 > the 5-stage method. Original work by jnMetaCode, **MIT** (not Mx-Shell's
 > ARR material). Target model: **Seedance 2.0** (non-Fast). 15s, single take.

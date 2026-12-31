@@ -1,5 +1,7 @@
 # ai-shortfilm-prompts
 
+**[中文](./README.zh.md) · [日本語版・導入ガイド](./README.ja.md) · [日本語でプロンプトを作る](https://prompts.aiolaola.com/ja/)**
+
 > 🌐 **Browse the prompt library online → [prompts.aiolaola.com](https://prompts.aiolaola.com)** — view any template/case and copy it with one click, no install.
 > 🎥 **Want the prompt rendered into a finished film?** → [OpenShorts](https://os.aiolaola.com/en/) (same author): story → 3-shot AI mini-drama, cost quoted per shot before you spend, $0 on-device draft tier.
 > 🧩 **Or skip straight to the [prompt builder](https://prompts.aiolaola.com/en/build.html)** — pick one of 21 genres, fill a few blanks, get the full multi-shot prompt + negative prompt. No Claude Code needed.
@@ -8,19 +10,68 @@
 > 🌍 Free companion courses in [English](https://aiolaola.com/en?utm_source=github&utm_campaign=shortfilm) · [日本語](https://aiolaola.com/ja?utm_source=github&utm_campaign=shortfilm) · [Español](https://aiolaola.com/es?utm_source=github&utm_campaign=shortfilm) · [한국어](https://aiolaola.com/ko?utm_source=github&utm_campaign=shortfilm) · [繁體中文](https://aiolaola.com/zh-Hant?utm_source=github&utm_campaign=shortfilm)
 > 🎬 **New — before you use these templates** → [AI 漫剧实战·第一部：能不能做](https://aiolaola.com/course/ai-comic-drama?utm_source=github&utm_campaign=shortfilm) — a free 35-lesson course (Chinese) on the four gates you should clear *before* generating: platform compliance & registration tiers, what six tool ToS actually let you sell, real cost per usable second, and spec-first storyboarding. First 12 lessons need no login.
 
-<!-- ═══ HERO DEMO SLOT — publish your rendered 15s clip in 2 steps:
-     1. Drag your demo.mp4 into any GitHub issue/PR comment box; copy the
-        https://user-images.githubusercontent.com/... URL it generates.
-     2. In the block right below, remove the surrounding comment markers and
-        put that URL in place of PASTE_VIDEO_URL_HERE.
-     Prompt that generates this clip: ./assets/demo-prompt.md
-     (gif instead of mp4? swap the video line for: <img src="./assets/demo.gif" width="720">) ═══ -->
-<!--
-<p align="center">
-  <video src="PASTE_VIDEO_URL_HERE" width="720" autoplay loop muted playsinline></video>
-  <br><sub>▶ 15s demo — generated from a prompt this repo's Skill wrote (<a href="./assets/demo-prompt.md">prompt</a>)</sub>
+**Start with an idea, a script or a template.** The local idea worksheet drafts a nine-second sequence in three shots. Sync, approve cast details and review the selected shot. A revision to dialogue flags captions made from the original lines. In a storyboard ZIP, `prompt.txt` contains the shot prompts and `template.txt` keeps the separate editor draft. [Try a watch revision](./docs/en/build.html?g=product-commercial&study=product-commercial#versions) and log your own take and cost.
+
+[Try The Old Ticket in two episodes](./docs/en/build.html?g=micro-drama&demo=episodes#screenplay) · Use ## followed by a title. Long scripts split at scene breaks when possible, with up to 64 shots per project. Load episode JSON files on Home to check continuity and review progress.
+
+**Series handoff.** Check loaded episodes for missing shots, pending reviews, caption issues and continuity changes. Preview profile differences before choosing which episodes to update. Track spending and failed attempts by unit and estimate one more attempt per unapproved shot.
+
+**Recover, compare and preview.** On Home, recover a local series, switch between its two latest snapshots, or preview stills and captions across episodes. Merge edits, choose “Package merged snapshots” and open the extracted `index.html` for prompts, references, subtitles and handoff checks.
+
+[Try the three-shot watch board](./docs/en/build.html?g=product-commercial&demo=director#storyboard) · Attach local videos per shot or by number in the clip playlist. Search script lines and check speech length, repeated actions and entrances. Save named angles and outfit variants in the reference library.
+
+[See the watch rough cut](./docs/en/watch.html#watch-cut-study) · Attach every clip and open Rough cut and cast review in the playlist. Confirm to include original files and metadata in a separate ZIP. Extract it and run the local renderer with Python 3.9+, FFmpeg and ffprobe for an MP4, retimed captions and three review frames per shot. Burn-in also requires pango-view. Step through A/B clips at the selected frame rate.
+
+[Open the project dashboard](./docs/en/build.html) · Track five milestones and move between the script, cast, storyboard, prompt, review and comparison. Undo and redo stay separate for each genre. Local autosave is on by default when browser storage is available. Choose a recovery copy on the dashboard after reopening. Export JSON for a portable backup. Video files stay separate.
+
+[Find six issues at the station](./docs/en/build.html?g=micro-drama&demo=preflight) · Open Preflight and check the coat, umbrella, camera motion, opening state, subtitle and placeholder in shot 02. Each finding opens its field. The project ZIP includes the same findings in `checks.txt`.
+
+[Queue the three watch shots](./docs/en/build.html?g=product-commercial&demo=watch#home) · Log tasks locally, record provider IDs, costs and progress, then inspect each return and archive it as a take. Search the asset library by clothing or props and resolve name conflicts with a shot-specific copy. The editor does not submit jobs to external models.
+
+**Costs and failures.** Keep the failed prompt, cost and reason before retrying with the current shot. Review recorded costs by shot, model and unit, or export CSV. In the [night shop exercise](./docs/en/watch.html#store), distinguish two published clips from a retry documented only in the review log.
+
+[Try the watch review queue](./docs/en/build.html?g=product-commercial&demo=inspection) · Open shot 02 and choose Revise from a marker and queue. Check the crown at 1.250 s, edit the action or framing and preview the prompt. Submit and receive the clip manually. Archive the return to compare both takes, lock the playback offset and see cost differences in matching units.
+
+Search the Lessons library on the storyboard. After marking a rework resolved, record what worked and what you observed. Add editing advice to a shot checklist. For rerendered prompts, preview and adapt the corresponding field. Import or export the library separately.
+
+Open Lesson outcomes to see uses, success rates and estimated savings by lesson and actual model. Assess checklists and direct edits manually. Rework tasks created from a lesson track linked retry costs and the final issue decision. Sync project results to the local library only when you choose.
+
+[Try suggestions for this shot](./docs/en/build.html?g=product-commercial&demo=inspection&recommend=demo). Compare the two methods for DEMO A, sort by mean cost in CNY, then switch to DEMO B. Back on your shot, a lesson needs at least three conclusive uses for the same issue and use type, with a majority of successes. Review the original evidence before applying it.
+
+[Try the production review](./docs/en/build.html?g=product-commercial&demo=inspection&recap=demo). On the project home page, review failures by shot, rework and retry charges by model, and suggested checks for your next film. Expand shot history to trace charges. Export the review separately or find `quality.txt` in the project ZIP.
+
+[Estimate your next film’s costs](./docs/en/build.html?portfolio=demo#home). In Compare projects, add same-language project JSON files or a snapshot of your current work. Filter by genre to compare task failures, review pass rates and cost per returned clip including failed attempts. Check recurring issues before the next shoot. The list lasts only for this page session.
+
+Open Plan the next shoot in Compare projects. Read the current storyboard, inspect the trial order, and adjust each model and its estimated cost. Approved shots, existing tasks and pending reviews are listed separately. Exporting the plan creates no generation tasks.
+
+[Find an issue in the footage](./docs/en/watch.html#problems) · Jump to unclear motion, misplaced props or a framing change. Practice manual review on a silent clip, or use the shot picker and half-speed controls on mobile. The project ZIP includes a summary of selected takes when take history exists.
+
+**Keep up to 20 takes per shot.** Save prompts, timed review notes, settings and costs, then compare two takes or mark a pick. A changed reference flags linked approvals for review. Exchange three consecutive shots with OpenShorts using local JSON backups. Returned text becomes new takes. Store clips separately.
+
+**Revisit markers.** In the watch exercise, open shot 02 and choose “Revisit markers” to inspect the crown at 1.25 s in the source clip. Reselect and confirm your own clips when reopening them. Editing the summary leaves the original markers intact. Recheck takes after reference, shot order or caption changes. The project ZIP lists selected markers in `markers.txt` and estimates timeline positions only for matching cuts and in-range markers.
+
+[Open the storyboard](https://prompts.aiolaola.com/en/build.html#storyboard) · [Compare A/B takes](https://prompts.aiolaola.com/en/build.html#versions) · [Watch both night shop cuts](https://prompts.aiolaola.com/en/watch.html#store)
+
+[Start with a script · The Old Ticket](https://prompts.aiolaola.com/en/build.html?g=micro-drama&demo=script#screenplay). Sync two scenes to three shots, edit a line and sync again. Keep the inserted IDs to preserve board edits and order. Save cast and locations in a local library for reuse across projects.
+
+[Try the two-character drama](https://prompts.aiolaola.com/en/build.html?g=micro-drama&demo=cast#storyboard). Edit the shared wardrobe or props, drag cards to reorder shots and drag their right edges to change timing. Choose a Seedance, Kling or Veo writing layout. **Export project ZIP** includes a browsable shot list, thumbnails, review notes and editable JSON. Keep the original media separately.
+
+[Preview transitions and captions](./docs/en/build.html?g=product-commercial&demo=director#storyboard) · Choose **Play from start** for a silent 4.5 s exercise using existing stills. Select a thumbnail to edit a shot and drag the caption sliders to set in and out points. Export SRT separately or with the project ZIP.
+
+[Play the 4.5 s watch storyboard](https://prompts.aiolaola.com/en/build.html?g=product-commercial&demo=watch#storyboard). These stills from a previous shoot are retimed for practice. Attach opening and closing frames, reuse a previous ending and check cast and location references. Print the illustrated shot list. Drafts and JSON include resized images unless you choose **JSON without images**.
+
+Fill a template, then import its beats. Check the cast, location and state at each cut. Untimed blocks start at four seconds. Capture a shot in A, revise it and capture B. Save the text with your project and keep the two clips separately.
+
+**[▶ Six shot studies and two alternate takes](https://prompts.aiolaola.com/en/watch.html)**
+
+<p>
+  <a href="./docs/assets/demo/awakening.webm"><img src="./docs/assets/demo/awakening.jpg" width="62%" alt="Scavenger Awakening · 15 s"></a>
+  <a href="./docs/assets/demo/companion.webm"><img src="./docs/assets/demo/companion.jpg" width="22.6%" alt="The One Who Stayed · 3 shots"></a>
 </p>
--->
+
+[Scavenger Awakening · 15 s](./docs/assets/demo/awakening.webm) · [Prompt](./assets/demo-prompt.md)　/　[The One Who Stayed · 3 shots](./docs/assets/demo/companion.webm) · [Shot excerpts](./assets/companion-shots.md)
+
+[Review your own take](https://prompts.aiolaola.com/en/build.html#review) · Choose a genre, open a local video and record the exact prompt. Pause to mark a moment, describe the result and write down one change to try. Save a draft or export JSON to revisit your notes. Keep the video separately.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/jnMetaCode/ai-shortfilm-prompts?style=social)](https://github.com/jnMetaCode/ai-shortfilm-prompts)
@@ -34,8 +85,6 @@
 > by Mx-Shell — the AI short Hollywood director PJ Ace called
 > *"one of the best short films I've seen in years."*
 
-**[中文版 →](./README.zh.md)**
-
 > ⚡ **Quick start:** [one-page cheat sheet](./cheatsheet.md) ·
 > [failure→fix gallery](./cases.md)
 
@@ -43,7 +92,7 @@
   <a href="https://prompts.aiolaola.com/en/build.html">
     <img src="./assets/builder-preview.png" width="760" alt="No-install prompt builder — pick one of 21 genres, fill blanks, get the full multi-shot prompt + negative prompt">
   </a>
-  <br><sub>🧩 The no-install <a href="https://prompts.aiolaola.com/en/build.html">prompt builder</a> — 21 genres · full multi-shot output · negative prompt included · runs entirely in your browser</sub>
+  <br><sub>🧩 The no-install <a href="https://prompts.aiolaola.com/en/build.html">prompt builder</a> — 21 genres · full multi-shot output · negative prompt included · save local drafts · export JSON or text</sub>
 </p>
 
 ---
@@ -216,7 +265,7 @@ ai-shortfilm-prompts/
 │   └── 5-stage-structure.svg  The structure diagram
 │
 ├── skills/shortfilm-prompt/   Claude Code Skill
-│   ├── SKILL.md            How Claude should generate prompts (7 hard rules + 10-item checklist)
+│   ├── SKILL.md            How Claude should generate prompts (7 hard rules + 11-item checklist)
 │   ├── TESTING.md          How to run rigorous skill tests in another Claude window
 │   └── examples/           4 test cases (5 files) with expected outputs
 │
@@ -304,7 +353,7 @@ git submodule add https://github.com/jnMetaCode/ai-shortfilm-prompts.git \
 claude --plugin-dir vendor/ai-shortfilm-prompts   # loads the plugin + skill
 ```
 
-The Skill walks through the 5-stage structure, runs a 10-item self-check,
+The Skill walks through the 5-stage structure, runs an 11-item self-check,
 and warns you about IP names that may be blocked by Seedance 2.0.
 
 ---

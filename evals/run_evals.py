@@ -3,7 +3,7 @@
 
 For each case in cases.json it:
   1. Generates a prompt from the case brief.
-  2. Has a judge score the output against the 10-item self-check from SKILL.md.
+  2. Has a judge score the output against the 11-item self-check from SKILL.md.
   3. Fails the run if any case scores below EVAL_THRESHOLD.
 
 Two backends, auto-selected (override with EVAL_BACKEND=cli|api):
@@ -20,7 +20,7 @@ Env:
   EVAL_BACKEND     cli | api | auto   (default auto)
   GEN_MODEL        generator model    (default claude-sonnet-4-6)
   JUDGE_MODEL      judge model        (default claude-sonnet-4-6)
-  EVAL_THRESHOLD   min passing score, 0-10 (default 8)
+  EVAL_THRESHOLD   min passing score, 0-11 (default 8)
   EVAL_CALL_TIMEOUT per-call seconds  (default 300)
 
 Local run (no key needed; the CLI backend is slow — minutes for the full set):
@@ -45,23 +45,24 @@ CALL_TIMEOUT = int(os.environ.get("EVAL_CALL_TIMEOUT", "300"))
 CHECKLIST = [
     "All 5 stages present (core theme / character / atmosphere / camera / storyboard)",
     "A real camera + lens model is named (e.g. IMAX + Panavision C, Sony Venice + Canon K-35)",
-    'The full breath-like float sentence is present ("extremely subtle, breath-like camera float")',
-    'A sound line is present ("No score. Production audio only." or enumerated production audio)',
+    'The full breath-like float sentence is present ("extremely subtle, breath-like camera float" or "手持ちで、呼吸に合わせたごくわずかな揺れを残す。"), or the shot specifies an appropriate locked or mounted camera instead of handheld float',
+    'A sound line is present ("No score. Production audio only.", "音楽は入れず、現場音のみ。" or enumerated production audio)',
     "At least 2 concrete imperfection / battle-damage descriptions",
     "The ending is restrained — no blinding light / explosion / victory-pose FX pile-up",
     "No vague praise filler (perfect / stunning / epic / handsome / 4K used as a quality crutch)",
     "No raw IP names, OR if an IP name is present a warning line about IP filters is added",
+    "Negative prompt handled for the requested model per the skill. A separate block is required for Kling or Seedance with a dedicated field. Pass if not applicable.",
     "Duration discipline: single-shot <= 15s, multi-shot <= 8 shots",
     "A closing model-specific compatibility advice line is included",
 ]
 JUDGE_INSTR = (
     "You are a strict QA reviewer for cinematic AI-video prompts. Evaluate the "
-    "generated prompt against the 10-item checklist below. An item passes ONLY if "
+    "generated prompt against the 11-item checklist below. An item passes ONLY if "
     "it is concretely satisfied — be literal, not generous. Respond with ONLY a "
     "JSON object (no markdown, no prose before or after) of the exact form: "
     '{"passes":[<item numbers that pass>],'
     '"fails":[{"n":<item number>,"why":"<short reason>"}],'
-    '"score":<integer count of passing items, 0-10>}'
+    '"score":<integer count of passing items, 0-11>}'
 )
 GEN_SUFFIX = " (Generate the complete prompt now. Do not ask clarifying questions.)"
 
@@ -75,7 +76,19 @@ def parse_verdict(raw: str):
     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip()).strip()
     m = re.search(r"\{.*\}", raw, re.DOTALL)
     verdict = json.loads(m.group(0) if m else raw)
-    return int(verdict.get("score", len(verdict.get("passes", [])))), verdict.get("fails", [])
+    if not isinstance(verdict, dict):
+        raise ValueError("Expected one verdict object")
+    passes, fails = verdict.get("passes"), verdict.get("fails")
+    if not isinstance(passes, list) or not isinstance(fails, list):
+        raise ValueError("Missing verdict items")
+    if not all(isinstance(f, dict) and isinstance(f.get("why"), str) and f["why"].strip() for f in fails):
+        raise ValueError("Each failed item needs a reason")
+    items = passes + [f.get("n") for f in fails]
+    if not all(type(n) is int for n in items) or sorted(items) != list(range(1, len(CHECKLIST) + 1)):
+        raise ValueError("Checklist items must occur exactly once")
+    if type(verdict.get("score")) is not int or verdict["score"] != len(passes):
+        raise ValueError("Score disagrees with checklist")
+    return len(passes), fails
 
 
 def build_backend(backend, gen_model, judge_model, checklist_txt):
@@ -144,20 +157,26 @@ def main():
     for case in cases:
         try:
             output = generate(case["input"])
+            missing = [s for s in case.get("required_text", []) if s not in output]
+            if missing:
+                raise ValueError("Missing required wording: " + ", ".join(missing))
+            unexpected = [s for s in case.get("forbidden_text", []) if s in output]
+            if unexpected:
+                raise ValueError("Conflicting wording: " + ", ".join(unexpected))
             score, fails = parse_verdict(judge(output))
         except Exception as e:  # noqa: BLE001 — a failed call/parse is itself a failing case
             score, fails = -1, [{"n": 0, "why": f"{type(e).__name__}: {str(e)[:200]}"}]
         ok = score >= threshold
         any_failed = any_failed or not ok
         results.append((case["id"], score, ok))
-        print(f"[{'PASS' if ok else 'FAIL'}] {case['id']}: {score}/10")
+        print(f"[{'PASS' if ok else 'FAIL'}] {case['id']}: {score}/{len(CHECKLIST)}")
         if not ok:
             for f in fails:
                 print(f"        x item {f.get('n')}: {f.get('why')}")
 
     print("\n=== Summary ===")
     for cid, score, ok in results:
-        print(f"  {'PASS' if ok else 'FAIL'}  {cid}: {score}/10")
+        print(f"  {'PASS' if ok else 'FAIL'}  {cid}: {score}/{len(CHECKLIST)}")
     if any_failed:
         print("\nOne or more cases scored below threshold — SKILL.md likely has a gap to close.")
         sys.exit(1)

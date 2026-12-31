@@ -1,6 +1,6 @@
 {
   "name": "ai-shortfilm-prompts",
-  "description": "电影感 AI 视频提示词:5 段式方法论 + 21 类题材可复制模板库 + Claude Code Skill,适用 Seedance 2.0 / 可灵 / Sora / Veo / 即梦 / Runway。在线库 prompts.aiolaola.com;方法首发自 Mx-Shell《丧尸清道夫》。",
+  "description": "电影感 AI 视频提示词:5 段式方法论 + 21 类题材可复制模板库 + Claude Code Skill,适用 Seedance 2.0 / 可灵 / Sora / Veo / 即梦 / Runway。在线库 prompts.aiolaola.com;方法首发自 Mx-Shell《丧尸清道夫》。日本語の動画プロンプトにも対応。",
   "version": "0.5.0",
   "author": {
     "name": "jnMetaCode",
@@ -31,6 +31,7 @@
     "fashion-film",
     "mx-shell",
     "丧尸清道夫",
-    "中文"
+    "中文",
+    "日本語"
   ]
 }

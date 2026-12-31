@@ -8,20 +8,26 @@ library — **made something with it? [Submit it](./CONTRIBUTING.md).**
 
 ---
 
-## 🤖 This repo's own demo · 本仓库自己的 demo
+## Watch the results · 看成片 · 生成映像を比較
 
-The README's hero slot is wired to *"Scavenger Awakening"* — an atom-punk
-salvage robot powering up in dusk ruins — a complete, copy-paste-runnable
-15-second prompt **written by this repo's own `/shortfilm-prompt` Skill**.
-Eating our own dog food: [assets/demo-prompt.md](./assets/demo-prompt.md).
-The rendered clip is still pending; the slot embeds it the moment it drops.
-For now the runnable prompt is the proof — run it yourself.
+[中文](https://prompts.aiolaola.com/watch.html) · [English](https://prompts.aiolaola.com/en/watch.html) · [日本語](https://prompts.aiolaola.com/ja/watch.html)
 
-> README 的头图位已接好《拾荒者苏醒》（原子朋克拾荒机器人在废墟黄昏充能）：
-> 一条完整、可直接复制运行的 15 秒提示词，由**本仓库自带的
-> `/shortfilm-prompt` Skill** 写出 —— 自己吃自己的狗粮：
-> [assets/demo-prompt.md](./assets/demo-prompt.md)。成片仍在制作中，落地即嵌入；
-> 眼下这条可运行的提示词就是证明 —— 自己跑一遍就知道。
+| Film · 作品 | Input · 原稿 | Look for · 留意 |
+|---|---|---|
+| [Scavenger Awakening · 拾荒者苏醒](./docs/assets/demo/awakening.webm) | [15 s prompt](./assets/demo-prompt.md) | At 8.5 s the lens is already green. 镜片比原稿早亮。 |
+| [The One Who Stayed · 留下来的那个](./docs/assets/demo/companion.webm) | [3 shot excerpts](./assets/companion-shots.md) · [7 shot template](./templates/elderly-cat-companion.md) | At 3.8 s the face leaves the frame. 奶奶起身时头部出了画。 |
+| [Mechanical watch · 腕表广告](./docs/assets/demo/product-commercial.webm) | [4 beats](./templates/product-commercial.md) | Finger reaches the crown, rotation unclear. 表冠上链看不清。 |
+| [Canyon · 旅行航拍](./docs/assets/demo/drone-fpv.webm) | [FPV](./templates/drone-fpv.md) | The river appears early. 河道过早露出。 |
+| [Growing up · 萌宠成长](./docs/assets/demo/pet-lifetime-narrative.webm) | [7 shots](./templates/pet-lifetime-narrative.md) | A brief grey muzzle makes identity hard to check. 跨年龄的项圈细节难核对。 |
+| [Resignation · 办公室短剧](./docs/assets/demo/micro-drama.webm) | [3 beats](./templates/micro-drama.md) | Missing reaction. 有反打，没切回女子的表情。 |
+| Night shop · 便利店 [A](./docs/assets/demo/store-local-draft-q2.webm) / [B](./docs/assets/demo/store-cloud-agnes.webm) | [OpenShorts](https://github.com/jnMetaCode/openshorts/tree/e940fc320396e7a171138844ddb0767a2e2946a7/docs/cases/drama-convenience-store) | Compare both at 85%. A omits the older man. 模型、时长和画幅不同，无法单独判断改词效果。 |
+
+The four MiniMax-H3 clips come from [agency-orchestrator](https://github.com/jnMetaCode/agency-orchestrator/tree/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews). The [Chinese inputs](./assets/h3-preview-inputs.json) were reconstructed using the archived templates and [generation script](https://github.com/jnMetaCode/agency-orchestrator/blob/18607c87c857f9ccb9ad404d21d657f59fa1c124/scripts/gen-video-previews.mjs). These are four-second requests at 768P, 16:9. The previews run for 4.46 seconds.
+
+四条 MiniMax-H3 预览均为历史生成。中文示例按归档脚本填入变量，还原文本与实际请求可能有出入。三镜练习与改写建议尚未实测。
+
+Silent, compressed previews of existing AI footage. The first clip comes from jnMetaCode’s demo. The second comes from the [OpenShorts production record](https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat).
+视频与封面截帧用于展示现有生成结果，未重新生成。原素材与所用服务的条款仍适用。
 
 ---
 

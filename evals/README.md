@@ -2,7 +2,7 @@
 
 Automated quality check for the [`shortfilm-prompt`](../skills/shortfilm-prompt/SKILL.md)
 skill. For each case in [`cases.json`](./cases.json) it generates a prompt, then has
-an LLM judge score the output against the same 10-item self-check baked into the
+an LLM judge score the output against the same 11-item self-check baked into the
 skill. If any case scores below the threshold the run fails — so a careless edit to
 `SKILL.md` can't silently regress prompt quality.
 
@@ -11,7 +11,7 @@ Complements the manual cross-window harness in
 that one is a human spot-check, this one is scriptable.
 
 > 这是 `shortfilm-prompt` 的自动质量检查：对每个用例生成提示词，再让 LLM 评审按
-> 10 条自检打分，低于阈值就失败。改 `SKILL.md` 时若把质量改回退了会被拦住。
+> 11 条自检打分，低于阈值就失败。改 `SKILL.md` 时若把质量改回退了会被拦住。
 
 ## Two backends · 两种后端
 
@@ -48,4 +48,50 @@ notice instead of failing. Day-to-day, run the `cli` backend locally before push
 ## Add a case · 加用例
 
 Append `{ "id": "...", "input": "<a natural user request>" }` to `cases.json`.
+For exact language requirements, add an optional `required_text` array. Each
+string must occur in the answer before it goes to the judge. Use `forbidden_text` to catch conflicting directions. The Japanese cases cover
+language choice, quoted dialogue and fixed camera movement.
 Keep the count small — each case is two model calls.
+
+## Japanese editor · 日文生成器
+
+These checks run without a model or an API key. The Python checks use the
+standard library. The interaction tests use Node 22 and jsdom 26.1.0 as
+a test-only dependency. If jsdom is already available, skip the install.
+
+```bash
+python3 evals/test_japanese.py
+python3 evals/test_site.py
+test_dir="$(mktemp -d)"
+npm install --prefix "$test_dir" --no-save --no-package-lock --ignore-scripts jsdom@26.1.0
+NODE_PATH="$test_dir/node_modules" node --test evals/test_*.cjs
+```
+
+For an optional integration test, set OPENSHORTS_DIR to a trusted local OpenShorts checkout with its dependencies installed before running the Node command. The test loads its Drama input, storyboard and review modules, checks all three editors, edits one shot and returns the backup to the original project. It needs no model or running server.
+
+若本机已有可信且安装好依赖的 OpenShorts 仓库，可在执行上述 Node 命令前将 OPENSHORTS_DIR 设为该仓库根目录。附加测试会用实际解析器校验三语导出，修改一镜后回传并逐镜比对，无需启动服务或调用模型。
+
+[CI](../.github/workflows/japanese.yml) regenerates the editor data, static
+examples and JSON catalogue before checking for differences. The DOM tests
+cover all 21 genres at 5, 8, 10 and 15 seconds, language links, draft recovery
+when switching genres, and the manual clipboard fallback.
+
+Run `python3 evals/test_cut.py` with FFmpeg, ffprobe and pango-view to exercise local rendering, caption burn-in, mixed audio, and the bundled edits. The phone timing check samples a 12 × 12 pixel patch in the 528 × 816 companion preview at 24 fps. If the source edit or framing changes, inspect the frames again before updating the case study and test.
+
+The site checks follow generated links and fragments and reject inconsistent judge scores. Gallery tests verify separated clipboard content and simulated HTTP errors. The project tests trace each variable through 42 exported ZIPs and check profile approval, dialogue edits, study links and the three entry paths.
+
+The project tests cover each language, including local draft storage, restoration, invalid imports, offline export, 24 video cues and the source text copied from each case. They also check template imports across all 63 genre and language combinations, continuity checks, prompt diffs, draft isolation and media cleanup. Storyboard tests cover image-free export, reference deletion, size limits, stale imports, timing and print content. The tests exercise profile reindexing, time edits, cancelled drags, three writing formats and reimport from a ZIP. Python’s standard zipfile reader checks the contents and CRCs. Media, canvas, pointer geometry, animation frames and print dialogs are simulated. Check layout, decoding, playback and print pagination separately in a browser.
+
+The same suite verifies per-genre review notes, local media detachment, timestamp validation, cross-tab changes, exact copying and placeholder substitution. All interactions use a simulated DOM. The sample frames are checked for matching filenames and links. Use FFmpeg to decode a preview separately when replacing video files.
+
+Script tests cover all three languages, sentence splitting, repeated sync, hand edits, reordering, invalid IDs, capacity failure and genre isolation. Library tests cover local copies, JSON transfer, thumbnail validation and duplicate handling.
+
+Workspace tests exercise progress, deep links, genre-local undo and redo, shot selection, media retention, debounced recovery, separate tab copies, unavailable storage, quota failures and invalid input.
+
+Director tests cover the three localized watch exercises, frame opacity at transitions, subtitle boundaries, shot trimming and reordering, independent copies, invalid imports, and matching SRT contents in the ZIP and standalone export.
+
+The inspection tests follow all six problem cards in each language into the local reviewer, check the cue, original text and blank assessment, and verify that approval counts change after reference edits. Video metadata and playback are simulated in the DOM tests. Use FFmpeg separately to verify the media files.
+
+### 主页页脚排版
+
+安装 Playwright 和 Chromium 的环境可在仓库根目录运行 `node evals/check_footer_layout.cjs`。脚本直接加载本地三语首页，拦截外部网络请求，在 320 至 1480 像素的八种视口宽度下检查二维码、标题对齐、横向溢出、键盘打开和退出后焦点恢复。该检查独立于 jsdom 测试。手机相机扫码仍需真机验证。

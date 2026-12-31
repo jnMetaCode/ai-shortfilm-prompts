@@ -12,12 +12,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>提示词生成器 · 21 题材选题填空出完整提示词 | AI 短片提示词库</title>
-<meta name="description" content="选一个题材,填几个空,现场生成可直接投喂 Seedance / 可灵 / 即梦 / Sora / Veo 的完整多镜电影感提示词(含负面提示词)。21 个题材,与模板库同源。免安装、免登录、不留数据。">
+<meta name="description" content="选一个题材,填几个空,现场生成可直接投喂 Seedance / 可灵 / 即梦 / Sora / Veo 的完整多镜电影感提示词(含负面提示词)。21 个题材,与模板库同源。免安装、免登录、本地编辑。">
 <meta name="keywords" content="AI 视频提示词生成器,提示词生成,Seedance 提示词,可灵提示词,Sora prompt generator,video prompt builder">
 <link rel="canonical" href="https://prompts.aiolaola.com/build.html">
 <meta name="robots" content="index, follow">
 <link rel="alternate" hreflang="zh-CN" href="https://prompts.aiolaola.com/build.html">
 <link rel="alternate" hreflang="en" href="https://prompts.aiolaola.com/en/build.html">
+<link rel="alternate" hreflang="ja" href="https://prompts.aiolaola.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://prompts.aiolaola.com/build.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="提示词生成器 · 21 题材选题填空出完整提示词">
@@ -85,7 +86,7 @@
   .panel h2{font-size:14px;margin:0 0 14px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase;font-weight:700}
 
   .genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:20px}
-  .g-chip{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+  .g-chip{font-family:inherit;text-align:left;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
     background:var(--panel-2);color:var(--txt-2);font-size:13px;cursor:pointer;user-select:none;transition:all .14s}
   .g-chip:hover{border-color:var(--dim);color:var(--txt)}
   .g-chip.active{border-color:var(--gold);background:rgba(232,184,75,.1);color:var(--gold-soft);font-weight:600}
@@ -131,35 +132,50 @@
 
   footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:44px;padding:26px 0 46px;color:var(--dim);font-size:13px}
   footer a{color:var(--txt-2);text-decoration:underline}
+  @media(max-width:960px){.nav .brand span{display:none}.nav-in{gap:8px}.nav .gh{padding:7px 9px}}
+  @media(max-width:640px){.nav-in{flex-wrap:wrap;height:auto;padding:8px 0}.nav .brand{width:100%;justify-content:center}.nav .spacer{display:none}.nav-in{justify-content:center}.nav .gh{padding:5px 7px;font-size:12px}}
 </style>
+<link rel="stylesheet" href="./assets/projects.css">
+<link rel="stylesheet" href="./assets/studio.css">
+<link rel="stylesheet" href="./assets/director.css">
+<link rel="stylesheet" href="./assets/workspace.css">
 </head>
 <body>
 
 <nav class="nav"><div class="wrap nav-in">
-  <a class="brand" href="./">
+  <a class="brand" href="index.html">
     <span class="mark">🎬</span>
     <b>AI 短片提示词库</b><span>Cinematic Prompt Library</span>
   </a>
   <span class="spacer"></span>
-  <a class="gh" href="./">← 提示词库</a>
-  <a class="gh" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank">★ GitHub</a>
+  <a class="gh" href="index.html#lib">← 提示词库</a>
+  <a class="gh" lang="en" hreflang="en" href="en/build.html">EN</a>
+  <a class="gh" lang="ja" hreflang="ja" href="ja/index.html">日本語</a>
+  <a class="gh repo-link" href="https://github.com/jnMetaCode/ai-shortfilm-prompts" target="_blank" rel="noopener noreferrer">★ GitHub</a>
 </div></nav>
 
 <header class="hero"><div class="wrap hero-in">
-  <div class="eyebrow">免安装 · 免登录 · 不留数据 · 21 题材</div>
+  <div class="eyebrow">免安装 · 免登录 · 本地编辑 · 21 题材</div>
   <h1>选题材、填几个空<br><span class="g">现场生成完整多镜提示词</span></h1>
-  <p class="lead">输出与 <a href="./#lib">模板库</a> <b>同源的完整提示词</b>——核心主题 / 人物场景 / 氛围画质 /
+  <p class="lead">输出与 <a href="index.html#lib">模板库</a> <b>同源的完整提示词</b>——核心主题 / 人物场景 / 氛围画质 /
     运镜规则 / 完整分镜表 + 负面提示词,直接粘进 <b>Seedance / 可灵 / 即梦 / Sora / Veo</b>。
     想让 AI 按你的点子从零重写?装 <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/skills/shortfilm-prompt/SKILL.md" target="_blank">Claude Code Skill</a>。</p>
-</header>
+</div></header>
 
-<main class="wrap">
-  <div class="builder">
+<main id="home" class="wrap">
+  <a href="watch.html" target="_blank" rel="noopener">看六个案例和双视频对照 ↗</a>
+  <div id="projects" hidden></div>
+  <details class="studio" id="screenplay" hidden></details>
+  <details class="studio" id="storyboard" hidden></details>
+  <details class="studio" id="versions" hidden></details>
+  <details id="review" hidden></details>
+  <div class="builder" id="prompt">
     <div class="panel">
       <h2>1 · 选题材</h2>
       <div class="genre-grid" id="genre-grid"></div>
       <h2 style="margin-top:22px">2 · 填空(可留空)</h2>
       <div id="var-form"></div>
+      <button class="sbtn" id="fill-examples" hidden>用示例补齐空白项</button>
     </div>
 
     <div class="panel">
@@ -167,13 +183,16 @@
         <h2 style="margin:0">生成结果 · 完整提示词</h2>
         <button class="sbtn primary" id="copy-btn">⧉ 复制提示词</button>
       </div>
-      <div class="out-box" id="output"></div>
+      <p class="hint" id="prompt-check" role="status"></p>
+      <textarea class="out-box" id="output" rows="20" aria-label="可编辑提示词"></textarea>
+      <label><input type="checkbox" id="with-credit"> 复制时附上网站来源</label>
+      <button id="restore-template" hidden>恢复填空结果并解锁变量</button>
       <div id="neg-wrap">
         <div class="neg-head">
           <h3>负面提示词(粘进模型的独立负面框)</h3>
           <button class="sbtn mini" id="copy-neg-btn">⧉ 复制</button>
         </div>
-        <div class="neg-box" id="neg-output"></div>
+        <textarea class="neg-box" rows="4" id="neg-output" aria-label="负面提示词"></textarea>
       </div>
       <p class="more-link" id="more-link"></p>
     </div>
@@ -189,13 +208,51 @@
 <div class="toast" id="toast"><span class="dot">✓</span><span id="toast-t">已复制</span></div>
 
 <footer><div class="wrap">
-  <p style="margin:0 0 6px">本工具纯前端运行,不上传、不记录你填写的任何内容。方法论 / 数据 MIT 协议,
+  <p style="margin:0 0 6px">本工具纯前端运行,默认在此浏览器自动保存恢复副本，可关闭，不上传输入内容。方法论 / 数据 MIT 协议,
     源码见 <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/docs/build.html" target="_blank">build.html</a>。</p>
   <p style="margin:0">题材覆盖不全?欢迎
     <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/issues" target="_blank">提 issue</a> 补充。</p>
+  <p style="margin:10px 0 0"><a class="x-follow" href="https://x.com/jnMetaCode" target="_blank" rel="noopener noreferrer">关注 X · @jnMetaCode ↗</a>　<a href="index.html#follow">更多关注方式</a></p>
 </div></footer>
 
 <script src="./assets/builder-data.js"></script>
+<script src="./assets/inspection.js"></script>
+<script src="./assets/review.js"></script>
+<script src="./assets/rework.js"></script>
+<script src="./assets/lesson-results.js"></script>
+<script src="./assets/lesson-recommendations.js"></script>
+<script src="./assets/lessons.js"></script>
+<script src="./assets/takes.js"></script>
+<script src="./assets/ledger.js"></script>
+<script src="./assets/quality.js"></script>
+<script src="./assets/jobs.js"></script>
+<script src="./assets/openshorts.js"></script>
+<script src="./assets/storyboard.js"></script>
+<script src="./assets/frames.js"></script>
+<script src="./assets/director.js"></script>
+<script src="./assets/shot-writing.js"></script>
+<script src="./assets/preflight.js"></script>
+<script src="./assets/timeline.js"></script>
+<script src="./assets/studies.js"></script>
+<script src="./assets/compare.js"></script>
+<script src="./assets/watch-stills.js"></script>
+<script src="./assets/project-archive.js"></script>
+<script src="./assets/series-review.js"></script>
+<script src="./assets/series-history.js"></script>
+<script src="./assets/script-notes.js"></script>
+<script src="./assets/cut-renderer.js"></script>
+<script src="./assets/rough-cut.js"></script>
+<script src="./assets/clip-reel.js"></script>
+<script src="./assets/series-reel.js"></script>
+<script src="./assets/episodes.js"></script>
+<script src="./assets/screenplay.js"></script>
+<script src="./assets/asset-shelf.js"></script>
+<script src="./assets/desk-state.js"></script>
+<script src="./assets/workspace.js"></script>
+<script src="./assets/portfolio-plan.js"></script>
+<script src="./assets/portfolio.js"></script>
+<script src="./assets/projects.js"></script>
+<script src="./assets/template-editor.js"></script>
 <script>
 const DATA = window.BUILDER_DATA.zh;
 const ATTRIB = "\n\n—— 提示词生成自 prompts.aiolaola.com(21 题材 · 免费 · 开源)";
@@ -203,17 +260,21 @@ const initG = new URLSearchParams(location.search).get('g');
 let cur = DATA.find(g => g.id === initG) || DATA[0];
 
 const $ = id => document.getElementById(id);
+let switchGenre;
 const grid = $('genre-grid'), form = $('var-form');
 
 function renderChips(){
+  for (const link of document.querySelectorAll('a[hreflang]')) link.search = '?g=' + cur.id;
   grid.textContent = '';
   for(const g of DATA){
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.setAttribute('aria-pressed', g.id === cur.id);
     el.className = 'g-chip' + (g.id === cur.id ? ' active' : '');
     const ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = g.ico;
     const lb = document.createElement('span'); lb.textContent = g.label;
     el.append(ico, lb);
-    el.onclick = () => { cur = g; history.replaceState(null, '', '?g=' + g.id); renderChips(); renderForm(); render(); };
+    el.onclick = () => switchGenre(g);
     grid.appendChild(el);
   }
 }
@@ -224,7 +285,7 @@ function renderForm(){
     const note = document.createElement('div');
     note.className = 'narrative-note';
     note.innerHTML = '这个题材是<b>精写的完整叙事范例</b>(整段分镜讲完一个故事),不走填空——' +
-      '直接复制右侧全文,再把主角、场景等细节换成你自己的设定即可。' +
+      '可在正文里直接修改主角、场景等细节。' +
       '想让 AI 按你的点子整篇重写,用 <a href="https://github.com/jnMetaCode/ai-shortfilm-prompts/blob/main/skills/shortfilm-prompt/SKILL.md" target="_blank">Claude Code Skill</a>。';
     form.appendChild(note);
     return;
@@ -249,16 +310,17 @@ function renderForm(){
 }
 
 function render(){
-  let p = cur.prompt;
+  const values = new Map();
   for(const v of cur.vars){
     const el = $('var-' + v.name);
     const val = el && el.value.trim();
-    if(val) p = p.split('{{' + v.name + '}}').join(val);
+    if (val) values.set(v.name, val);
   }
-  $('output').textContent = p;
+  $('output').value = cur.prompt.replace(/\{\{([^{}]+)\}\}/g, (token, name) => values.get(name) ?? token);
+  checkPrompt();
   const hasNeg = !!cur.negative;
   $('neg-wrap').style.display = hasNeg ? '' : 'none';
-  if(hasNeg) $('neg-output').textContent = cur.negative;
+
   $('more-link').innerHTML = '';
   const a = document.createElement('a');
   a.href = 'p/' + cur.id + '.zh.html'; a.target = '_blank';
@@ -266,18 +328,64 @@ function render(){
   $('more-link').append('想看这套提示词为什么这么搭? → ', a);
 }
 
-async function cp(text, msg){
-  try{ await navigator.clipboard.writeText(text); }catch(e){ toast('复制失败'); return; }
+function checkPrompt() {
+  const text = $('output').value;
+  const missing = [...new Set(text.match(/\{\{[^{}]+\}\}/g) || [])];
+  $('prompt-check').textContent = missing.length ? '尚未填写的变量：' + missing.join(' · ') : '';
+  $('copy-btn').disabled = !text.trim();
+  $('fill-examples').hidden = !cur.vars.length || !$('restore-template').hidden;
+  $('fill-examples').disabled = cur.vars.every(v => $('var-' + v.name).value.trim());
+}
+$('output').addEventListener('input', checkPrompt);
+$('fill-examples').onclick = () => {
+  for (const v of cur.vars) {
+    const input = $('var-' + v.name);
+    if (!input.value.trim()) input.value = v.example;
+  }
+  render();
+  document.dispatchEvent(new Event('shortfilm-edit'));
+};
+
+async function cp(field, msg, suffix = ''){
+  try { await navigator.clipboard.writeText(field.value + suffix); }
+  catch {
+    field.focus();
+    field.select();
+    toast('已选中正文，请手动复制');
+    return;
+  }
   toast(msg);
 }
 function toast(t){
   const e = $('toast'); $('toast-t').textContent = t; e.classList.add('show');
   clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove('show'), 1800);
 }
-$('copy-btn').onclick = () => cp($('output').textContent + ATTRIB, '完整提示词已复制 · 可直接粘进视频模型');
-$('copy-neg-btn').onclick = () => cp($('neg-output').textContent, '负面提示词已复制 · 粘进独立负面框');
+$('copy-btn').onclick = () => cp($('output'), '已复制提示词', $('with-credit').checked ? ATTRIB : '');
+$('copy-neg-btn').onclick = () => cp($('neg-output'), '已复制负面提示词');
 
-renderChips(); renderForm(); render();
+function choose(genre) {
+  cur = genre;
+  if (location.protocol !== 'file:') {
+    const demo = new URLSearchParams(location.search).get('demo');
+    const keepDemo = (cur.id==='product-commercial' && ['watch','director','inspection'].includes(demo)) || (cur.id==='micro-drama' && ['cast','script','episodes','preflight'].includes(demo));
+    const study = new URLSearchParams(location.search).get('study');
+    const keepStudy = window.FILM_STUDIES?.[study]?.genre === cur.id;
+    const inspect = new URLSearchParams(location.search).get('inspect');
+    const keepInspect = window.FILM_STUDIES?.[inspect]?.genre === cur.id;
+    history.replaceState(null, '', '?g=' + cur.id + (keepDemo ? '&demo='+demo : '') +
+      (keepDemo && demo==='inspection' && new URLSearchParams(location.search).get('recommend')==='demo' ? '&recommend=demo' : '') +
+      (keepDemo && demo==='inspection' && new URLSearchParams(location.search).get('recap')==='demo' ? '&recap=demo' : '') +
+      (new URLSearchParams(location.search).get('portfolio')==='demo' ? '&portfolio=demo' : '') +
+      (keepStudy ? '&study='+encodeURIComponent(study) : '') +
+      (keepInspect ? '&inspect='+encodeURIComponent(inspect) : '') + location.hash);
+  }
+  renderChips(); renderForm(); render();
+  $('neg-output').value = cur.negative || '';
+}
+choose(cur);
+switchGenre = typeof setupTemplateEditor === 'function'
+  ? setupTemplateEditor({genres: DATA, current: () => cur, choose, render, checkPrompt})
+  : choose;
 </script>
 </body>
 </html>

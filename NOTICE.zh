@@ -16,13 +16,13 @@
 
 适用范围（jnMetaCode 编写的文件和内容）：
 
-  - methodology.md / methodology.zh.md
-  - faq.md / faq.zh.md
+  - methodology.md / methodology.zh.md / methodology.ja.md
+  - faq.md / faq.zh.md / faq.ja.md
   - templates/ 目录全部内容
   - skills/shortfilm-prompt/（SKILL.md / TESTING.md / examples/）
   - .claude-plugin/ 元数据
   - credits.md / credits.zh.md
-  - README.md / README.zh.md
+  - README.md / README.zh.md / README.ja.md
   - 所有由 jnMetaCode 编写的代码、脚本、注释和文档结构
 
 这些内容采用 MIT License（见 LICENSE 文件）。
@@ -96,3 +96,21 @@
 ─────────────────────────────────────────────────────────────────────────────
 本文件最后更新：2026 年 5 月
 ─────────────────────────────────────────────────────────────────────────────
+
+docs/assets/demo/ 媒体来源
+  awakening —— jnMetaCode《拾荒者苏醒》，见 assets/demo-prompt.md。
+  companion —— jnMetaCode / OpenShorts《留下来的那个》，由 Agnes AI 生成。
+  AI 生成视频的无声预览与封面截帧沿用来源对应的使用条款。
+  分镜节选见 assets/companion-shots.md。
+  OpenShorts 文档 © 2026 OpenShorts contributors（MIT）。
+  https://github.com/jnMetaCode/openshorts/tree/0aac1fa8141c1df7e764d0ab57f7f97a3fc414ac/docs/cases/drama-grandma-cat
+  product-commercial、drone-fpv、pet-lifetime-narrative、micro-drama
+  来自 jnMetaCode / agency-orchestrator，由秘塔 MiniMax-H3 生成。
+  已转码为静音 WebM 并截帧，示例文字按归档模板还原。
+  https://github.com/jnMetaCode/agency-orchestrator/tree/18607c87c857f9ccb9ad404d21d657f59fa1c124/website/public/video-previews
+  来源项目许可证副本见 assets/agency-orchestrator-LICENSE.txt。
+  docs/assets/cuts/watch-*.webm 为 product-commercial 的重新剪辑版，
+  添加练习字幕，影像沿用原有使用条款。
+  store-local-draft-q2 与 store-cloud-agnes 来自 jnMetaCode / OpenShorts，
+  由 MiniMax-H3 与 Agnes AI 生成，已转码为静音 WebM 并截帧。
+  https://github.com/jnMetaCode/openshorts/tree/e940fc320396e7a171138844ddb0767a2e2946a7/docs/cases/drama-convenience-store
